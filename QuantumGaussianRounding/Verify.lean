@@ -1,0 +1,743 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+import QuantumGaussianRounding
+
+/-!
+# Verification Audit for `QuantumGaussianRounding`
+
+Type-checks and prints the axiom dependencies of all 362 public theorems and lemmas
+exported by `QuantumGaussianRounding` (including all 17 compared theorems `C1`–`C17`).
+Compiler-generated equational auxiliary theorems (`*.eq_1`, etc.) recorded in
+`receipt.json` are not separately queried here.
+-/
+
+#check @QuantumGaussianRounding.B2_bounds_exact
+#check @QuantumGaussianRounding.B3_bounds_exact
+#check @QuantumGaussianRounding.C1_attained_and_bounds
+#check @QuantumGaussianRounding.G_gt_quarter_on_upper
+#check @QuantumGaussianRounding.Gtilde_at_quarter
+#check @QuantumGaussianRounding.Gtilde_tangent_le
+#check @QuantumGaussianRounding.IsSO3.mul
+#check @QuantumGaussianRounding.IsSO3.mul_transpose
+#check @QuantumGaussianRounding.IsSO3.one
+#check @QuantumGaussianRounding.IsSO3.transpose
+#check @QuantumGaussianRounding.abs_B1_sub_hIntegral_le
+#check @QuantumGaussianRounding.arctan_between_alternating
+#check @QuantumGaussianRounding.bellSign_eq_one_or_neg_one
+#check @QuantumGaussianRounding.bellSign_mul_qIntegral
+#check @QuantumGaussianRounding.bellSign_otherBellRow
+#check @QuantumGaussianRounding.bellSign_sq
+#check @QuantumGaussianRounding.bellUInt_unitary
+#check @QuantumGaussianRounding.bellU_conjTranspose
+#check @QuantumGaussianRounding.bellU_conj_of_intertwine
+#check @QuantumGaussianRounding.bellU_conj_pauliState_diag
+#check @QuantumGaussianRounding.bellU_conj_pauli_diag
+#check @QuantumGaussianRounding.bellU_conj_pauli_left_right
+#check @QuantumGaussianRounding.bellU_posSemidef_iff
+#check @QuantumGaussianRounding.bellU_unitary
+#check @QuantumGaussianRounding.bell_diag_skew_quad
+#check @QuantumGaussianRounding.bell_masses_sum_one
+#check @QuantumGaussianRounding.bell_pair_mass_lower
+#check @QuantumGaussianRounding.bell_posSemidef_of_pair_products
+#check @QuantumGaussianRounding.bell_posSemidef_of_scaled_norm_le_one
+#check @QuantumGaussianRounding.bell_psd_area_and_pfaffian_nonneg
+#check @QuantumGaussianRounding.bell_psd_area_bound
+#check @QuantumGaussianRounding.bell_psd_diag_nonneg
+#check @QuantumGaussianRounding.bell_psd_scaled_norm_and_pfaffian
+#check @QuantumGaussianRounding.bell_psd_xy_normSq_le
+#check @QuantumGaussianRounding.betaDensity_integral_one
+#check @QuantumGaussianRounding.betaDensity_intervalIntegrable
+#check @QuantumGaussianRounding.betaDensity_measurable
+#check @QuantumGaussianRounding.betaDensity_moment
+#check @QuantumGaussianRounding.betaDensity_mul_pow_integrableOn
+#check @QuantumGaussianRounding.betaDensity_nonneg
+#check @QuantumGaussianRounding.blochMat_isHermitian
+#check @QuantumGaussianRounding.blochMat_pauli_trace
+#check @QuantumGaussianRounding.blochMat_posSemidef
+#check @QuantumGaussianRounding.blochMat_trace
+#check @QuantumGaussianRounding.boundB_mono
+#check @QuantumGaussianRounding.boundB_nonneg
+#check @QuantumGaussianRounding.boundC_mono
+#check @QuantumGaussianRounding.boundC_nonneg
+#check @QuantumGaussianRounding.cConst_gt
+#check @QuantumGaussianRounding.cdiv_ge_div
+#check @QuantumGaussianRounding.certIntervals_all_ok
+#check @QuantumGaussianRounding.cert_interval_sound
+#check @QuantumGaussianRounding.cfNat_le_exact
+#check @QuantumGaussianRounding.cj1Nat_le_exact
+#check @QuantumGaussianRounding.cj2Nat_le_exact
+#check @QuantumGaussianRounding.constants_mono
+#check @QuantumGaussianRounding.constants_strict_brackets
+#check @QuantumGaussianRounding.continuousAt_one_sub_mul_rpow
+#check @QuantumGaussianRounding.continuousAt_one_sub_var_mul_rpow
+#check @QuantumGaussianRounding.cross3_orthonormal_so3
+#check @QuantumGaussianRounding.dotProduct_mulVec_self_transpose
+#check @QuantumGaussianRounding.dotProduct_mulVec_skew
+#check @QuantumGaussianRounding.dotProduct_mulVec_skew_self
+#check @QuantumGaussianRounding.double_beta_divdiff_upper
+#check @QuantumGaussianRounding.double_beta_inner_continuousOn
+#check @QuantumGaussianRounding.double_beta_integrable_of_bound
+#check @QuantumGaussianRounding.double_beta_inv_rpow_eq_tsum
+#check @QuantumGaussianRounding.double_beta_inv_rpow_integrable
+#check @QuantumGaussianRounding.double_beta_moment
+#check @QuantumGaussianRounding.edge_guarantee_general
+#check @QuantumGaussianRounding.edge_guarantee_strict
+#check @QuantumGaussianRounding.embedOneQubit_isHermitian
+#check @QuantumGaussianRounding.embedOneQubit_mul
+#check @QuantumGaussianRounding.embedOneQubit_mul_disjoint
+#check @QuantumGaussianRounding.embedOneQubit_one
+#check @QuantumGaussianRounding.embedTwoQubit_mul_productState_trace
+#check @QuantumGaussianRounding.exists_angle_cos_sin
+#check @QuantumGaussianRounding.exists_gram_factor
+#check @QuantumGaussianRounding.exists_otherBellRow_of_ne
+#check @QuantumGaussianRounding.exists_sdp_optimum
+#check @QuantumGaussianRounding.exists_signed_svd_fin3
+#check @QuantumGaussianRounding.exists_so3_of_orth_cols
+#check @QuantumGaussianRounding.exists_su2_of_so3
+#check @QuantumGaussianRounding.expectedEdgeValue_eq_rotated_schwinger
+#check @QuantumGaussianRounding.expectedEdgeValue_pauliState_diag
+#check @QuantumGaussianRounding.expectedHamiltonianValue_eq_sum
+#check @QuantumGaussianRounding.fIso_continuousOn
+#check @QuantumGaussianRounding.fIso_eq_hIntegral
+#check @QuantumGaussianRounding.fIso_lip_third
+#check @QuantumGaussianRounding.fIso_one
+#check @QuantumGaussianRounding.fIso_zero
+#check @QuantumGaussianRounding.fPolyLo_le_fIso
+#check @QuantumGaussianRounding.fSeriesTerm_eq
+#check @QuantumGaussianRounding.four_Q_otherBellRow
+#check @QuantumGaussianRounding.gToC_add
+#check @QuantumGaussianRounding.gToC_conj
+#check @QuantumGaussianRounding.gToC_conjT
+#check @QuantumGaussianRounding.gToC_gSum22
+#check @QuantumGaussianRounding.gToC_gSum4
+#check @QuantumGaussianRounding.gToC_matMul22
+#check @QuantumGaussianRounding.gToC_matMul4
+#check @QuantumGaussianRounding.gToC_mul
+#check @QuantumGaussianRounding.gauss1_abs
+#check @QuantumGaussianRounding.gauss1_exp_sq
+#check @QuantumGaussianRounding.gauss2_mul_roundedSign
+#check @QuantumGaussianRounding.gauss2_tilted_pair
+#check @QuantumGaussianRounding.gaussianReal_zero_one_eq_withDensity
+#check @QuantumGaussianRounding.hDeriv_intervalIntegrable
+#check @QuantumGaussianRounding.hDeriv_le_affine_h
+#check @QuantumGaussianRounding.hDeriv_mono
+#check @QuantumGaussianRounding.hDeriv_nonneg
+#check @QuantumGaussianRounding.hDeriv_one
+#check @QuantumGaussianRounding.hDeriv_zero
+#check @QuantumGaussianRounding.hIntegral_bounds_01
+#check @QuantumGaussianRounding.hIntegral_closed_form
+#check @QuantumGaussianRounding.hIntegral_eq_sub_sq
+#check @QuantumGaussianRounding.hIntegral_eq_tsum
+#check @QuantumGaussianRounding.hIntegral_ge_tangent_one
+#check @QuantumGaussianRounding.hIntegral_ge_tangent_zero
+#check @QuantumGaussianRounding.hIntegral_integral_le_trapezoid
+#check @QuantumGaussianRounding.hIntegral_intervalIntegrable
+#check @QuantumGaussianRounding.hIntegral_mono
+#check @QuantumGaussianRounding.hIntegral_one
+#check @QuantumGaussianRounding.hIntegral_one_sub_e_gt
+#check @QuantumGaussianRounding.hIntegral_secant_bound
+#check @QuantumGaussianRounding.hIntegral_secant_exists
+#check @QuantumGaussianRounding.hIntegral_sub_eq_integral_hDeriv
+#check @QuantumGaussianRounding.hIntegral_sub_le_quarter
+#check @QuantumGaussianRounding.hIntegral_zero
+#check @QuantumGaussianRounding.hIntegral_zero_bounds
+#check @QuantumGaussianRounding.hamiltonian_guarantee_general_feasible
+#check @QuantumGaussianRounding.hamiltonian_guarantee_general_optimal
+#check @QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible
+#check @QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal
+#check @QuantumGaussianRounding.hasSum_pochhammer_inv_rpow
+#check @QuantumGaussianRounding.hodgeDual_conj_orth
+#check @QuantumGaussianRounding.hodgeDual_involutive
+#check @QuantumGaussianRounding.hodgeDual_isSkew
+#check @QuantumGaussianRounding.hodgeDual_skewFromXY
+#check @QuantumGaussianRounding.hornerCeilFrom_ge
+#check @QuantumGaussianRounding.hornerFloorFrom_le
+#check @QuantumGaussianRounding.hypersimplex_fin4_pair_lower
+#check @QuantumGaussianRounding.integral_arcsin_sub_div_four_x
+#check @QuantumGaussianRounding.integral_exp_neg_mul_sq_add_linear'
+#check @QuantumGaussianRounding.integral_gaussianReal_eq_volume
+#check @QuantumGaussianRounding.integral_log_sin_zero_pi_div_two
+#check @QuantumGaussianRounding.integral_mul_cot_zero_pi_div_two
+#check @QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_add_linear'
+#check @QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_eq_zero
+#check @QuantumGaussianRounding.integral_pow_le_trapezoid
+#check @QuantumGaussianRounding.integral_sq_exp_neg_mul_sq'
+#check @QuantumGaussianRounding.integral_tsum_pow_series
+#check @QuantumGaussianRounding.intervalIntegrable_congr_eq
+#check @QuantumGaussianRounding.intervalIntegrable_log_sin
+#check @QuantumGaussianRounding.intervalIntegrable_rpow_neg_half_mul_exp
+#check @QuantumGaussianRounding.inv_sqrt_two_sq
+#check @QuantumGaussianRounding.isSkew4_diag_zero
+#check @QuantumGaussianRounding.isSkew4_entry_neg
+#check @QuantumGaussianRounding.isSkew4_eq_skewFromXY
+#check @QuantumGaussianRounding.isoCoeffRat_cast
+#check @QuantumGaussianRounding.isoCoeff_le_inv_sq
+#check @QuantumGaussianRounding.isoCoeff_pos
+#check @QuantumGaussianRounding.isoCoeff_succ
+#check @QuantumGaussianRounding.isoCoeff_weighted_sq_le
+#check @QuantumGaussianRounding.isoCoeff_zero
+#check @QuantumGaussianRounding.isoDerivPartSumRat_cast
+#check @QuantumGaussianRounding.isoPartSumRat_cast
+#check @QuantumGaussianRounding.kronG_map
+#check @QuantumGaussianRounding.lagrange_fin4
+#check @QuantumGaussianRounding.lambdaMax_le_sdpOptimum
+#check @QuantumGaussianRounding.linear_gauss4_axis_eq_hIntegral
+#check @QuantumGaussianRounding.linear_gauss4_eq_hIntegral
+#check @QuantumGaussianRounding.lintegral_fin_prod_eq_prod'
+#check @QuantumGaussianRounding.local_so3_conj_preserves_strictlyQuadratic
+#check @QuantumGaussianRounding.log_two_bounds_d11
+#check @QuantumGaussianRounding.machin_pi
+#check @QuantumGaussianRounding.mat3_eq_so3Z
+#check @QuantumGaussianRounding.mem_certIntervals_of_Icc
+#check @QuantumGaussianRounding.mul_mul_sq_le_one
+#check @QuantumGaussianRounding.mul_two_add_three_q0Coeff
+#check @QuantumGaussianRounding.oneG2_map
+#check @QuantumGaussianRounding.oneQubit_pauli_expansion
+#check @QuantumGaussianRounding.one_sub_mul_le_one_sub_mul_sq
+#check @QuantumGaussianRounding.one_sub_mul_mul_sq_pos
+#check @QuantumGaussianRounding.optimal_sharpness_rankThree
+#check @QuantumGaussianRounding.optimal_sharpness_rankTwo
+#check @QuantumGaussianRounding.otherBellRow_inj
+#check @QuantumGaussianRounding.otherBellRow_ne
+#check @QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12
+#check @QuantumGaussianRounding.partialTraceTwoQubit_props
+#check @QuantumGaussianRounding.pauliG_map
+#check @QuantumGaussianRounding.pauliState_conj_local_so3
+#check @QuantumGaussianRounding.pauliState_diag_marginal_normSq_le_one
+#check @QuantumGaussianRounding.pauliState_isHermitian
+#check @QuantumGaussianRounding.pauliState_moments
+#check @QuantumGaussianRounding.pauli_isHermitian
+#check @QuantumGaussianRounding.pauli_mul_table
+#check @QuantumGaussianRounding.pauli_mul_trace
+#check @QuantumGaussianRounding.pauli_sq
+#check @QuantumGaussianRounding.pauli_trace
+#check @QuantumGaussianRounding.perpUnit3_spec
+#check @QuantumGaussianRounding.pfaffian_conj
+#check @QuantumGaussianRounding.pfaffian_eq_perm_sum
+#check @QuantumGaussianRounding.pfaffian_eq_sq_sub
+#check @QuantumGaussianRounding.pi_bounds_d13
+#check @QuantumGaussianRounding.poch2_cast
+#check @QuantumGaussianRounding.pochhammer_half_div_five_halves
+#check @QuantumGaussianRounding.pochhammer_pos
+#check @QuantumGaussianRounding.pochhammer_succ
+#check @QuantumGaussianRounding.pochhammer_three_halves_eq
+#check @QuantumGaussianRounding.pochhammer_zero
+#check @QuantumGaussianRounding.posSemidef_trace_mul_nonneg
+#check @QuantumGaussianRounding.pow_ge_tangent_nonneg
+#check @QuantumGaussianRounding.projector_spectral_props
+#check @QuantumGaussianRounding.q0Coeff_eq_schwinger
+#check @QuantumGaussianRounding.q0Coeff_pos
+#check @QuantumGaussianRounding.q0Func_eq_tsum
+#check @QuantumGaussianRounding.q0Func_le_qIntegral
+#check @QuantumGaussianRounding.q0Func_one_eq
+#check @QuantumGaussianRounding.q0Func_tangent_lower
+#check @QuantumGaussianRounding.qIntegral_divdiff_bounds
+#check @QuantumGaussianRounding.qIntegral_ge_third_sub_pos
+#check @QuantumGaussianRounding.qIntegral_iso
+#check @QuantumGaussianRounding.qIntegral_outer_integrable
+#check @QuantumGaussianRounding.qIntegral_perm
+#check @QuantumGaussianRounding.qIntegral_rankTwo_lower
+#check @QuantumGaussianRounding.qIntegral_ratio_bounds
+#check @QuantumGaussianRounding.qIntegral_sign_flip
+#check @QuantumGaussianRounding.qLe_sound
+#check @QuantumGaussianRounding.qLt_sound
+#check @QuantumGaussianRounding.qVal_add
+#check @QuantumGaussianRounding.qVal_frac
+#check @QuantumGaussianRounding.qVal_mul
+#check @QuantumGaussianRounding.qVal_ofNat
+#check @QuantumGaussianRounding.qVal_sub
+#check @QuantumGaussianRounding.quad_gauss6_eq_qIntegral
+#check @QuantumGaussianRounding.quadratic_lower_of_second_deriv
+#check @QuantumGaussianRounding.rankOne_cert_on_lower
+#check @QuantumGaussianRounding.rankOne_general_bell_psd
+#check @QuantumGaussianRounding.rankOne_separation_exact
+#check @QuantumGaussianRounding.rankOne_strict_bell_diag_ge
+#check @QuantumGaussianRounding.rankOne_strict_pauliState_ge
+#check @QuantumGaussianRounding.rankOne_strict_separation
+#check @QuantumGaussianRounding.rankThree_diag_bound
+#check @QuantumGaussianRounding.rankThree_eq11
+#check @QuantumGaussianRounding.rankThree_eq11_sorted
+#check @QuantumGaussianRounding.rankThree_general_upper_psd
+#check @QuantumGaussianRounding.rankThree_skew_norm_bound
+#check @QuantumGaussianRounding.rankThree_skew_norm_core
+#check @QuantumGaussianRounding.rankTwoPhi_div_sq_mono
+#check @QuantumGaussianRounding.rankTwo_bell_diag_lower
+#check @QuantumGaussianRounding.rankTwo_general_bell_trace_ge
+#check @QuantumGaussianRounding.rankTwo_joint_pfaffian_estimate
+#check @QuantumGaussianRounding.rankTwo_proj_real_orth_blocks
+#check @QuantumGaussianRounding.rankTwo_secant_or_near_one
+#check @QuantumGaussianRounding.ratioH_mul_isoCoeff
+#check @QuantumGaussianRounding.ratioH_strictMono
+#check @QuantumGaussianRounding.real_psd_hadamard
+#check @QuantumGaussianRounding.roundedSign_abs
+#check @QuantumGaussianRounding.roundedSign_measurable
+#check @QuantumGaussianRounding.roundedSign_mul_self
+#check @QuantumGaussianRounding.rpow_beta_split
+#check @QuantumGaussianRounding.schmidtProj_eq_pauliState
+#check @QuantumGaussianRounding.schmidtProj_isProjector_and_state
+#check @QuantumGaussianRounding.schmidtVec_00
+#check @QuantumGaussianRounding.schmidtVec_01
+#check @QuantumGaussianRounding.schmidtVec_10
+#check @QuantumGaussianRounding.schmidtVec_11
+#check @QuantumGaussianRounding.schwingerTrunc_continuous
+#check @QuantumGaussianRounding.schwingerTrunc_eq_erf
+#check @QuantumGaussianRounding.schwingerTrunc_nonneg_and_le
+#check @QuantumGaussianRounding.schwinger_D_ge_iso
+#check @QuantumGaussianRounding.schwinger_pointwise_strengthened_jensen
+#check @QuantumGaussianRounding.sdp_feasible_nonempty
+#check @QuantumGaussianRounding.sdp_feasible_of_multiQubitState
+#check @QuantumGaussianRounding.sepCertRun_sound
+#check @QuantumGaussianRounding.sepFinalCheck_ok
+#check @QuantumGaussianRounding.sepHRun_sound
+#check @QuantumGaussianRounding.sepP32_succ_eq
+#check @QuantumGaussianRounding.sepP52_succ_eq
+#check @QuantumGaussianRounding.sep_nonneg_and_le
+#check @QuantumGaussianRounding.sep_pointwise_upper
+#check @QuantumGaussianRounding.signed_coord_eq_bell_mass
+#check @QuantumGaussianRounding.single_edge_sdp_witness
+#check @QuantumGaussianRounding.skewFromXYG_map
+#check @QuantumGaussianRounding.skewFromXY_add
+#check @QuantumGaussianRounding.skewFromXY_antiSelfDual_mul
+#check @QuantumGaussianRounding.skewFromXY_comm
+#check @QuantumGaussianRounding.skewFromXY_scale_eq_hodge
+#check @QuantumGaussianRounding.skewFromXY_selfDual_antiSelfDual_trace
+#check @QuantumGaussianRounding.skewFromXY_selfDual_mul
+#check @QuantumGaussianRounding.skew_exists_unit_attaining_norm
+#check @QuantumGaussianRounding.skew_frobenius_sq
+#check @QuantumGaussianRounding.skew_mulVec_normSq_le
+#check @QuantumGaussianRounding.skew_norm_eq5
+#check @QuantumGaussianRounding.skew_norm_le_one_of_posSemidef
+#check @QuantumGaussianRounding.skew_norm_sq_le_Rcub
+#check @QuantumGaussianRounding.small_mass_gap_lower
+#check @QuantumGaussianRounding.smaller_mass_M_bound
+#check @QuantumGaussianRounding.so3AxisRot_isSO3
+#check @QuantumGaussianRounding.so3_euler_zyz
+#check @QuantumGaussianRounding.sqrt_sum_add_le_fin3
+#check @QuantumGaussianRounding.stdGauss3_normSq_ne_zero_ae
+#check @QuantumGaussianRounding.stdGauss4_linear_tilted
+#check @QuantumGaussianRounding.stdGauss6_quad_tilted
+#check @QuantumGaussianRounding.stdGaussPDF1_eq_gaussianPDFReal
+#check @QuantumGaussianRounding.stdGaussPDF1_pos
+#check @QuantumGaussianRounding.stdGaussPDF_continuous
+#check @QuantumGaussianRounding.stdGaussPDF_eq_exp
+#check @QuantumGaussianRounding.stdGaussPDF_nonneg
+#check @QuantumGaussianRounding.stdGauss_eq_withDensity
+#check @QuantumGaussianRounding.stdGauss_integral_comp_orth
+#check @QuantumGaussianRounding.stdGauss_linear_4d_law
+#check @QuantumGaussianRounding.stdGauss_measurePreserving_orth
+#check @QuantumGaussianRounding.stdGauss_measurePreserving_orthonormal_rows
+#check @QuantumGaussianRounding.stdGauss_measurePreserving_proj
+#check @QuantumGaussianRounding.stdGauss_quad_6d_law
+#check @QuantumGaussianRounding.strengthened_jensen_eq6
+#check @QuantumGaussianRounding.strict_constants_largest
+#check @QuantumGaussianRounding.strict_rankOne_ratio_gt
+#check @QuantumGaussianRounding.strict_rankOne_sharp
+#check @QuantumGaussianRounding.su2AxisRot_conjTranspose
+#check @QuantumGaussianRounding.su2AxisRot_conj_pauli
+#check @QuantumGaussianRounding.su2AxisRot_unitary
+#check @QuantumGaussianRounding.sum_fin4_split_otherBellRow
+#check @QuantumGaussianRounding.sum_qIntegral_ge_three_fIso_of_pt
+#check @QuantumGaussianRounding.summable_fSeriesTerm
+#check @QuantumGaussianRounding.summable_five_halves_beta
+#check @QuantumGaussianRounding.summable_hDeriv_term
+#check @QuantumGaussianRounding.summable_isoCoeff
+#check @QuantumGaussianRounding.summable_q0Coeff
+#check @QuantumGaussianRounding.summable_q0Coeff_deriv
+#check @QuantumGaussianRounding.summable_q0Coeff_weighted
+#check @QuantumGaussianRounding.summable_seven_halves_beta
+#check @QuantumGaussianRounding.tendsto_hIntegral_radial
+#check @QuantumGaussianRounding.tendsto_qIntegral_radial
+#check @QuantumGaussianRounding.tendsto_schwingerTrunc
+#check @QuantumGaussianRounding.three_fIso_div_three_le
+#check @QuantumGaussianRounding.trace_mul_hodgeDual_eq_pfaffian_polar
+#check @QuantumGaussianRounding.tsum_isoCoeff
+#check @QuantumGaussianRounding.tsum_nat_mul_isoCoeff
+#check @QuantumGaussianRounding.tsum_q0Coeff_deriv_eq
+#check @QuantumGaussianRounding.tsum_q0Coeff_weighted_eq_one
+#check @QuantumGaussianRounding.twoQubitKron_bloch_moments
+#check @QuantumGaussianRounding.twoQubitKron_conjTranspose
+#check @QuantumGaussianRounding.twoQubitKron_isHermitian
+#check @QuantumGaussianRounding.twoQubitKron_mul
+#check @QuantumGaussianRounding.twoQubitKron_one_one
+#check @QuantumGaussianRounding.twoQubitKron_trace
+#check @QuantumGaussianRounding.twoQubitKron_unitary
+#check @QuantumGaussianRounding.twoQubitState_eq_pauliState
+#check @QuantumGaussianRounding.twoQubit_pauli_expansion
+#check @QuantumGaussianRounding.twoQubit_trace_pauli_expansion
+#check @QuantumGaussianRounding.two_div_pi_mul_le_sin
+#check @QuantumGaussianRounding.unitNormalize_abs_le_one
+#check @QuantumGaussianRounding.unitNormalize_eq_div_of_ne_zero
+#check @QuantumGaussianRounding.unitNormalize_measurable
+#check @QuantumGaussianRounding.unitNormalize_mulVec_orth
+#check @QuantumGaussianRounding.unitary_conj_preserves_projector
+#check @QuantumGaussianRounding.unitary_conj_preserves_rank
+#check @QuantumGaussianRounding.unitary_conj_preserves_state
+#check @QuantumGaussianRounding.unitary_conj_preserves_trace_mul
+
+#print axioms QuantumGaussianRounding.B2_bounds_exact
+#print axioms QuantumGaussianRounding.B3_bounds_exact
+#print axioms QuantumGaussianRounding.C1_attained_and_bounds
+#print axioms QuantumGaussianRounding.G_gt_quarter_on_upper
+#print axioms QuantumGaussianRounding.Gtilde_at_quarter
+#print axioms QuantumGaussianRounding.Gtilde_tangent_le
+#print axioms QuantumGaussianRounding.IsSO3.mul
+#print axioms QuantumGaussianRounding.IsSO3.mul_transpose
+#print axioms QuantumGaussianRounding.IsSO3.one
+#print axioms QuantumGaussianRounding.IsSO3.transpose
+#print axioms QuantumGaussianRounding.abs_B1_sub_hIntegral_le
+#print axioms QuantumGaussianRounding.arctan_between_alternating
+#print axioms QuantumGaussianRounding.bellSign_eq_one_or_neg_one
+#print axioms QuantumGaussianRounding.bellSign_mul_qIntegral
+#print axioms QuantumGaussianRounding.bellSign_otherBellRow
+#print axioms QuantumGaussianRounding.bellSign_sq
+#print axioms QuantumGaussianRounding.bellUInt_unitary
+#print axioms QuantumGaussianRounding.bellU_conjTranspose
+#print axioms QuantumGaussianRounding.bellU_conj_of_intertwine
+#print axioms QuantumGaussianRounding.bellU_conj_pauliState_diag
+#print axioms QuantumGaussianRounding.bellU_conj_pauli_diag
+#print axioms QuantumGaussianRounding.bellU_conj_pauli_left_right
+#print axioms QuantumGaussianRounding.bellU_posSemidef_iff
+#print axioms QuantumGaussianRounding.bellU_unitary
+#print axioms QuantumGaussianRounding.bell_diag_skew_quad
+#print axioms QuantumGaussianRounding.bell_masses_sum_one
+#print axioms QuantumGaussianRounding.bell_pair_mass_lower
+#print axioms QuantumGaussianRounding.bell_posSemidef_of_pair_products
+#print axioms QuantumGaussianRounding.bell_posSemidef_of_scaled_norm_le_one
+#print axioms QuantumGaussianRounding.bell_psd_area_and_pfaffian_nonneg
+#print axioms QuantumGaussianRounding.bell_psd_area_bound
+#print axioms QuantumGaussianRounding.bell_psd_diag_nonneg
+#print axioms QuantumGaussianRounding.bell_psd_scaled_norm_and_pfaffian
+#print axioms QuantumGaussianRounding.bell_psd_xy_normSq_le
+#print axioms QuantumGaussianRounding.betaDensity_integral_one
+#print axioms QuantumGaussianRounding.betaDensity_intervalIntegrable
+#print axioms QuantumGaussianRounding.betaDensity_measurable
+#print axioms QuantumGaussianRounding.betaDensity_moment
+#print axioms QuantumGaussianRounding.betaDensity_mul_pow_integrableOn
+#print axioms QuantumGaussianRounding.betaDensity_nonneg
+#print axioms QuantumGaussianRounding.blochMat_isHermitian
+#print axioms QuantumGaussianRounding.blochMat_pauli_trace
+#print axioms QuantumGaussianRounding.blochMat_posSemidef
+#print axioms QuantumGaussianRounding.blochMat_trace
+#print axioms QuantumGaussianRounding.boundB_mono
+#print axioms QuantumGaussianRounding.boundB_nonneg
+#print axioms QuantumGaussianRounding.boundC_mono
+#print axioms QuantumGaussianRounding.boundC_nonneg
+#print axioms QuantumGaussianRounding.cConst_gt
+#print axioms QuantumGaussianRounding.cdiv_ge_div
+#print axioms QuantumGaussianRounding.certIntervals_all_ok
+#print axioms QuantumGaussianRounding.cert_interval_sound
+#print axioms QuantumGaussianRounding.cfNat_le_exact
+#print axioms QuantumGaussianRounding.cj1Nat_le_exact
+#print axioms QuantumGaussianRounding.cj2Nat_le_exact
+#print axioms QuantumGaussianRounding.constants_mono
+#print axioms QuantumGaussianRounding.constants_strict_brackets
+#print axioms QuantumGaussianRounding.continuousAt_one_sub_mul_rpow
+#print axioms QuantumGaussianRounding.continuousAt_one_sub_var_mul_rpow
+#print axioms QuantumGaussianRounding.cross3_orthonormal_so3
+#print axioms QuantumGaussianRounding.dotProduct_mulVec_self_transpose
+#print axioms QuantumGaussianRounding.dotProduct_mulVec_skew
+#print axioms QuantumGaussianRounding.dotProduct_mulVec_skew_self
+#print axioms QuantumGaussianRounding.double_beta_divdiff_upper
+#print axioms QuantumGaussianRounding.double_beta_inner_continuousOn
+#print axioms QuantumGaussianRounding.double_beta_integrable_of_bound
+#print axioms QuantumGaussianRounding.double_beta_inv_rpow_eq_tsum
+#print axioms QuantumGaussianRounding.double_beta_inv_rpow_integrable
+#print axioms QuantumGaussianRounding.double_beta_moment
+#print axioms QuantumGaussianRounding.edge_guarantee_general
+#print axioms QuantumGaussianRounding.edge_guarantee_strict
+#print axioms QuantumGaussianRounding.embedOneQubit_isHermitian
+#print axioms QuantumGaussianRounding.embedOneQubit_mul
+#print axioms QuantumGaussianRounding.embedOneQubit_mul_disjoint
+#print axioms QuantumGaussianRounding.embedOneQubit_one
+#print axioms QuantumGaussianRounding.embedTwoQubit_mul_productState_trace
+#print axioms QuantumGaussianRounding.exists_angle_cos_sin
+#print axioms QuantumGaussianRounding.exists_gram_factor
+#print axioms QuantumGaussianRounding.exists_otherBellRow_of_ne
+#print axioms QuantumGaussianRounding.exists_sdp_optimum
+#print axioms QuantumGaussianRounding.exists_signed_svd_fin3
+#print axioms QuantumGaussianRounding.exists_so3_of_orth_cols
+#print axioms QuantumGaussianRounding.exists_su2_of_so3
+#print axioms QuantumGaussianRounding.expectedEdgeValue_eq_rotated_schwinger
+#print axioms QuantumGaussianRounding.expectedEdgeValue_pauliState_diag
+#print axioms QuantumGaussianRounding.expectedHamiltonianValue_eq_sum
+#print axioms QuantumGaussianRounding.fIso_continuousOn
+#print axioms QuantumGaussianRounding.fIso_eq_hIntegral
+#print axioms QuantumGaussianRounding.fIso_lip_third
+#print axioms QuantumGaussianRounding.fIso_one
+#print axioms QuantumGaussianRounding.fIso_zero
+#print axioms QuantumGaussianRounding.fPolyLo_le_fIso
+#print axioms QuantumGaussianRounding.fSeriesTerm_eq
+#print axioms QuantumGaussianRounding.four_Q_otherBellRow
+#print axioms QuantumGaussianRounding.gToC_add
+#print axioms QuantumGaussianRounding.gToC_conj
+#print axioms QuantumGaussianRounding.gToC_conjT
+#print axioms QuantumGaussianRounding.gToC_gSum22
+#print axioms QuantumGaussianRounding.gToC_gSum4
+#print axioms QuantumGaussianRounding.gToC_matMul22
+#print axioms QuantumGaussianRounding.gToC_matMul4
+#print axioms QuantumGaussianRounding.gToC_mul
+#print axioms QuantumGaussianRounding.gauss1_abs
+#print axioms QuantumGaussianRounding.gauss1_exp_sq
+#print axioms QuantumGaussianRounding.gauss2_mul_roundedSign
+#print axioms QuantumGaussianRounding.gauss2_tilted_pair
+#print axioms QuantumGaussianRounding.gaussianReal_zero_one_eq_withDensity
+#print axioms QuantumGaussianRounding.hDeriv_intervalIntegrable
+#print axioms QuantumGaussianRounding.hDeriv_le_affine_h
+#print axioms QuantumGaussianRounding.hDeriv_mono
+#print axioms QuantumGaussianRounding.hDeriv_nonneg
+#print axioms QuantumGaussianRounding.hDeriv_one
+#print axioms QuantumGaussianRounding.hDeriv_zero
+#print axioms QuantumGaussianRounding.hIntegral_bounds_01
+#print axioms QuantumGaussianRounding.hIntegral_closed_form
+#print axioms QuantumGaussianRounding.hIntegral_eq_sub_sq
+#print axioms QuantumGaussianRounding.hIntegral_eq_tsum
+#print axioms QuantumGaussianRounding.hIntegral_ge_tangent_one
+#print axioms QuantumGaussianRounding.hIntegral_ge_tangent_zero
+#print axioms QuantumGaussianRounding.hIntegral_integral_le_trapezoid
+#print axioms QuantumGaussianRounding.hIntegral_intervalIntegrable
+#print axioms QuantumGaussianRounding.hIntegral_mono
+#print axioms QuantumGaussianRounding.hIntegral_one
+#print axioms QuantumGaussianRounding.hIntegral_one_sub_e_gt
+#print axioms QuantumGaussianRounding.hIntegral_secant_bound
+#print axioms QuantumGaussianRounding.hIntegral_secant_exists
+#print axioms QuantumGaussianRounding.hIntegral_sub_eq_integral_hDeriv
+#print axioms QuantumGaussianRounding.hIntegral_sub_le_quarter
+#print axioms QuantumGaussianRounding.hIntegral_zero
+#print axioms QuantumGaussianRounding.hIntegral_zero_bounds
+#print axioms QuantumGaussianRounding.hamiltonian_guarantee_general_feasible
+#print axioms QuantumGaussianRounding.hamiltonian_guarantee_general_optimal
+#print axioms QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible
+#print axioms QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal
+#print axioms QuantumGaussianRounding.hasSum_pochhammer_inv_rpow
+#print axioms QuantumGaussianRounding.hodgeDual_conj_orth
+#print axioms QuantumGaussianRounding.hodgeDual_involutive
+#print axioms QuantumGaussianRounding.hodgeDual_isSkew
+#print axioms QuantumGaussianRounding.hodgeDual_skewFromXY
+#print axioms QuantumGaussianRounding.hornerCeilFrom_ge
+#print axioms QuantumGaussianRounding.hornerFloorFrom_le
+#print axioms QuantumGaussianRounding.hypersimplex_fin4_pair_lower
+#print axioms QuantumGaussianRounding.integral_arcsin_sub_div_four_x
+#print axioms QuantumGaussianRounding.integral_exp_neg_mul_sq_add_linear'
+#print axioms QuantumGaussianRounding.integral_gaussianReal_eq_volume
+#print axioms QuantumGaussianRounding.integral_log_sin_zero_pi_div_two
+#print axioms QuantumGaussianRounding.integral_mul_cot_zero_pi_div_two
+#print axioms QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_add_linear'
+#print axioms QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_eq_zero
+#print axioms QuantumGaussianRounding.integral_pow_le_trapezoid
+#print axioms QuantumGaussianRounding.integral_sq_exp_neg_mul_sq'
+#print axioms QuantumGaussianRounding.integral_tsum_pow_series
+#print axioms QuantumGaussianRounding.intervalIntegrable_congr_eq
+#print axioms QuantumGaussianRounding.intervalIntegrable_log_sin
+#print axioms QuantumGaussianRounding.intervalIntegrable_rpow_neg_half_mul_exp
+#print axioms QuantumGaussianRounding.inv_sqrt_two_sq
+#print axioms QuantumGaussianRounding.isSkew4_diag_zero
+#print axioms QuantumGaussianRounding.isSkew4_entry_neg
+#print axioms QuantumGaussianRounding.isSkew4_eq_skewFromXY
+#print axioms QuantumGaussianRounding.isoCoeffRat_cast
+#print axioms QuantumGaussianRounding.isoCoeff_le_inv_sq
+#print axioms QuantumGaussianRounding.isoCoeff_pos
+#print axioms QuantumGaussianRounding.isoCoeff_succ
+#print axioms QuantumGaussianRounding.isoCoeff_weighted_sq_le
+#print axioms QuantumGaussianRounding.isoCoeff_zero
+#print axioms QuantumGaussianRounding.isoDerivPartSumRat_cast
+#print axioms QuantumGaussianRounding.isoPartSumRat_cast
+#print axioms QuantumGaussianRounding.kronG_map
+#print axioms QuantumGaussianRounding.lagrange_fin4
+#print axioms QuantumGaussianRounding.lambdaMax_le_sdpOptimum
+#print axioms QuantumGaussianRounding.linear_gauss4_axis_eq_hIntegral
+#print axioms QuantumGaussianRounding.linear_gauss4_eq_hIntegral
+#print axioms QuantumGaussianRounding.lintegral_fin_prod_eq_prod'
+#print axioms QuantumGaussianRounding.local_so3_conj_preserves_strictlyQuadratic
+#print axioms QuantumGaussianRounding.log_two_bounds_d11
+#print axioms QuantumGaussianRounding.machin_pi
+#print axioms QuantumGaussianRounding.mat3_eq_so3Z
+#print axioms QuantumGaussianRounding.mem_certIntervals_of_Icc
+#print axioms QuantumGaussianRounding.mul_mul_sq_le_one
+#print axioms QuantumGaussianRounding.mul_two_add_three_q0Coeff
+#print axioms QuantumGaussianRounding.oneG2_map
+#print axioms QuantumGaussianRounding.oneQubit_pauli_expansion
+#print axioms QuantumGaussianRounding.one_sub_mul_le_one_sub_mul_sq
+#print axioms QuantumGaussianRounding.one_sub_mul_mul_sq_pos
+#print axioms QuantumGaussianRounding.optimal_sharpness_rankThree
+#print axioms QuantumGaussianRounding.optimal_sharpness_rankTwo
+#print axioms QuantumGaussianRounding.otherBellRow_inj
+#print axioms QuantumGaussianRounding.otherBellRow_ne
+#print axioms QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12
+#print axioms QuantumGaussianRounding.partialTraceTwoQubit_props
+#print axioms QuantumGaussianRounding.pauliG_map
+#print axioms QuantumGaussianRounding.pauliState_conj_local_so3
+#print axioms QuantumGaussianRounding.pauliState_diag_marginal_normSq_le_one
+#print axioms QuantumGaussianRounding.pauliState_isHermitian
+#print axioms QuantumGaussianRounding.pauliState_moments
+#print axioms QuantumGaussianRounding.pauli_isHermitian
+#print axioms QuantumGaussianRounding.pauli_mul_table
+#print axioms QuantumGaussianRounding.pauli_mul_trace
+#print axioms QuantumGaussianRounding.pauli_sq
+#print axioms QuantumGaussianRounding.pauli_trace
+#print axioms QuantumGaussianRounding.perpUnit3_spec
+#print axioms QuantumGaussianRounding.pfaffian_conj
+#print axioms QuantumGaussianRounding.pfaffian_eq_perm_sum
+#print axioms QuantumGaussianRounding.pfaffian_eq_sq_sub
+#print axioms QuantumGaussianRounding.pi_bounds_d13
+#print axioms QuantumGaussianRounding.poch2_cast
+#print axioms QuantumGaussianRounding.pochhammer_half_div_five_halves
+#print axioms QuantumGaussianRounding.pochhammer_pos
+#print axioms QuantumGaussianRounding.pochhammer_succ
+#print axioms QuantumGaussianRounding.pochhammer_three_halves_eq
+#print axioms QuantumGaussianRounding.pochhammer_zero
+#print axioms QuantumGaussianRounding.posSemidef_trace_mul_nonneg
+#print axioms QuantumGaussianRounding.pow_ge_tangent_nonneg
+#print axioms QuantumGaussianRounding.projector_spectral_props
+#print axioms QuantumGaussianRounding.q0Coeff_eq_schwinger
+#print axioms QuantumGaussianRounding.q0Coeff_pos
+#print axioms QuantumGaussianRounding.q0Func_eq_tsum
+#print axioms QuantumGaussianRounding.q0Func_le_qIntegral
+#print axioms QuantumGaussianRounding.q0Func_one_eq
+#print axioms QuantumGaussianRounding.q0Func_tangent_lower
+#print axioms QuantumGaussianRounding.qIntegral_divdiff_bounds
+#print axioms QuantumGaussianRounding.qIntegral_ge_third_sub_pos
+#print axioms QuantumGaussianRounding.qIntegral_iso
+#print axioms QuantumGaussianRounding.qIntegral_outer_integrable
+#print axioms QuantumGaussianRounding.qIntegral_perm
+#print axioms QuantumGaussianRounding.qIntegral_rankTwo_lower
+#print axioms QuantumGaussianRounding.qIntegral_ratio_bounds
+#print axioms QuantumGaussianRounding.qIntegral_sign_flip
+#print axioms QuantumGaussianRounding.qLe_sound
+#print axioms QuantumGaussianRounding.qLt_sound
+#print axioms QuantumGaussianRounding.qVal_add
+#print axioms QuantumGaussianRounding.qVal_frac
+#print axioms QuantumGaussianRounding.qVal_mul
+#print axioms QuantumGaussianRounding.qVal_ofNat
+#print axioms QuantumGaussianRounding.qVal_sub
+#print axioms QuantumGaussianRounding.quad_gauss6_eq_qIntegral
+#print axioms QuantumGaussianRounding.quadratic_lower_of_second_deriv
+#print axioms QuantumGaussianRounding.rankOne_cert_on_lower
+#print axioms QuantumGaussianRounding.rankOne_general_bell_psd
+#print axioms QuantumGaussianRounding.rankOne_separation_exact
+#print axioms QuantumGaussianRounding.rankOne_strict_bell_diag_ge
+#print axioms QuantumGaussianRounding.rankOne_strict_pauliState_ge
+#print axioms QuantumGaussianRounding.rankOne_strict_separation
+#print axioms QuantumGaussianRounding.rankThree_diag_bound
+#print axioms QuantumGaussianRounding.rankThree_eq11
+#print axioms QuantumGaussianRounding.rankThree_eq11_sorted
+#print axioms QuantumGaussianRounding.rankThree_general_upper_psd
+#print axioms QuantumGaussianRounding.rankThree_skew_norm_bound
+#print axioms QuantumGaussianRounding.rankThree_skew_norm_core
+#print axioms QuantumGaussianRounding.rankTwoPhi_div_sq_mono
+#print axioms QuantumGaussianRounding.rankTwo_bell_diag_lower
+#print axioms QuantumGaussianRounding.rankTwo_general_bell_trace_ge
+#print axioms QuantumGaussianRounding.rankTwo_joint_pfaffian_estimate
+#print axioms QuantumGaussianRounding.rankTwo_proj_real_orth_blocks
+#print axioms QuantumGaussianRounding.rankTwo_secant_or_near_one
+#print axioms QuantumGaussianRounding.ratioH_mul_isoCoeff
+#print axioms QuantumGaussianRounding.ratioH_strictMono
+#print axioms QuantumGaussianRounding.real_psd_hadamard
+#print axioms QuantumGaussianRounding.roundedSign_abs
+#print axioms QuantumGaussianRounding.roundedSign_measurable
+#print axioms QuantumGaussianRounding.roundedSign_mul_self
+#print axioms QuantumGaussianRounding.rpow_beta_split
+#print axioms QuantumGaussianRounding.schmidtProj_eq_pauliState
+#print axioms QuantumGaussianRounding.schmidtProj_isProjector_and_state
+#print axioms QuantumGaussianRounding.schmidtVec_00
+#print axioms QuantumGaussianRounding.schmidtVec_01
+#print axioms QuantumGaussianRounding.schmidtVec_10
+#print axioms QuantumGaussianRounding.schmidtVec_11
+#print axioms QuantumGaussianRounding.schwingerTrunc_continuous
+#print axioms QuantumGaussianRounding.schwingerTrunc_eq_erf
+#print axioms QuantumGaussianRounding.schwingerTrunc_nonneg_and_le
+#print axioms QuantumGaussianRounding.schwinger_D_ge_iso
+#print axioms QuantumGaussianRounding.schwinger_pointwise_strengthened_jensen
+#print axioms QuantumGaussianRounding.sdp_feasible_nonempty
+#print axioms QuantumGaussianRounding.sdp_feasible_of_multiQubitState
+#print axioms QuantumGaussianRounding.sepCertRun_sound
+#print axioms QuantumGaussianRounding.sepFinalCheck_ok
+#print axioms QuantumGaussianRounding.sepHRun_sound
+#print axioms QuantumGaussianRounding.sepP32_succ_eq
+#print axioms QuantumGaussianRounding.sepP52_succ_eq
+#print axioms QuantumGaussianRounding.sep_nonneg_and_le
+#print axioms QuantumGaussianRounding.sep_pointwise_upper
+#print axioms QuantumGaussianRounding.signed_coord_eq_bell_mass
+#print axioms QuantumGaussianRounding.single_edge_sdp_witness
+#print axioms QuantumGaussianRounding.skewFromXYG_map
+#print axioms QuantumGaussianRounding.skewFromXY_add
+#print axioms QuantumGaussianRounding.skewFromXY_antiSelfDual_mul
+#print axioms QuantumGaussianRounding.skewFromXY_comm
+#print axioms QuantumGaussianRounding.skewFromXY_scale_eq_hodge
+#print axioms QuantumGaussianRounding.skewFromXY_selfDual_antiSelfDual_trace
+#print axioms QuantumGaussianRounding.skewFromXY_selfDual_mul
+#print axioms QuantumGaussianRounding.skew_exists_unit_attaining_norm
+#print axioms QuantumGaussianRounding.skew_frobenius_sq
+#print axioms QuantumGaussianRounding.skew_mulVec_normSq_le
+#print axioms QuantumGaussianRounding.skew_norm_eq5
+#print axioms QuantumGaussianRounding.skew_norm_le_one_of_posSemidef
+#print axioms QuantumGaussianRounding.skew_norm_sq_le_Rcub
+#print axioms QuantumGaussianRounding.small_mass_gap_lower
+#print axioms QuantumGaussianRounding.smaller_mass_M_bound
+#print axioms QuantumGaussianRounding.so3AxisRot_isSO3
+#print axioms QuantumGaussianRounding.so3_euler_zyz
+#print axioms QuantumGaussianRounding.sqrt_sum_add_le_fin3
+#print axioms QuantumGaussianRounding.stdGauss3_normSq_ne_zero_ae
+#print axioms QuantumGaussianRounding.stdGauss4_linear_tilted
+#print axioms QuantumGaussianRounding.stdGauss6_quad_tilted
+#print axioms QuantumGaussianRounding.stdGaussPDF1_eq_gaussianPDFReal
+#print axioms QuantumGaussianRounding.stdGaussPDF1_pos
+#print axioms QuantumGaussianRounding.stdGaussPDF_continuous
+#print axioms QuantumGaussianRounding.stdGaussPDF_eq_exp
+#print axioms QuantumGaussianRounding.stdGaussPDF_nonneg
+#print axioms QuantumGaussianRounding.stdGauss_eq_withDensity
+#print axioms QuantumGaussianRounding.stdGauss_integral_comp_orth
+#print axioms QuantumGaussianRounding.stdGauss_linear_4d_law
+#print axioms QuantumGaussianRounding.stdGauss_measurePreserving_orth
+#print axioms QuantumGaussianRounding.stdGauss_measurePreserving_orthonormal_rows
+#print axioms QuantumGaussianRounding.stdGauss_measurePreserving_proj
+#print axioms QuantumGaussianRounding.stdGauss_quad_6d_law
+#print axioms QuantumGaussianRounding.strengthened_jensen_eq6
+#print axioms QuantumGaussianRounding.strict_constants_largest
+#print axioms QuantumGaussianRounding.strict_rankOne_ratio_gt
+#print axioms QuantumGaussianRounding.strict_rankOne_sharp
+#print axioms QuantumGaussianRounding.su2AxisRot_conjTranspose
+#print axioms QuantumGaussianRounding.su2AxisRot_conj_pauli
+#print axioms QuantumGaussianRounding.su2AxisRot_unitary
+#print axioms QuantumGaussianRounding.sum_fin4_split_otherBellRow
+#print axioms QuantumGaussianRounding.sum_qIntegral_ge_three_fIso_of_pt
+#print axioms QuantumGaussianRounding.summable_fSeriesTerm
+#print axioms QuantumGaussianRounding.summable_five_halves_beta
+#print axioms QuantumGaussianRounding.summable_hDeriv_term
+#print axioms QuantumGaussianRounding.summable_isoCoeff
+#print axioms QuantumGaussianRounding.summable_q0Coeff
+#print axioms QuantumGaussianRounding.summable_q0Coeff_deriv
+#print axioms QuantumGaussianRounding.summable_q0Coeff_weighted
+#print axioms QuantumGaussianRounding.summable_seven_halves_beta
+#print axioms QuantumGaussianRounding.tendsto_hIntegral_radial
+#print axioms QuantumGaussianRounding.tendsto_qIntegral_radial
+#print axioms QuantumGaussianRounding.tendsto_schwingerTrunc
+#print axioms QuantumGaussianRounding.three_fIso_div_three_le
+#print axioms QuantumGaussianRounding.trace_mul_hodgeDual_eq_pfaffian_polar
+#print axioms QuantumGaussianRounding.tsum_isoCoeff
+#print axioms QuantumGaussianRounding.tsum_nat_mul_isoCoeff
+#print axioms QuantumGaussianRounding.tsum_q0Coeff_deriv_eq
+#print axioms QuantumGaussianRounding.tsum_q0Coeff_weighted_eq_one
+#print axioms QuantumGaussianRounding.twoQubitKron_bloch_moments
+#print axioms QuantumGaussianRounding.twoQubitKron_conjTranspose
+#print axioms QuantumGaussianRounding.twoQubitKron_isHermitian
+#print axioms QuantumGaussianRounding.twoQubitKron_mul
+#print axioms QuantumGaussianRounding.twoQubitKron_one_one
+#print axioms QuantumGaussianRounding.twoQubitKron_trace
+#print axioms QuantumGaussianRounding.twoQubitKron_unitary
+#print axioms QuantumGaussianRounding.twoQubitState_eq_pauliState
+#print axioms QuantumGaussianRounding.twoQubit_pauli_expansion
+#print axioms QuantumGaussianRounding.twoQubit_trace_pauli_expansion
+#print axioms QuantumGaussianRounding.two_div_pi_mul_le_sin
+#print axioms QuantumGaussianRounding.unitNormalize_abs_le_one
+#print axioms QuantumGaussianRounding.unitNormalize_eq_div_of_ne_zero
+#print axioms QuantumGaussianRounding.unitNormalize_measurable
+#print axioms QuantumGaussianRounding.unitNormalize_mulVec_orth
+#print axioms QuantumGaussianRounding.unitary_conj_preserves_projector
+#print axioms QuantumGaussianRounding.unitary_conj_preserves_rank
+#print axioms QuantumGaussianRounding.unitary_conj_preserves_state
+#print axioms QuantumGaussianRounding.unitary_conj_preserves_trace_mul

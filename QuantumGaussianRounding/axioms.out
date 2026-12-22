@@ -1,0 +1,2044 @@
+QuantumGaussianRounding.B2_bounds_exact : 6534264097 / 10 ^ 10 < QuantumGaussianRounding.B2 ∧
+  QuantumGaussianRounding.B2 < 6534264098 / 10 ^ 10
+QuantumGaussianRounding.B3_bounds_exact : 82155109018 / 10 ^ 11 < QuantumGaussianRounding.B3 ∧
+  QuantumGaussianRounding.B3 < 82155109019 / 10 ^ 11
+QuantumGaussianRounding.C1_attained_and_bounds : (∃ x ∈ Set.Icc 0 1,
+    (1 + 3 * QuantumGaussianRounding.fIso x) / (1 + 3 * x) = QuantumGaussianRounding.C1 ∧
+      ∀ y ∈ Set.Icc 0 1, QuantumGaussianRounding.C1 ≤ (1 + 3 * QuantumGaussianRounding.fIso y) / (1 + 3 * y)) ∧
+  4986 / 10000 < QuantumGaussianRounding.C1 ∧ QuantumGaussianRounding.C1 ≤ 1 / 2
+@QuantumGaussianRounding.G_gt_quarter_on_upper : ∀ {T : ℝ},
+  1 / 4 ≤ T →
+    T ≤ 1 / 2 →
+      25 / 1000 < (1 + 3 * QuantumGaussianRounding.fIso (1 - 4 * T / 3)) / 4 - QuantumGaussianRounding.B1 * (1 - T)
+QuantumGaussianRounding.Gtilde_at_quarter : 25 / 1000 < QuantumGaussianRounding.Gtilde (1 / 4) ∧
+  0 < QuantumGaussianRounding.GtildeDeriv (1 / 4)
+@QuantumGaussianRounding.Gtilde_tangent_le : ∀ {T b : ℝ},
+  0 ≤ T →
+    T ≤ 1 / 2 →
+      0 ≤ b →
+        b ≤ 1 / 2 →
+          QuantumGaussianRounding.Gtilde b + QuantumGaussianRounding.GtildeDeriv b * (T - b) ≤
+            QuantumGaussianRounding.Gtilde T
+@QuantumGaussianRounding.IsSO3.mul : ∀ {R₁ R₂ : Matrix (Fin 3) (Fin 3) ℝ},
+  QuantumGaussianRounding.IsSO3 R₁ → QuantumGaussianRounding.IsSO3 R₂ → QuantumGaussianRounding.IsSO3 (R₁ * R₂)
+@QuantumGaussianRounding.IsSO3.mul_transpose : ∀ {R : Matrix (Fin 3) (Fin 3) ℝ},
+  QuantumGaussianRounding.IsSO3 R → R * R.transpose = 1
+QuantumGaussianRounding.IsSO3.one : QuantumGaussianRounding.IsSO3 1
+@QuantumGaussianRounding.IsSO3.transpose : ∀ {R : Matrix (Fin 3) (Fin 3) ℝ},
+  QuantumGaussianRounding.IsSO3 R → QuantumGaussianRounding.IsSO3 R.transpose
+@QuantumGaussianRounding.abs_B1_sub_hIntegral_le : ∀ {s : ℝ},
+  0 ≤ s → s ≤ 1 → |QuantumGaussianRounding.B1 - QuantumGaussianRounding.hIntegral s| ≤ 74 / 1000 - 42 / 1000 * s
+@QuantumGaussianRounding.arctan_between_alternating : ∀ {x : ℝ},
+  0 ≤ x →
+    ∀ (m : ℕ),
+      ∑ i ∈ Finset.range (2 * m), (-1) ^ i * x ^ (2 * i + 1) / (2 * ↑i + 1) ≤ Real.arctan x ∧
+        Real.arctan x ≤ ∑ i ∈ Finset.range (2 * m + 1), (-1) ^ i * x ^ (2 * i + 1) / (2 * ↑i + 1)
+QuantumGaussianRounding.bellSign_eq_one_or_neg_one : ∀ (s : Fin 4) (k : Fin 3),
+  QuantumGaussianRounding.bellSign s k = 1 ∨ QuantumGaussianRounding.bellSign s k = -1
+QuantumGaussianRounding.bellSign_mul_qIntegral : ∀ (t : Fin 3 → ℝ) (s : Fin 4) (k : Fin 3),
+  QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k =
+    QuantumGaussianRounding.qIntegral (fun j => QuantumGaussianRounding.bellSign s j * t j) k
+QuantumGaussianRounding.bellSign_otherBellRow : ∀ (s₀ : Fin 4) (k j : Fin 3),
+  QuantumGaussianRounding.bellSign (QuantumGaussianRounding.otherBellRow s₀ k) j =
+    if j = k then QuantumGaussianRounding.bellSign s₀ j else -QuantumGaussianRounding.bellSign s₀ j
+QuantumGaussianRounding.bellSign_sq : ∀ (s : Fin 4) (k : Fin 3), QuantumGaussianRounding.bellSign s k ^ 2 = 1
+QuantumGaussianRounding.bellUInt_unitary : QuantumGaussianRounding.bellUInt.conjTranspose *
+      QuantumGaussianRounding.bellUInt =
+    2 • 1 ∧
+  QuantumGaussianRounding.bellUInt * QuantumGaussianRounding.bellUInt.conjTranspose = 2 • 1
+QuantumGaussianRounding.bellU_conjTranspose : QuantumGaussianRounding.bellU.conjTranspose =
+  (↑√2)⁻¹ • QuantumGaussianRounding.bellUInt.conjTranspose
+QuantumGaussianRounding.bellU_conj_of_intertwine : ∀ (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)
+  (D : Matrix (Fin 4) (Fin 4) ℂ),
+  M * QuantumGaussianRounding.bellUInt = QuantumGaussianRounding.bellUInt * D →
+    QuantumGaussianRounding.bellU.conjTranspose * M * QuantumGaussianRounding.bellU = D
+QuantumGaussianRounding.bellU_conj_pauliState_diag : ∀ (a b t : Fin 3 → ℝ),
+  QuantumGaussianRounding.bellU.conjTranspose * QuantumGaussianRounding.pauliState a b (Matrix.diagonal t) *
+      QuantumGaussianRounding.bellU =
+    (Matrix.diagonal fun s => ↑((1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4)) +
+      Complex.I •
+        (QuantumGaussianRounding.skewFromXY ![b 2 / 4, b 0 / 4, -b 1 / 4] ![a 2 / 4, a 0 / 4, a 1 / 4]).map
+          Complex.ofReal
+QuantumGaussianRounding.bellU_conj_pauli_diag : ∀ (a : Fin 3),
+  QuantumGaussianRounding.bellU.conjTranspose *
+        QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) (QuantumGaussianRounding.pauli a) *
+      QuantumGaussianRounding.bellU =
+    Matrix.diagonal fun s => ↑(QuantumGaussianRounding.bellSign s a)
+QuantumGaussianRounding.bellU_conj_pauli_left_right : QuantumGaussianRounding.bellU.conjTranspose *
+        QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli 0) 1 *
+      QuantumGaussianRounding.bellU =
+    Complex.I • (QuantumGaussianRounding.skewFromXY 0 ![0, 1, 0]).map Complex.ofReal ∧
+  QuantumGaussianRounding.bellU.conjTranspose *
+          QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli 1) 1 *
+        QuantumGaussianRounding.bellU =
+      Complex.I • (QuantumGaussianRounding.skewFromXY 0 ![0, 0, 1]).map Complex.ofReal ∧
+    QuantumGaussianRounding.bellU.conjTranspose *
+            QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli 2) 1 *
+          QuantumGaussianRounding.bellU =
+        Complex.I • (QuantumGaussianRounding.skewFromXY 0 ![1, 0, 0]).map Complex.ofReal ∧
+      QuantumGaussianRounding.bellU.conjTranspose *
+              QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli 0) *
+            QuantumGaussianRounding.bellU =
+          Complex.I • (QuantumGaussianRounding.skewFromXY ![0, 1, 0] 0).map Complex.ofReal ∧
+        QuantumGaussianRounding.bellU.conjTranspose *
+                QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli 1) *
+              QuantumGaussianRounding.bellU =
+            Complex.I • (QuantumGaussianRounding.skewFromXY ![0, 0, -1] 0).map Complex.ofReal ∧
+          QuantumGaussianRounding.bellU.conjTranspose *
+                QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli 2) *
+              QuantumGaussianRounding.bellU =
+            Complex.I • (QuantumGaussianRounding.skewFromXY ![1, 0, 0] 0).map Complex.ofReal
+QuantumGaussianRounding.bellU_posSemidef_iff : ∀ (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),
+  M.PosSemidef ↔ (QuantumGaussianRounding.bellU.conjTranspose * M * QuantumGaussianRounding.bellU).PosSemidef
+QuantumGaussianRounding.bellU_unitary : QuantumGaussianRounding.bellU.conjTranspose * QuantumGaussianRounding.bellU =
+    1 ∧
+  QuantumGaussianRounding.bellU * QuantumGaussianRounding.bellU.conjTranspose = 1
+QuantumGaussianRounding.bell_diag_skew_quad : ∀ (g : Fin 4 → ℝ) {L : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 L →
+    ∀ (w : Fin 4 → ℂ),
+      star w ⬝ᵥ ((Matrix.diagonal fun i => ↑(g i)) + Complex.I • L.map Complex.ofReal).mulVec w =
+        ↑(∑ i, g i * ((w i).re ^ 2 + (w i).im ^ 2) + 2 * (fun i => (w i).im) ⬝ᵥ L.mulVec fun i => (w i).re)
+QuantumGaussianRounding.bell_masses_sum_one : ∀ (t : Fin 3 → ℝ),
+  ∑ s, (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4 = 1
+@QuantumGaussianRounding.bell_pair_mass_lower : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ {i j : Fin 4},
+      i ≠ j →
+        have p := fun s => (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4;
+        have Q := fun s => (1 + ∑ k, QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k) / 4;
+        QuantumGaussianRounding.B2 - 3863 / 10000 * (1 - (p i + p j)) ≤ Q i + Q j
+@QuantumGaussianRounding.bell_posSemidef_of_pair_products : ∀ {g : Fin 4 → ℝ},
+  (∀ (i : Fin 4), 0 < g i) →
+    ∀ {L : Matrix (Fin 4) (Fin 4) ℝ},
+      QuantumGaussianRounding.IsSkew4 L →
+        (∀ (i j : Fin 4),
+            i ≠ j →
+              (√(∑ a, QuantumGaussianRounding.skewX L a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY L a ^ 2)) ^ 2 ≤
+                g i * g j) →
+          ((Matrix.diagonal fun i => ↑(g i)) + Complex.I • L.map Complex.ofReal).PosSemidef
+@QuantumGaussianRounding.bell_posSemidef_of_scaled_norm_le_one : ∀ {g : Fin 4 → ℝ},
+  (∀ (i : Fin 4), 0 < g i) →
+    ∀ {L : Matrix (Fin 4) (Fin 4) ℝ},
+      QuantumGaussianRounding.IsSkew4 L →
+        (have K := fun i j => L i j / (√(g i) * √(g j));
+          √(∑ a, QuantumGaussianRounding.skewX K a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY K a ^ 2) ≤ 1) →
+          ((Matrix.diagonal fun i => ↑(g i)) + Complex.I • L.map Complex.ofReal).PosSemidef
+@QuantumGaussianRounding.bell_psd_area_and_pfaffian_nonneg : ∀ {p : Fin 4 → ℝ},
+  (∀ (i : Fin 4), 0 ≤ p i) →
+    ∀ {M2 : ℝ},
+      (∀ (i j : Fin 4), i ≠ j → p i * p j ≤ M2) →
+        ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+          QuantumGaussianRounding.IsSkew4 A →
+            ((Matrix.diagonal fun i => ↑(p i)) + Complex.I • A.map Complex.ofReal).PosSemidef →
+              √(∑ a, QuantumGaussianRounding.skewX A a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY A a ^ 2) ≤ √M2 ∧
+                |QuantumGaussianRounding.pfaffian A| ≤ √(p 0 * p 1 * p 2 * p 3)
+@QuantumGaussianRounding.bell_psd_area_bound : ∀ {p : Fin 4 → ℝ},
+  (∀ (i : Fin 4), 0 < p i) →
+    ∀ {M2 : ℝ},
+      (∀ (i j : Fin 4), i ≠ j → p i * p j ≤ M2) →
+        ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+          QuantumGaussianRounding.IsSkew4 A →
+            ((Matrix.diagonal fun i => ↑(p i)) + Complex.I • A.map Complex.ofReal).PosSemidef →
+              √(∑ a, QuantumGaussianRounding.skewX A a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY A a ^ 2) ≤ √M2
+@QuantumGaussianRounding.bell_psd_diag_nonneg : ∀ {p : Fin 4 → ℝ} {A : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 A →
+    ((Matrix.diagonal fun i => ↑(p i)) + Complex.I • A.map Complex.ofReal).PosSemidef → ∀ (i : Fin 4), 0 ≤ p i
+@QuantumGaussianRounding.bell_psd_scaled_norm_and_pfaffian : ∀ {p : Fin 4 → ℝ},
+  (∀ (i : Fin 4), 0 < p i) →
+    ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+      QuantumGaussianRounding.IsSkew4 A →
+        ((Matrix.diagonal fun i => ↑(p i)) + Complex.I • A.map Complex.ofReal).PosSemidef →
+          have K := fun i j => A i j / (√(p i) * √(p j));
+          QuantumGaussianRounding.IsSkew4 K ∧
+            √(∑ a, QuantumGaussianRounding.skewX K a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY K a ^ 2) ≤ 1 ∧
+              |QuantumGaussianRounding.pfaffian A| ≤ √(p 0 * p 1 * p 2 * p 3)
+@QuantumGaussianRounding.bell_psd_xy_normSq_le : ∀ {p : Fin 4 → ℝ} {X Y : Fin 3 → ℝ},
+  ∑ s, p s = 1 →
+    ((Matrix.diagonal fun s => ↑(p s)) +
+          Complex.I • (QuantumGaussianRounding.skewFromXY X Y).map Complex.ofReal).PosSemidef →
+      ∑ k, X k ^ 2 ≤ (1 / 4) ^ 2 ∧ ∑ k, Y k ^ 2 ≤ (1 / 4) ^ 2
+QuantumGaussianRounding.betaDensity_integral_one : ∫ (u : ℝ) in 0..1, QuantumGaussianRounding.betaDensity u = 1
+QuantumGaussianRounding.betaDensity_intervalIntegrable : IntervalIntegrable QuantumGaussianRounding.betaDensity
+  MeasureTheory.volume 0 1
+QuantumGaussianRounding.betaDensity_measurable : Measurable QuantumGaussianRounding.betaDensity
+QuantumGaussianRounding.betaDensity_moment : ∀ (j : ℕ),
+  ∫ (u : ℝ) in 0..1, QuantumGaussianRounding.betaDensity u * u ^ j =
+    QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j
+QuantumGaussianRounding.betaDensity_mul_pow_integrableOn : ∀ (j : ℕ),
+  MeasureTheory.IntegrableOn (fun u => QuantumGaussianRounding.betaDensity u * u ^ j) (Set.Ioo 0 1) MeasureTheory.volume
+@QuantumGaussianRounding.betaDensity_nonneg : ∀ {u : ℝ}, 0 ≤ u → u ≤ 1 → 0 ≤ QuantumGaussianRounding.betaDensity u
+QuantumGaussianRounding.blochMat_isHermitian : ∀ (v : Fin 3 → ℝ), (QuantumGaussianRounding.blochMat v).IsHermitian
+QuantumGaussianRounding.blochMat_pauli_trace : ∀ (v : Fin 3 → ℝ) (a : Fin 3),
+  (QuantumGaussianRounding.blochMat v * QuantumGaussianRounding.pauli a).trace = ↑(v a)
+@QuantumGaussianRounding.blochMat_posSemidef : ∀ {v : Fin 3 → ℝ},
+  ∑ a, v a ^ 2 ≤ 1 → (QuantumGaussianRounding.blochMat v).PosSemidef
+QuantumGaussianRounding.blochMat_trace : ∀ (v : Fin 3 → ℝ), (QuantumGaussianRounding.blochMat v).trace = 1
+@QuantumGaussianRounding.boundB_mono : ∀ {k r : ℕ},
+  1 ≤ k → k ≤ r → QuantumGaussianRounding.boundB k ≤ QuantumGaussianRounding.boundB r
+QuantumGaussianRounding.boundB_nonneg : ∀ (k : ℕ), 0 ≤ QuantumGaussianRounding.boundB k
+@QuantumGaussianRounding.boundC_mono : ∀ {k r : ℕ},
+  1 ≤ k → k ≤ r → QuantumGaussianRounding.boundC k ≤ QuantumGaussianRounding.boundC r
+QuantumGaussianRounding.boundC_nonneg : ∀ (k : ℕ), 0 ≤ QuantumGaussianRounding.boundC k
+QuantumGaussianRounding.cConst_gt : 282 / 1000 < QuantumGaussianRounding.cConst
+QuantumGaussianRounding.cdiv_ge_div : ∀ (a b : ℕ), 0 < b → ↑a / ↑b ≤ ↑(QuantumGaussianRounding.cdiv a b)
+QuantumGaussianRounding.certIntervals_all_ok : (QuantumGaussianRounding.certIntervals.all fun p =>
+    QuantumGaussianRounding.checkCertInterval p.1 p.2) =
+  true
+@QuantumGaussianRounding.cert_interval_sound : ∀ {pa pb : ℕ},
+  pa ≤ pb →
+    pb ≤ 320 →
+      QuantumGaussianRounding.checkCertInterval pa pb = true →
+        ∀ {T : ℝ},
+          ↑pa / ↑QuantumGaussianRounding.certDen ≤ T →
+            T ≤ ↑pb / ↑QuantumGaussianRounding.certDen →
+              have G_T :=
+                (1 + 3 * QuantumGaussianRounding.fIso (1 - 4 * T / 3)) / 4 - QuantumGaussianRounding.B1 * (1 - T);
+              have M_T := 1 / 6 - 216 / 1000 * T;
+              have b1 := if pb ≤ 128 then 168 / 1000 else 0;
+              6 / 10000 * (1 - T) < G_T ∧
+                ∀ (y : ℝ),
+                  T / 3 ≤ y →
+                    y ≤ T →
+                      (1 - T) * y * (74 / 1000 - b1 * ((1 - T) * y)) ^ 2 <
+                        M_T *
+                          (G_T +
+                            3 / 2 *
+                                QuantumGaussianRounding.JPolyExact (QuantumGaussianRounding.certDeg + 1) (1 - 2 * T) *
+                              (y - T / 3) ^ 2)
+QuantumGaussianRounding.cfNat_le_exact : ∀ (n : ℕ),
+  ↑(QuantumGaussianRounding.cfNat n) / ↑QuantumGaussianRounding.certScale ≤
+    QuantumGaussianRounding.cConst * QuantumGaussianRounding.isoCoeff n
+QuantumGaussianRounding.cj1Nat_le_exact : ∀ (n : ℕ),
+  ↑(QuantumGaussianRounding.cj1Nat n) / ↑QuantumGaussianRounding.certScale ≤
+    QuantumGaussianRounding.cConst * (QuantumGaussianRounding.pochhammer (9 / 2) n / ↑n.factorial) *
+      (QuantumGaussianRounding.pochhammer (1 / 2) (n + 1) / QuantumGaussianRounding.pochhammer (5 / 2) (n + 1)) ^ 2
+QuantumGaussianRounding.cj2Nat_le_exact : ∀ (n : ℕ),
+  ↑(QuantumGaussianRounding.cj2Nat n) / ↑QuantumGaussianRounding.certScale ≤
+    QuantumGaussianRounding.cConst * (QuantumGaussianRounding.pochhammer (9 / 2) n / ↑n.factorial) *
+      (QuantumGaussianRounding.pochhammer (1 / 2) (n + 2) / QuantumGaussianRounding.pochhammer (5 / 2) (n + 2)) ^ 2
+QuantumGaussianRounding.constants_mono : QuantumGaussianRounding.B1 < QuantumGaussianRounding.C1 ∧
+  QuantumGaussianRounding.C1 < QuantumGaussianRounding.B2 ∧
+    QuantumGaussianRounding.B2 < QuantumGaussianRounding.B3 ∧ QuantumGaussianRounding.B3 < 1
+QuantumGaussianRounding.constants_strict_brackets : QuantumGaussianRounding.B1 = 498 / 1000 ∧
+  QuantumGaussianRounding.B1 < 4983 / 10000 ∧
+    4983 / 10000 < 4986 / 10000 ∧
+      4986 / 10000 < QuantumGaussianRounding.C1 ∧
+        QuantumGaussianRounding.C1 ≤ 1 / 2 ∧
+          653 / 1000 < 6534264097 / 10 ^ 10 ∧
+            6534264097 / 10 ^ 10 < QuantumGaussianRounding.B2 ∧
+              QuantumGaussianRounding.B2 < 6534264098 / 10 ^ 10 ∧
+                QuantumGaussianRounding.B2 < 654 / 1000 ∧
+                  821 / 1000 < 82155109018 / 10 ^ 11 ∧
+                    82155109018 / 10 ^ 11 < QuantumGaussianRounding.B3 ∧
+                      QuantumGaussianRounding.B3 < 82155109019 / 10 ^ 11 ∧ QuantumGaussianRounding.B3 < 822 / 1000
+@QuantumGaussianRounding.continuousAt_one_sub_mul_rpow : ∀ {c v p : ℝ},
+  1 - c * v ≠ 0 → ContinuousAt (fun y => (1 - c * y) ^ p) v
+@QuantumGaussianRounding.continuousAt_one_sub_var_mul_rpow : ∀ {u c p : ℝ},
+  1 - u * c ≠ 0 → ContinuousAt (fun y => (1 - y * c) ^ p) u
+@QuantumGaussianRounding.cross3_orthonormal_so3 : ∀ {u v : Fin 3 → ℝ},
+  ∑ k, u k ^ 2 = 1 →
+    ∑ k, v k ^ 2 = 1 →
+      ∑ k, u k * v k = 0 →
+        have w := QuantumGaussianRounding.cross3 u v;
+        ∑ k, w k ^ 2 = 1 ∧
+          ∑ k, u k * w k = 0 ∧ ∑ k, v k * w k = 0 ∧ QuantumGaussianRounding.IsSO3 (Matrix.of fun r c => ![u, v, w] c r)
+QuantumGaussianRounding.dotProduct_mulVec_self_transpose : ∀ (M : Matrix (Fin 4) (Fin 4) ℝ) (v : Fin 4 → ℝ),
+  M.mulVec v ⬝ᵥ M.mulVec v = v ⬝ᵥ (M.transpose * M).mulVec v
+@QuantumGaussianRounding.dotProduct_mulVec_skew : ∀ {K : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 K → ∀ (x y : Fin 4 → ℝ), y ⬝ᵥ K.mulVec x = -(x ⬝ᵥ K.mulVec y)
+@QuantumGaussianRounding.dotProduct_mulVec_skew_self : ∀ {K : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 K → ∀ (x : Fin 4 → ℝ), x ⬝ᵥ K.mulVec x = 0
+QuantumGaussianRounding.double_beta_divdiff_upper : QuantumGaussianRounding.cConst *
+    ∫ (u : ℝ) in 0..1,
+      QuantumGaussianRounding.betaDensity u *
+        ∫ (v : ℝ) in 0..1, QuantumGaussianRounding.betaDensity v * ((1 + u * v) * (1 - u * v) ^ (-(7 / 2))) =
+  7 / 15
+@QuantumGaussianRounding.double_beta_inner_continuousOn : ∀ {g : ℝ → ℝ → ℝ},
+  (∀ u ∈ Set.Ioo 0 1,
+      MeasureTheory.AEStronglyMeasurable (fun v => QuantumGaussianRounding.betaDensity v * g u v)
+        (MeasureTheory.volume.restrict (Set.Ioo 0 1))) →
+    (∀ u₀ ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, ContinuousAt (fun u => g u v) u₀) →
+      (∀ u₀ ∈ Set.Ioo 0 1, ∃ δ > 0, ∃ M, 0 ≤ M ∧ ∀ (u : ℝ), |u - u₀| < δ → ∀ v ∈ Set.Ioo 0 1, |g u v| ≤ M) →
+        ContinuousOn (fun u => ∫ (v : ℝ) in 0..1, QuantumGaussianRounding.betaDensity v * g u v) (Set.Ioo 0 1)
+@QuantumGaussianRounding.double_beta_integrable_of_bound : ∀ {g : ℝ → ℝ → ℝ},
+  (∀ u ∈ Set.Ioo 0 1,
+      IntervalIntegrable (fun v => QuantumGaussianRounding.betaDensity v * g u v) MeasureTheory.volume 0 1) →
+    (∀ u₀ ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, ContinuousAt (fun u => g u v) u₀) →
+      (∃ C, 0 ≤ C ∧ ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, |g u v| ≤ C * (1 - u * v) ^ (-(7 / 2))) →
+        IntervalIntegrable
+          (fun u =>
+            QuantumGaussianRounding.betaDensity u * ∫ (v : ℝ) in 0..1, QuantumGaussianRounding.betaDensity v * g u v)
+          MeasureTheory.volume 0 1
+@QuantumGaussianRounding.double_beta_inv_rpow_eq_tsum : ∀ {a x : ℝ},
+  0 < a →
+    0 ≤ x →
+      x ≤ 1 →
+        (Summable fun j =>
+            QuantumGaussianRounding.pochhammer a j / ↑j.factorial *
+                (QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j) ^ 2 *
+              x ^ (2 * j)) →
+          ∫ (u : ℝ) in 0..1,
+              QuantumGaussianRounding.betaDensity u *
+                ∫ (v : ℝ) in 0..1, QuantumGaussianRounding.betaDensity v * (1 - u * v * x ^ 2) ^ (-a) =
+            ∑' (j : ℕ),
+              QuantumGaussianRounding.pochhammer a j / ↑j.factorial *
+                  (QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j) ^ 2 *
+                x ^ (2 * j)
+@QuantumGaussianRounding.double_beta_inv_rpow_integrable : ∀ {a : ℝ},
+  0 < a →
+    (Summable fun j =>
+        QuantumGaussianRounding.pochhammer a j / ↑j.factorial *
+          (QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j) ^ 2) →
+      IntervalIntegrable
+        (fun u =>
+          QuantumGaussianRounding.betaDensity u *
+            ∫ (v : ℝ) in 0..1, QuantumGaussianRounding.betaDensity v * (1 - u * v) ^ (-a))
+        MeasureTheory.volume 0 1
+QuantumGaussianRounding.double_beta_moment : ∀ (j : ℕ),
+  ∫ (u : ℝ) in 0..1,
+      QuantumGaussianRounding.betaDensity u * ∫ (v : ℝ) in 0..1, QuantumGaussianRounding.betaDensity v * (u * v) ^ j =
+    (QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j) ^ 2
+@QuantumGaussianRounding.edge_guarantee_general : ∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+      L * L.transpose = M →
+        ∀ (idx : Fin edges.length) {k : ℕ},
+          1 ≤ k →
+            k ≤ edges[idx].proj.rank →
+              QuantumGaussianRounding.boundB k * (edges[idx].proj * ρ idx).trace.re ≤
+                QuantumGaussianRounding.expectedEdgeValue L edges[idx]
+@QuantumGaussianRounding.edge_guarantee_strict : ∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+      L * L.transpose = M →
+        ∀ (idx : Fin edges.length),
+          QuantumGaussianRounding.IsStrictlyQuadratic (edges.get idx).proj →
+            ∀ {k : ℕ},
+              1 ≤ k →
+                k ≤ (edges.get idx).proj.rank →
+                  QuantumGaussianRounding.boundC k * ((edges.get idx).proj * ρ idx).trace.re ≤
+                    QuantumGaussianRounding.expectedEdgeValue L (edges.get idx)
+@QuantumGaussianRounding.embedOneQubit_isHermitian : ∀ {n : ℕ} (i : Fin n) {A : Matrix (Fin 2) (Fin 2) ℂ},
+  A.IsHermitian → (QuantumGaussianRounding.embedOneQubit i A).IsHermitian
+@QuantumGaussianRounding.embedOneQubit_mul : ∀ {n : ℕ} (i : Fin n) (A B : Matrix (Fin 2) (Fin 2) ℂ),
+  QuantumGaussianRounding.embedOneQubit i A * QuantumGaussianRounding.embedOneQubit i B =
+    QuantumGaussianRounding.embedOneQubit i (A * B)
+@QuantumGaussianRounding.embedOneQubit_mul_disjoint : ∀ {n : ℕ} {i j : Fin n},
+  i ≠ j →
+    ∀ (A B : Matrix (Fin 2) (Fin 2) ℂ),
+      QuantumGaussianRounding.embedOneQubit i A * QuantumGaussianRounding.embedOneQubit j B =
+        QuantumGaussianRounding.embedTwoQubit i j (QuantumGaussianRounding.twoQubitKron A B)
+@QuantumGaussianRounding.embedOneQubit_one : ∀ {n : ℕ} (i : Fin n), QuantumGaussianRounding.embedOneQubit i 1 = 1
+@QuantumGaussianRounding.embedTwoQubit_mul_productState_trace : ∀ {n : ℕ} {i j : Fin n},
+  i ≠ j →
+    ∀ (P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (θ : Fin n → Fin 3 → ℝ),
+      (QuantumGaussianRounding.embedTwoQubit i j P * QuantumGaussianRounding.productState θ).trace =
+        (P *
+            QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.blochMat (θ i))
+              (QuantumGaussianRounding.blochMat (θ j))).trace
+@QuantumGaussianRounding.exists_angle_cos_sin : ∀ {c s : ℝ}, c ^ 2 + s ^ 2 = 1 → ∃ φ, Real.cos φ = c ∧ Real.sin φ = s
+@QuantumGaussianRounding.exists_gram_factor : ∀ {n : ℕ}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ},
+  M.PosSemidef → ∃ L, L * L.transpose = M
+QuantumGaussianRounding.exists_otherBellRow_of_ne : ∀ (s₀ s : Fin 4),
+  s ≠ s₀ → ∃ k, QuantumGaussianRounding.otherBellRow s₀ k = s
+@QuantumGaussianRounding.exists_sdp_optimum : ∀ {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)),
+  ∃ M ρ,
+    QuantumGaussianRounding.IsSDPFeasible edges M ρ ∧
+      QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges ∧
+        ∀ (M' : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ)
+          (ρ' : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),
+          QuantumGaussianRounding.IsSDPFeasible edges M' ρ' →
+            QuantumGaussianRounding.sdpObjective edges ρ' ≤ QuantumGaussianRounding.sdpOptimum edges
+QuantumGaussianRounding.exists_signed_svd_fin3 : ∀ (T : Matrix (Fin 3) (Fin 3) ℝ),
+  ∃ U V t, QuantumGaussianRounding.IsSO3 U ∧ QuantumGaussianRounding.IsSO3 V ∧ U.transpose * T * V = Matrix.diagonal t
+QuantumGaussianRounding.exists_so3_of_orth_cols : ∀ (b : Fin 3 → Fin 3 → ℝ),
+  (∀ (i j : Fin 3), i ≠ j → ∑ r, b i r * b j r = 0) →
+    ∃ U t, QuantumGaussianRounding.IsSO3 U ∧ ∀ (k r : Fin 3), b k r = t k * U r k
+@QuantumGaussianRounding.exists_su2_of_so3 : ∀ {R : Matrix (Fin 3) (Fin 3) ℝ},
+  QuantumGaussianRounding.IsSO3 R →
+    ∃ U,
+      (U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1) ∧
+        (∀ (b : Fin 3),
+            U * QuantumGaussianRounding.pauli b * U.conjTranspose = ∑ c, ↑(R c b) • QuantumGaussianRounding.pauli c) ∧
+          ∀ (c : Fin 3),
+            U.conjTranspose * QuantumGaussianRounding.pauli c * U = ∑ b, ↑(R c b) • QuantumGaussianRounding.pauli b
+@QuantumGaussianRounding.expectedEdgeValue_eq_rotated_schwinger : ∀ {n m : ℕ}
+  {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+      L * L.transpose = M →
+        ∀ (idx : Fin edges.length),
+          have e := edges[idx];
+          ∃ W a' b' t,
+            (W.conjTranspose * W = 1 ∧ W * W.conjTranspose = 1) ∧
+              (∀ (k : Fin 3), |t k| ≤ 1) ∧
+                QuantumGaussianRounding.IsTwoQubitState (W.conjTranspose * ρ idx * W) ∧
+                  QuantumGaussianRounding.IsTwoQubitProjector (W.conjTranspose * e.proj * W) ∧
+                    (W.conjTranspose * e.proj * W).rank = e.proj.rank ∧
+                      (QuantumGaussianRounding.IsStrictlyQuadratic e.proj →
+                          QuantumGaussianRounding.IsStrictlyQuadratic (W.conjTranspose * e.proj * W)) ∧
+                        W.conjTranspose * ρ idx * W = QuantumGaussianRounding.pauliState a' b' (Matrix.diagonal t) ∧
+                          (W.conjTranspose * e.proj * W * (W.conjTranspose * ρ idx * W)).trace.re =
+                              (e.proj * ρ idx).trace.re ∧
+                            QuantumGaussianRounding.expectedEdgeValue L e =
+                              (W.conjTranspose * e.proj * W *
+                                    QuantumGaussianRounding.pauliState
+                                      (QuantumGaussianRounding.hIntegral (∑ k, a' k ^ 2) • a')
+                                      (QuantumGaussianRounding.hIntegral (∑ k, b' k ^ 2) • b')
+                                      (Matrix.diagonal (QuantumGaussianRounding.qIntegral t))).trace.re
+@QuantumGaussianRounding.expectedEdgeValue_pauliState_diag : ∀ {n m : ℕ}
+  {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+      L * L.transpose = M →
+        ∀ (idx : Fin edges.length) {a b t : Fin 3 → ℝ},
+          ρ idx = QuantumGaussianRounding.pauliState a b (Matrix.diagonal t) →
+            QuantumGaussianRounding.expectedEdgeValue L edges[idx] =
+              (edges[idx].proj *
+                    QuantumGaussianRounding.pauliState (QuantumGaussianRounding.hIntegral (∑ k, a k ^ 2) • a)
+                      (QuantumGaussianRounding.hIntegral (∑ k, b k ^ 2) • b)
+                      (Matrix.diagonal (QuantumGaussianRounding.qIntegral t))).trace.re
+@QuantumGaussianRounding.expectedHamiltonianValue_eq_sum : ∀ {n m : ℕ}
+  (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ) (edges : List (QuantumGaussianRounding.WeightedEdge n)),
+  QuantumGaussianRounding.expectedHamiltonianValue L edges =
+    ∑ idx, edges[idx].weight * QuantumGaussianRounding.expectedEdgeValue L edges[idx]
+QuantumGaussianRounding.fIso_continuousOn : ContinuousOn QuantumGaussianRounding.fIso (Set.Icc 0 1)
+@QuantumGaussianRounding.fIso_eq_hIntegral : ∀ {x : ℝ},
+  0 ≤ x → x ≤ 1 → QuantumGaussianRounding.fIso x = 2 / 3 * x * QuantumGaussianRounding.hIntegral (x ^ 2)
+@QuantumGaussianRounding.fIso_lip_third : ∀ {x₁ x₂ : ℝ},
+  0 ≤ x₁ →
+    x₁ ≤ x₂ → x₂ ≤ 1 / 3 → QuantumGaussianRounding.fIso x₂ - QuantumGaussianRounding.fIso x₁ ≤ 294 / 1000 * (x₂ - x₁)
+QuantumGaussianRounding.fIso_one : QuantumGaussianRounding.fIso 1 = 1 / 3
+QuantumGaussianRounding.fIso_zero : QuantumGaussianRounding.fIso 0 = 0
+@QuantumGaussianRounding.fPolyLo_le_fIso : ∀ {x : ℝ},
+  0 ≤ x → x ≤ 1 → QuantumGaussianRounding.fPolyLo x ≤ QuantumGaussianRounding.fIso x
+QuantumGaussianRounding.fSeriesTerm_eq : ∀ (x : ℝ) (j : ℕ),
+  QuantumGaussianRounding.fSeriesTerm x j = QuantumGaussianRounding.isoCoeff j * x ^ (2 * j)
+QuantumGaussianRounding.four_Q_otherBellRow : ∀ (q : Fin 3 → ℝ) (s₀ : Fin 4) (k : Fin 3),
+  have q' := fun j => QuantumGaussianRounding.bellSign s₀ j * q j;
+  4 * ((1 + ∑ j, QuantumGaussianRounding.bellSign (QuantumGaussianRounding.otherBellRow s₀ k) j * q j) / 4) =
+    1 - q' k - ∑ l ∈ Finset.univ.erase k, (q' l - q' k)
+QuantumGaussianRounding.gToC_add : ∀ (z w : ℤ × ℤ),
+  QuantumGaussianRounding.gToC (QuantumGaussianRounding.gAdd z w) =
+    QuantumGaussianRounding.gToC z + QuantumGaussianRounding.gToC w
+QuantumGaussianRounding.gToC_conj : ∀ (z : ℤ × ℤ),
+  QuantumGaussianRounding.gToC (QuantumGaussianRounding.gConj z) = star (QuantumGaussianRounding.gToC z)
+@QuantumGaussianRounding.gToC_conjT : ∀ {α : Type u_1} {β : Type u_2} (A : Matrix α β (ℤ × ℤ)),
+  (QuantumGaussianRounding.gMatConjT A).map QuantumGaussianRounding.gToC =
+    (A.map QuantumGaussianRounding.gToC).conjTranspose
+QuantumGaussianRounding.gToC_gSum22 : ∀ (f : Fin 2 × Fin 2 → ℤ × ℤ),
+  QuantumGaussianRounding.gToC (QuantumGaussianRounding.gSum22 f) = ∑ k, QuantumGaussianRounding.gToC (f k)
+QuantumGaussianRounding.gToC_gSum4 : ∀ (f : Fin 4 → ℤ × ℤ),
+  QuantumGaussianRounding.gToC (QuantumGaussianRounding.gSum4 f) = ∑ k, QuantumGaussianRounding.gToC (f k)
+@QuantumGaussianRounding.gToC_matMul22 : ∀ {α : Type u_1} {γ : Type u_2} (A : Matrix α (Fin 2 × Fin 2) (ℤ × ℤ))
+  (B : Matrix (Fin 2 × Fin 2) γ (ℤ × ℤ)),
+  (QuantumGaussianRounding.gMatMul22 A B).map QuantumGaussianRounding.gToC =
+    A.map QuantumGaussianRounding.gToC * B.map QuantumGaussianRounding.gToC
+@QuantumGaussianRounding.gToC_matMul4 : ∀ {α : Type u_1} {γ : Type u_2} (A : Matrix α (Fin 4) (ℤ × ℤ))
+  (B : Matrix (Fin 4) γ (ℤ × ℤ)),
+  (QuantumGaussianRounding.gMatMul4 A B).map QuantumGaussianRounding.gToC =
+    A.map QuantumGaussianRounding.gToC * B.map QuantumGaussianRounding.gToC
+QuantumGaussianRounding.gToC_mul : ∀ (z w : ℤ × ℤ),
+  QuantumGaussianRounding.gToC (QuantumGaussianRounding.gMul z w) =
+    QuantumGaussianRounding.gToC z * QuantumGaussianRounding.gToC w
+QuantumGaussianRounding.gauss1_abs : ∫ (x : ℝ), |x| ∂ProbabilityTheory.gaussianReal 0 1 = √(2 / Real.pi)
+@QuantumGaussianRounding.gauss1_exp_sq : ∀ {s : ℝ},
+  0 ≤ s → ∫ (x : ℝ), Real.exp (-s * x ^ 2) ∂ProbabilityTheory.gaussianReal 0 1 = (1 + 2 * s) ^ (-(1 / 2))
+@QuantumGaussianRounding.gauss2_mul_roundedSign : ∀ {α β : ℝ},
+  0 < α ^ 2 + β ^ 2 →
+    ∫ (z : Fin 2 → ℝ),
+        z 0 * QuantumGaussianRounding.roundedSign (α * z 0 + β * z 1) ∂QuantumGaussianRounding.stdGauss 2 =
+      α / √(α ^ 2 + β ^ 2) * √(2 / Real.pi)
+@QuantumGaussianRounding.gauss2_tilted_pair : ∀ {r l t : ℝ},
+  0 ≤ r →
+    0 ≤ l →
+      |t| ≤ 1 →
+        have s := √(1 - t ^ 2);
+        have L := (1 + 2 * r) * (1 + 2 * l) - 4 * r * l * t ^ 2;
+        ∫ (p : ℝ × ℝ),
+              Real.exp
+                (-r * p.1 ^ 2 -
+                  l *
+                    (t * p.1 + s * p.2) ^
+                      2) ∂(ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1) =
+            L ^ (-(1 / 2)) ∧
+          ∫ (p : ℝ × ℝ),
+              p.1 * (t * p.1 + s * p.2) *
+                Real.exp
+                  (-r * p.1 ^ 2 -
+                    l *
+                      (t * p.1 + s * p.2) ^
+                        2) ∂(ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1) =
+            t * L ^ (-(3 / 2))
+QuantumGaussianRounding.gaussianReal_zero_one_eq_withDensity : ProbabilityTheory.gaussianReal 0 1 =
+  MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (QuantumGaussianRounding.stdGaussPDF1 x)
+@QuantumGaussianRounding.hDeriv_intervalIntegrable : ∀ {r s : ℝ},
+  0 ≤ r → r ≤ s → s ≤ 1 → IntervalIntegrable QuantumGaussianRounding.hDeriv MeasureTheory.volume r s
+@QuantumGaussianRounding.hDeriv_le_affine_h : ∀ {s : ℝ},
+  0 ≤ s →
+    s ≤ 1 →
+      8 * QuantumGaussianRounding.hDeriv s ≤
+        344 / 1000 + (2 - 344 / 1000) * (QuantumGaussianRounding.hIntegral s - 424 / 1000) / (76 / 1000)
+@QuantumGaussianRounding.hDeriv_mono : ∀ {s₁ s₂ : ℝ},
+  0 ≤ s₁ → s₁ ≤ s₂ → s₂ ≤ 1 → QuantumGaussianRounding.hDeriv s₁ ≤ QuantumGaussianRounding.hDeriv s₂
+@QuantumGaussianRounding.hDeriv_nonneg : ∀ {s : ℝ}, 0 ≤ s → 0 ≤ QuantumGaussianRounding.hDeriv s
+QuantumGaussianRounding.hDeriv_one : QuantumGaussianRounding.hDeriv 1 = 1 / 4
+QuantumGaussianRounding.hDeriv_zero : QuantumGaussianRounding.hDeriv 0 = QuantumGaussianRounding.hIntegral 0 / 10
+@QuantumGaussianRounding.hIntegral_bounds_01 : ∀ {s : ℝ},
+  0 ≤ s → s ≤ 1 → 424 / 1000 < QuantumGaussianRounding.hIntegral s ∧ QuantumGaussianRounding.hIntegral s ≤ 1 / 2
+@QuantumGaussianRounding.hIntegral_closed_form : ∀ {s : ℝ},
+  0 < s → s ≤ 1 → QuantumGaussianRounding.hIntegral s = ((2 * s - 1) * Real.arcsin √s / √s + √(1 - s)) / (Real.pi * s)
+@QuantumGaussianRounding.hIntegral_eq_sub_sq : ∀ {s : ℝ},
+  0 ≤ s → s ≤ 1 → QuantumGaussianRounding.hIntegral s = 2 / Real.pi * ∫ (t : ℝ) in 0..1, (1 - t ^ 2) / √(1 - s * t ^ 2)
+@QuantumGaussianRounding.hIntegral_eq_tsum : ∀ {s : ℝ},
+  0 ≤ s →
+    s ≤ 1 →
+      QuantumGaussianRounding.hIntegral s = 4 / (3 * Real.pi) * ∑' (j : ℕ), QuantumGaussianRounding.isoCoeff j * s ^ j
+@QuantumGaussianRounding.hIntegral_ge_tangent_one : ∀ {s : ℝ},
+  0 ≤ s → s ≤ 1 → 1 / 2 - (1 - s) / 4 ≤ QuantumGaussianRounding.hIntegral s
+@QuantumGaussianRounding.hIntegral_ge_tangent_zero : ∀ {s : ℝ},
+  0 ≤ s →
+    s ≤ 1 →
+      QuantumGaussianRounding.hIntegral 0 + s * (QuantumGaussianRounding.hIntegral 0 / 10) ≤
+        QuantumGaussianRounding.hIntegral s
+@QuantumGaussianRounding.hIntegral_integral_le_trapezoid : ∀ {r s : ℝ},
+  0 ≤ r →
+    r ≤ s →
+      s ≤ 1 →
+        ∫ (t : ℝ) in r..s, QuantumGaussianRounding.hIntegral t ≤
+          (s - r) * ((QuantumGaussianRounding.hIntegral r + QuantumGaussianRounding.hIntegral s) / 2)
+@QuantumGaussianRounding.hIntegral_intervalIntegrable : ∀ {r s : ℝ},
+  0 ≤ r → r ≤ s → s ≤ 1 → IntervalIntegrable QuantumGaussianRounding.hIntegral MeasureTheory.volume r s
+@QuantumGaussianRounding.hIntegral_mono : ∀ {r s : ℝ},
+  0 ≤ r → r ≤ s → s ≤ 1 → QuantumGaussianRounding.hIntegral r ≤ QuantumGaussianRounding.hIntegral s
+QuantumGaussianRounding.hIntegral_one : QuantumGaussianRounding.hIntegral 1 = 1 / 2
+QuantumGaussianRounding.hIntegral_one_sub_e_gt : 49858 / 100000 < QuantumGaussianRounding.hIntegral (1 - 64 / 10000)
+@QuantumGaussianRounding.hIntegral_secant_bound : ∀ {r s : ℝ},
+  0 ≤ r →
+    r ≤ s →
+      s ≤ 1 →
+        have m := (QuantumGaussianRounding.hIntegral r + QuantumGaussianRounding.hIntegral s) / 2;
+        8 * (QuantumGaussianRounding.hIntegral s - QuantumGaussianRounding.hIntegral r) ≤
+            (s - r) * (344 / 1000 + (2 - 344 / 1000) * (m - 424 / 1000) / (76 / 1000)) ∧
+          8 * (QuantumGaussianRounding.hIntegral s - QuantumGaussianRounding.hIntegral r) ≤ 2 * (s - r)
+@QuantumGaussianRounding.hIntegral_secant_exists : ∀ {r l : ℝ},
+  0 ≤ r →
+    r ≤ 1 →
+      0 ≤ l →
+        l ≤ 1 →
+          have m := (QuantumGaussianRounding.hIntegral (r ^ 2) + QuantumGaussianRounding.hIntegral (l ^ 2)) / 2;
+          ∃ b0,
+            (QuantumGaussianRounding.hIntegral (r ^ 2) - QuantumGaussianRounding.hIntegral (l ^ 2)) / 2 =
+                b0 * ((r ^ 2 - l ^ 2) / 16) ∧
+              424 / 1000 ≤ m ∧
+                m ≤ 1 / 2 ∧ 0 ≤ b0 ∧ b0 ≤ 2 ∧ b0 ≤ 344 / 1000 + (2 - 344 / 1000) * (m - 424 / 1000) / (76 / 1000)
+@QuantumGaussianRounding.hIntegral_sub_eq_integral_hDeriv : ∀ {r s : ℝ},
+  0 ≤ r →
+    r ≤ s →
+      s ≤ 1 →
+        QuantumGaussianRounding.hIntegral s - QuantumGaussianRounding.hIntegral r =
+          ∫ (t : ℝ) in r..s, QuantumGaussianRounding.hDeriv t
+@QuantumGaussianRounding.hIntegral_sub_le_quarter : ∀ {r s : ℝ},
+  0 ≤ r → r ≤ s → s ≤ 1 → QuantumGaussianRounding.hIntegral s - QuantumGaussianRounding.hIntegral r ≤ 1 / 4 * (s - r)
+QuantumGaussianRounding.hIntegral_zero : QuantumGaussianRounding.hIntegral 0 = 4 / (3 * Real.pi)
+QuantumGaussianRounding.hIntegral_zero_bounds : 424413 / 1000000 < QuantumGaussianRounding.hIntegral 0 ∧
+  QuantumGaussianRounding.hIntegral 0 < 424414 / 1000000
+@QuantumGaussianRounding.hamiltonian_guarantee_general_feasible : ∀ {n m : ℕ}
+  {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+      L * L.transpose = M →
+        ∀ {k : ℕ},
+          1 ≤ k →
+            (∀ e ∈ edges, k ≤ e.proj.rank) →
+              QuantumGaussianRounding.boundB k * QuantumGaussianRounding.sdpObjective edges ρ ≤
+                QuantumGaussianRounding.expectedHamiltonianValue L edges
+@QuantumGaussianRounding.hamiltonian_guarantee_general_optimal : ∀ {n m : ℕ}
+  {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges →
+      ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+        L * L.transpose = M →
+          ∀ {k : ℕ},
+            1 ≤ k →
+              (∀ e ∈ edges, k ≤ e.proj.rank) →
+                QuantumGaussianRounding.boundB k *
+                      QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤
+                    QuantumGaussianRounding.boundB k * QuantumGaussianRounding.sdpOptimum edges ∧
+                  QuantumGaussianRounding.boundB k * QuantumGaussianRounding.sdpOptimum edges ≤
+                    QuantumGaussianRounding.expectedHamiltonianValue L edges
+@QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible : ∀ {n m : ℕ}
+  {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+      L * L.transpose = M →
+        ∀ {k : ℕ},
+          1 ≤ k →
+            (∀ e ∈ edges, k ≤ e.proj.rank) →
+              (∀ e ∈ edges, QuantumGaussianRounding.IsStrictlyQuadratic e.proj) →
+                QuantumGaussianRounding.boundC k * QuantumGaussianRounding.sdpObjective edges ρ ≤
+                  QuantumGaussianRounding.expectedHamiltonianValue L edges
+@QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal : ∀ {n m : ℕ}
+  {edges : List (QuantumGaussianRounding.WeightedEdge n)}
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges →
+      ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+        L * L.transpose = M →
+          ∀ {k : ℕ},
+            1 ≤ k →
+              (∀ e ∈ edges, k ≤ e.proj.rank) →
+                (∀ e ∈ edges, QuantumGaussianRounding.IsStrictlyQuadratic e.proj) →
+                  QuantumGaussianRounding.boundC k *
+                        QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤
+                      QuantumGaussianRounding.boundC k * QuantumGaussianRounding.sdpOptimum edges ∧
+                    QuantumGaussianRounding.boundC k * QuantumGaussianRounding.sdpOptimum edges ≤
+                      QuantumGaussianRounding.expectedHamiltonianValue L edges
+@QuantumGaussianRounding.hasSum_pochhammer_inv_rpow : ∀ {a : ℝ},
+  0 < a →
+    ∀ {x : ℝ},
+      0 ≤ x → x < 1 → HasSum (fun j => QuantumGaussianRounding.pochhammer a j / ↑j.factorial * x ^ j) ((1 - x) ^ (-a))
+@QuantumGaussianRounding.hodgeDual_conj_orth : ∀ {O A : Matrix (Fin 4) (Fin 4) ℝ},
+  O.transpose * O = 1 →
+    QuantumGaussianRounding.IsSkew4 A →
+      O.transpose * QuantumGaussianRounding.hodgeDual A * O =
+        O.det • QuantumGaussianRounding.hodgeDual (O.transpose * A * O)
+@QuantumGaussianRounding.hodgeDual_involutive : ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 A → QuantumGaussianRounding.hodgeDual (QuantumGaussianRounding.hodgeDual A) = A
+QuantumGaussianRounding.hodgeDual_isSkew : ∀ (A : Matrix (Fin 4) (Fin 4) ℝ),
+  QuantumGaussianRounding.IsSkew4 (QuantumGaussianRounding.hodgeDual A)
+QuantumGaussianRounding.hodgeDual_skewFromXY : ∀ (X Y : Fin 3 → ℝ),
+  QuantumGaussianRounding.hodgeDual (QuantumGaussianRounding.skewFromXY X Y) = QuantumGaussianRounding.skewFromXY X (-Y)
+QuantumGaussianRounding.hornerCeilFrom_ge : ∀ (c : ℕ → ℕ) (num den : ℕ),
+  0 < den →
+    ∀ (m start : ℕ),
+      ∑ k ∈ Finset.range m, ↑(c (start + k)) * (↑num / ↑den) ^ k ≤
+        ↑(QuantumGaussianRounding.hornerCeilFrom c num den start m)
+QuantumGaussianRounding.hornerFloorFrom_le : ∀ (c : ℕ → ℕ) (num den : ℕ),
+  0 < den →
+    ∀ (m start : ℕ),
+      ↑(QuantumGaussianRounding.hornerFloorFrom c num den start m) ≤
+        ∑ k ∈ Finset.range m, ↑(c (start + k)) * (↑num / ↑den) ^ k
+@QuantumGaussianRounding.hypersimplex_fin4_pair_lower : ∀ {v f : Fin 4 → ℝ} {c0 : ℝ},
+  (∀ (i : Fin 4), 0 ≤ v i) →
+    (∀ (i : Fin 4), v i ≤ 1) → ∑ i, v i = 2 → (∀ (i j : Fin 4), i ≠ j → c0 ≤ f i + f j) → c0 ≤ ∑ i, v i * f i
+QuantumGaussianRounding.integral_arcsin_sub_div_four_x : ∫ (x : ℝ) in 0..1,
+    ((2 * x ^ 2 - 1) * Real.arcsin x + x * √(1 - x ^ 2)) / (4 * x) =
+  Real.pi / 8 * (1 - Real.log 2)
+@QuantumGaussianRounding.integral_exp_neg_mul_sq_add_linear' : ∀ {a : ℝ},
+  0 < a → ∀ (b : ℝ), ∫ (x : ℝ), Real.exp (-a * x ^ 2 + b * x) = √(Real.pi / a) * Real.exp (b ^ 2 / (4 * a))
+@QuantumGaussianRounding.integral_gaussianReal_eq_volume : ∀ {f : ℝ → ℝ},
+  ∫ (x : ℝ), f x ∂ProbabilityTheory.gaussianReal 0 1 = ∫ (x : ℝ), QuantumGaussianRounding.stdGaussPDF1 x * f x
+QuantumGaussianRounding.integral_log_sin_zero_pi_div_two : ∫ (θ : ℝ) in 0..Real.pi / 2, Real.log (Real.sin θ) =
+  -(Real.pi / 2) * Real.log 2
+QuantumGaussianRounding.integral_mul_cot_zero_pi_div_two : ∫ (θ : ℝ) in 0..Real.pi / 2, θ * Real.cos θ / Real.sin θ =
+  Real.pi / 2 * Real.log 2
+@QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_add_linear' : ∀ {a : ℝ},
+  0 < a →
+    ∀ (b : ℝ), ∫ (x : ℝ), x * Real.exp (-a * x ^ 2 + b * x) = b / (2 * a) * √(Real.pi / a) * Real.exp (b ^ 2 / (4 * a))
+QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_eq_zero : ∀ (a : ℝ), ∫ (x : ℝ), x * Real.exp (-a * x ^ 2) = 0
+@QuantumGaussianRounding.integral_pow_le_trapezoid : ∀ {r s : ℝ},
+  0 ≤ r → r ≤ s → ∀ (j : ℕ), ∫ (t : ℝ) in r..s, t ^ j ≤ (s - r) * (r ^ j + s ^ j) / 2
+@QuantumGaussianRounding.integral_sq_exp_neg_mul_sq' : ∀ {a : ℝ},
+  0 < a → ∫ (x : ℝ), x ^ 2 * Real.exp (-a * x ^ 2) = √(Real.pi / a) / (2 * a)
+@QuantumGaussianRounding.integral_tsum_pow_series : ∀ {c : ℕ → ℝ},
+  (∀ (n : ℕ), 0 ≤ c n) →
+    ∀ (k : ℕ → ℕ) {r : ℝ},
+      0 ≤ r →
+        (Summable fun n => c n * r ^ k n) →
+          ∫ (t : ℝ) in 0..r, ∑' (n : ℕ), c n * t ^ k n = ∑' (n : ℕ), c n * r ^ (k n + 1) / (↑(k n) + 1)
+@QuantumGaussianRounding.intervalIntegrable_congr_eq : ∀ {f g : ℝ → ℝ},
+  IntervalIntegrable f MeasureTheory.volume 0 1 → (∀ (x : ℝ), f x = g x) → IntervalIntegrable g MeasureTheory.volume 0 1
+QuantumGaussianRounding.intervalIntegrable_log_sin : IntervalIntegrable (fun θ => Real.log (Real.sin θ))
+  MeasureTheory.volume 0 (Real.pi / 2)
+QuantumGaussianRounding.intervalIntegrable_rpow_neg_half_mul_exp : ∀ (R A : ℝ),
+  0 ≤ R → IntervalIntegrable (fun s => s ^ (-(1 / 2)) * Real.exp (-s * A)) MeasureTheory.volume 0 R
+QuantumGaussianRounding.inv_sqrt_two_sq : (↑√2)⁻¹ * (↑√2)⁻¹ = 1 / 2
+@QuantumGaussianRounding.isSkew4_diag_zero : ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 A → ∀ (i : Fin 4), A i i = 0
+@QuantumGaussianRounding.isSkew4_entry_neg : ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 A → ∀ (i j : Fin 4), A j i = -A i j
+@QuantumGaussianRounding.isSkew4_eq_skewFromXY : ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 A →
+    A = QuantumGaussianRounding.skewFromXY (QuantumGaussianRounding.skewX A) (QuantumGaussianRounding.skewY A)
+QuantumGaussianRounding.isoCoeffRat_cast : ∀ (j : ℕ),
+  ↑(QuantumGaussianRounding.isoCoeffRat j) = QuantumGaussianRounding.isoCoeff j
+QuantumGaussianRounding.isoCoeff_le_inv_sq : ∀ (j : ℕ), QuantumGaussianRounding.isoCoeff j ≤ 1 / (↑j + 1 / 2) ^ 2
+QuantumGaussianRounding.isoCoeff_pos : ∀ (j : ℕ), 0 < QuantumGaussianRounding.isoCoeff j
+QuantumGaussianRounding.isoCoeff_succ : ∀ (j : ℕ),
+  QuantumGaussianRounding.isoCoeff (j + 1) =
+    QuantumGaussianRounding.isoCoeff j * ((2 * ↑j + 1) ^ 2 / ((2 * ↑j + 5) * (2 * ↑j + 2)))
+QuantumGaussianRounding.isoCoeff_weighted_sq_le : ∀ (j : ℕ),
+  ((↑j + 1 / 2) * (↑j + 3 / 2) * QuantumGaussianRounding.isoCoeff j) ^ 2 ≤ 9 / 16 / (2 * ↑j + 1)
+QuantumGaussianRounding.isoCoeff_zero : QuantumGaussianRounding.isoCoeff 0 = 1
+QuantumGaussianRounding.isoDerivPartSumRat_cast : ∀ (q : ℚ) (N : ℕ),
+  ↑(QuantumGaussianRounding.isoDerivPartSumRat q N) =
+    ∑ j ∈ Finset.range N, (2 * ↑j + 1) * QuantumGaussianRounding.isoCoeff j * ↑q ^ j
+QuantumGaussianRounding.isoPartSumRat_cast : ∀ (q : ℚ) (N : ℕ),
+  ↑(QuantumGaussianRounding.isoPartSumRat q N) = ∑ j ∈ Finset.range N, QuantumGaussianRounding.isoCoeff j * ↑q ^ j
+QuantumGaussianRounding.kronG_map : ∀ (A B : Matrix (Fin 2) (Fin 2) (ℤ × ℤ)),
+  (QuantumGaussianRounding.kronG A B).map QuantumGaussianRounding.gToC =
+    QuantumGaussianRounding.twoQubitKron (A.map QuantumGaussianRounding.gToC) (B.map QuantumGaussianRounding.gToC)
+QuantumGaussianRounding.lagrange_fin4 : ∀ (a b : Fin 4 → ℝ),
+  (∑ i, a i ^ 2) * ∑ i, b i ^ 2 - (a ⬝ᵥ b) ^ 2 =
+    (a 0 * b 1 - a 1 * b 0) ^ 2 + (a 0 * b 2 - a 2 * b 0) ^ 2 + (a 0 * b 3 - a 3 * b 0) ^ 2 +
+          (a 1 * b 2 - a 2 * b 1) ^ 2 +
+        (a 1 * b 3 - a 3 * b 1) ^ 2 +
+      (a 2 * b 3 - a 3 * b 2) ^ 2
+@QuantumGaussianRounding.lambdaMax_le_sdpOptimum : ∀ {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)),
+  QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤
+    QuantumGaussianRounding.sdpOptimum edges
+@QuantumGaussianRounding.linear_gauss4_axis_eq_hIntegral : ∀ {r : ℝ},
+  0 ≤ r →
+    r ≤ 1 →
+      ∀ (k : Fin 3),
+        ∫ (z : Fin 4 → ℝ),
+            QuantumGaussianRounding.roundedSign (r * z 1 + √(1 - r ^ 2) * z 0) *
+              QuantumGaussianRounding.unitNormalize (fun j => z j.succ) k ∂QuantumGaussianRounding.stdGauss 4 =
+          if k = 0 then r * QuantumGaussianRounding.hIntegral (r ^ 2) else 0
+@QuantumGaussianRounding.linear_gauss4_eq_hIntegral : ∀ {a : Fin 3 → ℝ},
+  ∑ j, a j ^ 2 ≤ 1 →
+    ∀ (k : Fin 3),
+      ∫ (z : Fin 4 → ℝ),
+          QuantumGaussianRounding.roundedSign ((a ⬝ᵥ fun j => z j.succ) + √(1 - ∑ j, a j ^ 2) * z 0) *
+            QuantumGaussianRounding.unitNormalize (fun j => z j.succ) k ∂QuantumGaussianRounding.stdGauss 4 =
+        QuantumGaussianRounding.hIntegral (∑ j, a j ^ 2) * a k
+@QuantumGaussianRounding.lintegral_fin_prod_eq_prod' : ∀ {n : ℕ} {μ : Fin n → MeasureTheory.Measure ℝ}
+  [∀ (i : Fin n), MeasureTheory.SigmaFinite (μ i)] (f : Fin n → ℝ → ENNReal),
+  (∀ (i : Fin n), Measurable (f i)) →
+    ∫⁻ (x : Fin n → ℝ), ∏ i, f i (x i) ∂MeasureTheory.Measure.pi μ = ∏ i, ∫⁻ (x : ℝ), f i x ∂μ i
+@QuantumGaussianRounding.local_so3_conj_preserves_strictlyQuadratic : ∀ {U V : Matrix (Fin 3) (Fin 3) ℝ}
+  {Uq Vq : Matrix (Fin 2) (Fin 2) ℂ},
+  Uq.conjTranspose * Uq = 1 ∧ Uq * Uq.conjTranspose = 1 →
+    Vq.conjTranspose * Vq = 1 ∧ Vq * Vq.conjTranspose = 1 →
+      (∀ (b : Fin 3),
+          Uq * QuantumGaussianRounding.pauli b * Uq.conjTranspose = ∑ c, ↑(U c b) • QuantumGaussianRounding.pauli c) →
+        (∀ (b : Fin 3),
+            Vq * QuantumGaussianRounding.pauli b * Vq.conjTranspose = ∑ c, ↑(V c b) • QuantumGaussianRounding.pauli c) →
+          ∀ {P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+            QuantumGaussianRounding.IsStrictlyQuadratic P →
+              QuantumGaussianRounding.IsStrictlyQuadratic
+                ((QuantumGaussianRounding.twoQubitKron Uq Vq).conjTranspose * P *
+                  QuantumGaussianRounding.twoQubitKron Uq Vq)
+QuantumGaussianRounding.log_two_bounds_d11 : 69314718055 / 10 ^ 11 < Real.log 2 ∧ Real.log 2 < 69314718057 / 10 ^ 11
+QuantumGaussianRounding.machin_pi : Real.pi = 16 * Real.arctan (1 / 5) - 4 * Real.arctan (1 / 239)
+@QuantumGaussianRounding.mat3_eq_so3Z : ∀ {Q : Matrix (Fin 3) (Fin 3) ℝ} {γ : ℝ},
+  Q 0 0 = Real.cos γ →
+    Q 0 1 = -Real.sin γ →
+      Q 0 2 = 0 →
+        Q 1 0 = Real.sin γ →
+          Q 1 1 = Real.cos γ →
+            Q 1 2 = 0 → Q 2 0 = 0 → Q 2 1 = 0 → Q 2 2 = 1 → Q = QuantumGaussianRounding.so3AxisRot 2 γ
+@QuantumGaussianRounding.mem_certIntervals_of_Icc : ∀ {T : ℝ},
+  0 ≤ T →
+    T ≤ 1 / 4 →
+      ∃ p ∈ QuantumGaussianRounding.certIntervals,
+        p.1 ≤ p.2 ∧
+          p.2 ≤ 320 ∧ ↑p.1 / ↑QuantumGaussianRounding.certDen ≤ T ∧ T ≤ ↑p.2 / ↑QuantumGaussianRounding.certDen
+@QuantumGaussianRounding.mul_mul_sq_le_one : ∀ {u v t : ℝ},
+  0 ≤ u → u ≤ 1 → 0 ≤ v → v ≤ 1 → t ^ 2 ≤ 1 → u * v * t ^ 2 ≤ 1
+QuantumGaussianRounding.mul_two_add_three_q0Coeff : ∀ (n : ℕ),
+  (2 * ↑n + 3) * QuantumGaussianRounding.q0Coeff n = 2 * (4 / (3 * Real.pi) * QuantumGaussianRounding.isoCoeff n)
+QuantumGaussianRounding.oneG2_map : QuantumGaussianRounding.oneG2.map QuantumGaussianRounding.gToC = 1
+QuantumGaussianRounding.oneQubit_pauli_expansion : ∀ (M : Matrix (Fin 2) (Fin 2) ℂ),
+  2 • M = M.trace • 1 + ∑ a, (M * QuantumGaussianRounding.pauli a).trace • QuantumGaussianRounding.pauli a
+@QuantumGaussianRounding.one_sub_mul_le_one_sub_mul_sq : ∀ {u v t : ℝ},
+  0 ≤ u → 0 ≤ v → t ^ 2 ≤ 1 → 1 - u * v ≤ 1 - u * v * t ^ 2
+@QuantumGaussianRounding.one_sub_mul_mul_sq_pos : ∀ {u v t : ℝ},
+  0 < u → u < 1 → 0 ≤ v → v ≤ 1 → t ^ 2 ≤ 1 → 0 < 1 - u * v * t ^ 2
+QuantumGaussianRounding.optimal_sharpness_rankThree : ∃ e M L ρ,
+  e.weight = 1 ∧
+    e.proj = QuantumGaussianRounding.P3_proj ∧
+      e.proj.rank = 3 ∧
+        QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧
+          ρ = (1 / 3) • QuantumGaussianRounding.P3_proj ∧
+            (QuantumGaussianRounding.IsSDPFeasible [e] M fun x => ρ) ∧
+              L * L.transpose = M ∧
+                (QuantumGaussianRounding.sdpObjective [e] fun x => ρ) = 1 ∧
+                  QuantumGaussianRounding.sdpOptimum [e] = 1 ∧
+                    QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian [e]) = 1 ∧
+                      QuantumGaussianRounding.expectedHamiltonianValue L [e] = QuantumGaussianRounding.B3
+QuantumGaussianRounding.optimal_sharpness_rankTwo : ∃ e M L ρ,
+  e.weight = 1 ∧
+    e.proj = QuantumGaussianRounding.P2_proj ∧
+      e.proj.rank = 2 ∧
+        QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧
+          ρ = (1 / 2) • QuantumGaussianRounding.P2_proj ∧
+            (QuantumGaussianRounding.IsSDPFeasible [e] M fun x => ρ) ∧
+              L * L.transpose = M ∧
+                (QuantumGaussianRounding.sdpObjective [e] fun x => ρ) = 1 ∧
+                  QuantumGaussianRounding.sdpOptimum [e] = 1 ∧
+                    QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian [e]) = 1 ∧
+                      QuantumGaussianRounding.expectedHamiltonianValue L [e] = QuantumGaussianRounding.B2
+QuantumGaussianRounding.otherBellRow_inj : ∀ (s₀ : Fin 4), Function.Injective (QuantumGaussianRounding.otherBellRow s₀)
+QuantumGaussianRounding.otherBellRow_ne : ∀ (s₀ : Fin 4) (k : Fin 3), QuantumGaussianRounding.otherBellRow s₀ k ≠ s₀
+@QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12 : ∀ {n m : ℕ}
+  (edges : List (QuantumGaussianRounding.WeightedEdge n))
+  {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}
+  {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsSDPFeasible edges M ρ →
+    QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges →
+      ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},
+        L * L.transpose = M →
+          ∀ {k : ℕ},
+            k = 1 ∨ k = 2 ∨ k = 3 →
+              (∀ e ∈ edges, k ≤ e.proj.rank) →
+                have conjRatio := fun j =>
+                  if j = 1 then 498 / 1000 else if j = 2 then 653 / 1000 else if j = 3 then 821 / 1000 else 1;
+                conjRatio k * QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤
+                    conjRatio k * QuantumGaussianRounding.sdpOptimum edges ∧
+                  conjRatio k * QuantumGaussianRounding.sdpOptimum edges ≤
+                    QuantumGaussianRounding.expectedHamiltonianValue L edges
+@QuantumGaussianRounding.partialTraceTwoQubit_props : ∀ {n : ℕ} {i j : Fin n} (hij : i ≠ j)
+  {σ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ},
+  QuantumGaussianRounding.IsMultiQubitState σ →
+    QuantumGaussianRounding.IsTwoQubitState (QuantumGaussianRounding.partialTraceTwoQubit hij σ) ∧
+      ∀ (Q : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),
+        (Q * QuantumGaussianRounding.partialTraceTwoQubit hij σ).trace =
+          (QuantumGaussianRounding.embedTwoQubit i j Q * σ).trace
+QuantumGaussianRounding.pauliG_map : ∀ (a : Fin 3),
+  (QuantumGaussianRounding.pauliG a).map QuantumGaussianRounding.gToC = QuantumGaussianRounding.pauli a
+@QuantumGaussianRounding.pauliState_conj_local_so3 : ∀ {U V : Matrix (Fin 3) (Fin 3) ℝ}
+  {Uq Vq : Matrix (Fin 2) (Fin 2) ℂ},
+  Uq.conjTranspose * Uq = 1 ∧ Uq * Uq.conjTranspose = 1 →
+    Vq.conjTranspose * Vq = 1 ∧ Vq * Vq.conjTranspose = 1 →
+      (∀ (c : Fin 3),
+          Uq.conjTranspose * QuantumGaussianRounding.pauli c * Uq = ∑ d, ↑(U c d) • QuantumGaussianRounding.pauli d) →
+        (∀ (c : Fin 3),
+            Vq.conjTranspose * QuantumGaussianRounding.pauli c * Vq = ∑ d, ↑(V c d) • QuantumGaussianRounding.pauli d) →
+          ∀ (a b : Fin 3 → ℝ) (T : Matrix (Fin 3) (Fin 3) ℝ),
+            have W := QuantumGaussianRounding.twoQubitKron Uq Vq;
+            W.conjTranspose * QuantumGaussianRounding.pauliState a b T * W =
+              QuantumGaussianRounding.pauliState (U.transpose.mulVec a) (V.transpose.mulVec b) (U.transpose * T * V)
+@QuantumGaussianRounding.pauliState_diag_marginal_normSq_le_one : ∀ {a b t : Fin 3 → ℝ},
+  (QuantumGaussianRounding.pauliState a b (Matrix.diagonal t)).PosSemidef → ∑ k, a k ^ 2 ≤ 1 ∧ ∑ k, b k ^ 2 ≤ 1
+QuantumGaussianRounding.pauliState_isHermitian : ∀ (a b : Fin 3 → ℝ) (T : Matrix (Fin 3) (Fin 3) ℝ),
+  (QuantumGaussianRounding.pauliState a b T).IsHermitian
+QuantumGaussianRounding.pauliState_moments : ∀ (a b : Fin 3 → ℝ) (T : Matrix (Fin 3) (Fin 3) ℝ),
+  (QuantumGaussianRounding.pauliState a b T).trace = 1 ∧
+    (∀ (i : Fin 3),
+        (QuantumGaussianRounding.pauliState a b T *
+              QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli i) 1).trace =
+          ↑(a i)) ∧
+      (∀ (j : Fin 3),
+          (QuantumGaussianRounding.pauliState a b T *
+                QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli j)).trace =
+            ↑(b j)) ∧
+        ∀ (i j : Fin 3),
+          (QuantumGaussianRounding.pauliState a b T *
+                QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli i)
+                  (QuantumGaussianRounding.pauli j)).trace =
+            ↑(T i j)
+QuantumGaussianRounding.pauli_isHermitian : ∀ (a : Fin 3), (QuantumGaussianRounding.pauli a).IsHermitian
+QuantumGaussianRounding.pauli_mul_table : QuantumGaussianRounding.pauli 0 * QuantumGaussianRounding.pauli 1 =
+    Complex.I • QuantumGaussianRounding.pauli 2 ∧
+  QuantumGaussianRounding.pauli 1 * QuantumGaussianRounding.pauli 0 = -Complex.I • QuantumGaussianRounding.pauli 2 ∧
+    QuantumGaussianRounding.pauli 1 * QuantumGaussianRounding.pauli 2 = Complex.I • QuantumGaussianRounding.pauli 0 ∧
+      QuantumGaussianRounding.pauli 2 * QuantumGaussianRounding.pauli 1 = -Complex.I • QuantumGaussianRounding.pauli 0 ∧
+        QuantumGaussianRounding.pauli 2 * QuantumGaussianRounding.pauli 0 =
+            Complex.I • QuantumGaussianRounding.pauli 1 ∧
+          QuantumGaussianRounding.pauli 0 * QuantumGaussianRounding.pauli 2 =
+            -Complex.I • QuantumGaussianRounding.pauli 1
+QuantumGaussianRounding.pauli_mul_trace : ∀ (a b : Fin 3),
+  (QuantumGaussianRounding.pauli a * QuantumGaussianRounding.pauli b).trace = if a = b then 2 else 0
+QuantumGaussianRounding.pauli_sq : ∀ (a : Fin 3), QuantumGaussianRounding.pauli a * QuantumGaussianRounding.pauli a = 1
+QuantumGaussianRounding.pauli_trace : ∀ (a : Fin 3), (QuantumGaussianRounding.pauli a).trace = 0
+@QuantumGaussianRounding.perpUnit3_spec : ∀ {u : Fin 3 → ℝ},
+  ∑ k, u k ^ 2 = 1 →
+    ∑ k, QuantumGaussianRounding.perpUnit3 u k ^ 2 = 1 ∧ ∑ k, u k * QuantumGaussianRounding.perpUnit3 u k = 0
+QuantumGaussianRounding.pfaffian_conj : ∀ (O A : Matrix (Fin 4) (Fin 4) ℝ),
+  QuantumGaussianRounding.IsSkew4 A →
+    QuantumGaussianRounding.pfaffian (O.transpose * A * O) = O.det * QuantumGaussianRounding.pfaffian A
+@QuantumGaussianRounding.pfaffian_eq_perm_sum : ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 A →
+    8 * QuantumGaussianRounding.pfaffian A = ∑ σ, ↑↑(Equiv.Perm.sign σ) * A (σ 0) (σ 1) * A (σ 2) (σ 3)
+QuantumGaussianRounding.pfaffian_eq_sq_sub : ∀ (A : Matrix (Fin 4) (Fin 4) ℝ),
+  QuantumGaussianRounding.pfaffian A =
+    ∑ a, QuantumGaussianRounding.skewX A a ^ 2 - ∑ a, QuantumGaussianRounding.skewY A a ^ 2
+QuantumGaussianRounding.pi_bounds_d13 : 31415926535897 / 10 ^ 13 < Real.pi ∧ Real.pi < 31415926535898 / 10 ^ 13
+QuantumGaussianRounding.poch2_cast : ∀ (a2 n : ℕ),
+  ↑(QuantumGaussianRounding.poch2 a2 n) / 2 ^ n = QuantumGaussianRounding.pochhammer (↑a2 / 2) n
+QuantumGaussianRounding.pochhammer_half_div_five_halves : ∀ (j : ℕ),
+  QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j =
+    3 / ((2 * ↑j + 1) * (2 * ↑j + 3))
+@QuantumGaussianRounding.pochhammer_pos : ∀ {a : ℝ}, 0 < a → ∀ (j : ℕ), 0 < QuantumGaussianRounding.pochhammer a j
+QuantumGaussianRounding.pochhammer_succ : ∀ (a : ℝ) (j : ℕ),
+  QuantumGaussianRounding.pochhammer a (j + 1) = QuantumGaussianRounding.pochhammer a j * (a + ↑j)
+QuantumGaussianRounding.pochhammer_three_halves_eq : ∀ (n : ℕ),
+  QuantumGaussianRounding.pochhammer (3 / 2) n = (2 * ↑n + 1) * QuantumGaussianRounding.pochhammer (1 / 2) n
+QuantumGaussianRounding.pochhammer_zero : ∀ (a : ℝ), QuantumGaussianRounding.pochhammer a 0 = 1
+@QuantumGaussianRounding.posSemidef_trace_mul_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι]
+  {A B : Matrix ι ι ℂ}, A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re
+@QuantumGaussianRounding.pow_ge_tangent_nonneg : ∀ {k : ℕ},
+  1 ≤ k → ∀ {u v : ℝ}, 0 ≤ u → 0 ≤ v → v ^ k + ↑k * v ^ (k - 1) * (u - v) ≤ u ^ k
+@QuantumGaussianRounding.projector_spectral_props : ∀ {P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsTwoQubitProjector P →
+    P.PosSemidef ∧ (1 - P).PosSemidef ∧ P.trace = ↑P.rank ∧ P.rank ≤ 4 ∧ (P.rank = 4 → P = 1)
+QuantumGaussianRounding.q0Coeff_eq_schwinger : ∀ (n : ℕ),
+  QuantumGaussianRounding.q0Coeff n =
+    QuantumGaussianRounding.cConst * (QuantumGaussianRounding.pochhammer (3 / 2) n / ↑n.factorial) *
+      (QuantumGaussianRounding.pochhammer (1 / 2) n / QuantumGaussianRounding.pochhammer (5 / 2) n) ^ 2
+QuantumGaussianRounding.q0Coeff_pos : ∀ (n : ℕ), 0 < QuantumGaussianRounding.q0Coeff n
+@QuantumGaussianRounding.q0Func_eq_tsum : ∀ {t : ℝ},
+  0 ≤ t → t ≤ 1 → QuantumGaussianRounding.q0Func t = ∑' (n : ℕ), QuantumGaussianRounding.q0Coeff n * t ^ (2 * n + 1)
+@QuantumGaussianRounding.q0Func_le_qIntegral : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ {a : Fin 3}, 0 ≤ t a → QuantumGaussianRounding.q0Func (t a) ≤ QuantumGaussianRounding.qIntegral t a
+QuantumGaussianRounding.q0Func_one_eq : QuantumGaussianRounding.q0Func 1 = 1 - Real.log 2
+@QuantumGaussianRounding.q0Func_tangent_lower : ∀ {t : ℝ},
+  0 ≤ t → t ≤ 1 → 1 - Real.log 2 - (2 * Real.log 2 - 1) * (1 - t) ≤ QuantumGaussianRounding.q0Func t
+@QuantumGaussianRounding.qIntegral_divdiff_bounds : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ {i j : Fin 3},
+      t j ≤ t i →
+        QuantumGaussianRounding.cConst * (t i - t j) ≤
+            QuantumGaussianRounding.qIntegral t i - QuantumGaussianRounding.qIntegral t j ∧
+          QuantumGaussianRounding.qIntegral t i - QuantumGaussianRounding.qIntegral t j ≤ 7 / 15 * (t i - t j)
+@QuantumGaussianRounding.qIntegral_ge_third_sub_pos : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ (k : Fin 3),
+      1 / 3 * t k - (1 / 3 - QuantumGaussianRounding.cConst) * max (t k) 0 ≤ QuantumGaussianRounding.qIntegral t k
+@QuantumGaussianRounding.qIntegral_iso : ∀ {x : ℝ},
+  0 ≤ x → x ≤ 1 → ∀ (a : Fin 3), QuantumGaussianRounding.qIntegral (fun x_1 => x) a = QuantumGaussianRounding.fIso x
+@QuantumGaussianRounding.qIntegral_outer_integrable : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ (a : Fin 3),
+      IntervalIntegrable
+        (fun u =>
+          QuantumGaussianRounding.betaDensity u *
+            ∫ (v : ℝ) in 0..1,
+              (QuantumGaussianRounding.betaDensity v * ∏ k, (1 - u * v * t k ^ 2) ^ (-(1 / 2))) *
+                (t a / (1 - u * v * t a ^ 2)))
+        MeasureTheory.volume 0 1
+QuantumGaussianRounding.qIntegral_perm : ∀ (t : Fin 3 → ℝ) (σ : Equiv.Perm (Fin 3)) (a : Fin 3),
+  QuantumGaussianRounding.qIntegral (t ∘ ⇑σ) a = QuantumGaussianRounding.qIntegral t (σ a)
+@QuantumGaussianRounding.qIntegral_rankTwo_lower : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ (a : Fin 3), 1 - Real.log 2 - 3863 / 10000 * (1 - t a) ≤ QuantumGaussianRounding.qIntegral t a
+@QuantumGaussianRounding.qIntegral_ratio_bounds : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ {a : Fin 3},
+      0 ≤ t a →
+        QuantumGaussianRounding.cConst * t a ≤ QuantumGaussianRounding.qIntegral t a ∧
+          QuantumGaussianRounding.qIntegral t a ≤ 1 / 3 * t a
+QuantumGaussianRounding.qIntegral_sign_flip : ∀ (t s : Fin 3 → ℝ),
+  (∀ (k : Fin 3), s k = 1 ∨ s k = -1) →
+    ∀ (a : Fin 3),
+      QuantumGaussianRounding.qIntegral (fun k => s k * t k) a = s a * QuantumGaussianRounding.qIntegral t a
+@QuantumGaussianRounding.qLe_sound : ∀ {p q : QuantumGaussianRounding.QPair},
+  QuantumGaussianRounding.qLe p q = true → QuantumGaussianRounding.qVal p ≤ QuantumGaussianRounding.qVal q
+@QuantumGaussianRounding.qLt_sound : ∀ {p q : QuantumGaussianRounding.QPair},
+  QuantumGaussianRounding.qLt p q = true → QuantumGaussianRounding.qVal p < QuantumGaussianRounding.qVal q
+QuantumGaussianRounding.qVal_add : ∀ (p q : QuantumGaussianRounding.QPair),
+  QuantumGaussianRounding.qVal (QuantumGaussianRounding.qAdd p q) =
+    QuantumGaussianRounding.qVal p + QuantumGaussianRounding.qVal q
+QuantumGaussianRounding.qVal_frac : ∀ (n : ℤ) {d : ℕ},
+  0 < d → QuantumGaussianRounding.qVal (QuantumGaussianRounding.qFrac n d) = ↑n / ↑d
+QuantumGaussianRounding.qVal_mul : ∀ (p q : QuantumGaussianRounding.QPair),
+  QuantumGaussianRounding.qVal (QuantumGaussianRounding.qMul p q) =
+    QuantumGaussianRounding.qVal p * QuantumGaussianRounding.qVal q
+QuantumGaussianRounding.qVal_ofNat : ∀ (n : ℕ), QuantumGaussianRounding.qVal (QuantumGaussianRounding.qOfNat n) = ↑n
+QuantumGaussianRounding.qVal_sub : ∀ (p q : QuantumGaussianRounding.QPair),
+  QuantumGaussianRounding.qVal (QuantumGaussianRounding.qSub p q) =
+    QuantumGaussianRounding.qVal p - QuantumGaussianRounding.qVal q
+@QuantumGaussianRounding.quad_gauss6_eq_qIntegral : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ (a b : Fin 3),
+      have X := fun z k => z (Fin.castAdd 3 k);
+      have Y := fun z k => t k * z (Fin.castAdd 3 k) + √(1 - t k ^ 2) * z (Fin.natAdd 3 k);
+      ∫ (z : Fin 6 → ℝ),
+          QuantumGaussianRounding.unitNormalize (X z) a *
+            QuantumGaussianRounding.unitNormalize (Y z) b ∂QuantumGaussianRounding.stdGauss 6 =
+        if a = b then QuantumGaussianRounding.qIntegral t a else 0
+@QuantumGaussianRounding.quadratic_lower_of_second_deriv : ∀ {g g' g'' : ℝ → ℝ} {w b m : ℝ},
+  w ≤ b →
+    (∀ t ∈ Set.Icc w b, HasDerivAt g (g' t) t) →
+      (∀ t ∈ Set.Icc w b, HasDerivAt g' (g'' t) t) →
+        (∀ t ∈ Set.Icc w b, m ≤ g'' t) →
+          ∀ {x v : ℝ}, x ∈ Set.Icc w b → v ∈ Set.Icc w b → g x + g' x * (v - x) + m / 2 * (v - x) ^ 2 ≤ g v
+@QuantumGaussianRounding.rankOne_cert_on_lower : ∀ {T : ℝ},
+  0 ≤ T →
+    T ≤ 1 / 4 →
+      have G_T := (1 + 3 * QuantumGaussianRounding.fIso (1 - 4 * T / 3)) / 4 - QuantumGaussianRounding.B1 * (1 - T);
+      have M_T := 1 / 6 - 216 / 1000 * T;
+      6 / 10000 * (1 - T) < G_T ∧
+        ∀ (y : ℝ),
+          T / 3 ≤ y →
+            y ≤ T →
+              (T ≤ 1 / 10 →
+                  (1 - T) * y * (74 / 1000 - 168 / 1000 * ((1 - T) * y)) ^ 2 <
+                    M_T *
+                      (G_T +
+                        3 / 2 * QuantumGaussianRounding.JPolyExact (QuantumGaussianRounding.certDeg + 1) (1 - 2 * T) *
+                          (y - T / 3) ^ 2)) ∧
+                (1 / 10 < T →
+                  (1 - T) * y * (74 / 1000) ^ 2 <
+                    M_T *
+                      (G_T +
+                        3 / 2 * QuantumGaussianRounding.JPolyExact (QuantumGaussianRounding.certDeg + 1) (1 - 2 * T) *
+                          (y - T / 3) ^ 2))
+@QuantumGaussianRounding.rankOne_general_bell_psd : ∀ {a b t : Fin 3 → ℝ},
+  (QuantumGaussianRounding.pauliState a b (Matrix.diagonal t)).PosSemidef →
+    (QuantumGaussianRounding.pauliState (QuantumGaussianRounding.hIntegral (∑ k, a k ^ 2) • a)
+          (QuantumGaussianRounding.hIntegral (∑ k, b k ^ 2) • b)
+          (Matrix.diagonal (QuantumGaussianRounding.qIntegral t)) -
+        ↑QuantumGaussianRounding.B1 • QuantumGaussianRounding.pauliState a b (Matrix.diagonal t)).PosSemidef
+QuantumGaussianRounding.rankOne_separation_exact : have r := 12 / 37;
+have b := 35 / 37;
+have s := 28 / 197;
+have ρ := QuantumGaussianRounding.schmidtProj r;
+have P := QuantumGaussianRounding.schmidtProj s;
+have Rstar :=
+  QuantumGaussianRounding.pauliState (QuantumGaussianRounding.hIntegral (r ^ 2) • ![0, 0, r])
+    (QuantumGaussianRounding.hIntegral (r ^ 2) • ![0, 0, r])
+    (Matrix.diagonal (QuantumGaussianRounding.qIntegral ![b, -b, 1]));
+(P * ρ).trace.re = 7225 / 7289 ∧ (P * Rstar).trace.re < 4983 / 10000 * (P * ρ).trace.re
+@QuantumGaussianRounding.rankOne_strict_bell_diag_ge : ∀ {t : Fin 3 → ℝ},
+  (∀ (s : Fin 4), 0 ≤ (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4) →
+    ∀ (s : Fin 4),
+      QuantumGaussianRounding.C1 * ((1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4) ≤
+        (1 + ∑ k, QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k) / 4
+@QuantumGaussianRounding.rankOne_strict_pauliState_ge : ∀ {a b t : Fin 3 → ℝ},
+  (QuantumGaussianRounding.pauliState a b (Matrix.diagonal t)).PosSemidef →
+    ∀ {P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+      QuantumGaussianRounding.IsTwoQubitProjector P →
+        QuantumGaussianRounding.IsStrictlyQuadratic P →
+          QuantumGaussianRounding.C1 * (P * QuantumGaussianRounding.pauliState a b (Matrix.diagonal t)).trace.re ≤
+            (P *
+                  QuantumGaussianRounding.pauliState (QuantumGaussianRounding.hIntegral (∑ k, a k ^ 2) • a)
+                    (QuantumGaussianRounding.hIntegral (∑ k, b k ^ 2) • b)
+                    (Matrix.diagonal (QuantumGaussianRounding.qIntegral t))).trace.re
+QuantumGaussianRounding.rankOne_strict_separation : ∃ e M L ρ,
+  e.weight = 1 ∧
+    e.proj = QuantumGaussianRounding.schmidtProj (28 / 197) ∧
+      e.proj.rank = 1 ∧
+        ρ = QuantumGaussianRounding.schmidtProj (12 / 37) ∧
+          (QuantumGaussianRounding.IsSDPFeasible [e] M fun x => ρ) ∧
+            L * L.transpose = M ∧
+              (e.proj * ρ).trace.re = 7225 / 7289 ∧
+                QuantumGaussianRounding.expectedEdgeValue L e < 4983 / 10000 * (e.proj * ρ).trace.re
+@QuantumGaussianRounding.rankThree_diag_bound : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    (∀ (s : Fin 4), 0 ≤ (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4) →
+      ∀ (s : Fin 4),
+        (1 + ∑ k, QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k) / 4 ≤
+          1 - QuantumGaussianRounding.B3 + 39 / 100 * ((1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4)
+@QuantumGaussianRounding.rankThree_eq11 : ∀ {u : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |u k| ≤ 1) →
+    0 ≤ ∑ k, u k →
+      ∑ k, u k ≤ 1 →
+        3 * QuantumGaussianRounding.fIso ((∑ k, u k) / 3) -
+            (7 / 15 - QuantumGaussianRounding.cConst) * (1 - ∑ k, u k) / 2 ≤
+          ∑ k, QuantumGaussianRounding.qIntegral u k
+@QuantumGaussianRounding.rankThree_eq11_sorted : ∀ {u : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |u k| ≤ 1) →
+    u 0 ≤ u 1 →
+      u 1 ≤ u 2 →
+        0 ≤ ∑ k, u k →
+          ∑ k, u k ≤ 1 →
+            3 * QuantumGaussianRounding.fIso ((∑ k, u k) / 3) -
+                (7 / 15 - QuantumGaussianRounding.cConst) * (1 - ∑ k, u k) / 2 ≤
+              ∑ k, QuantumGaussianRounding.qIntegral u k
+@QuantumGaussianRounding.rankThree_general_upper_psd : ∀ {a b t : Fin 3 → ℝ},
+  (QuantumGaussianRounding.pauliState a b (Matrix.diagonal t)).PosSemidef →
+    (↑(1 - QuantumGaussianRounding.B3) • 1 -
+        (QuantumGaussianRounding.pauliState (QuantumGaussianRounding.hIntegral (∑ k, a k ^ 2) • a)
+            (QuantumGaussianRounding.hIntegral (∑ k, b k ^ 2) • b)
+            (Matrix.diagonal (QuantumGaussianRounding.qIntegral t)) -
+          ↑QuantumGaussianRounding.B3 • QuantumGaussianRounding.pauliState a b (Matrix.diagonal t))).PosSemidef
+@QuantumGaussianRounding.rankThree_skew_norm_bound : ∀ {p : Fin 4 → ℝ},
+  (∀ (i : Fin 4), 0 < p i) →
+    ∑ i, p i = 1 →
+      ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+        QuantumGaussianRounding.IsSkew4 A →
+          ((Matrix.diagonal fun i => ↑(p i)) + Complex.I • A.map Complex.ofReal).PosSemidef →
+            4 * √(∑ a, QuantumGaussianRounding.skewX A a ^ 2) ≤ 1 →
+              4 * √(∑ a, QuantumGaussianRounding.skewY A a ^ 2) ≤ 1 →
+                have r := 4 * √(∑ a, QuantumGaussianRounding.skewX A a ^ 2);
+                have l := 4 * √(∑ a, QuantumGaussianRounding.skewY A a ^ 2);
+                have Astar :=
+                  QuantumGaussianRounding.skewFromXY
+                    (QuantumGaussianRounding.hIntegral (r ^ 2) • QuantumGaussianRounding.skewX A)
+                    (QuantumGaussianRounding.hIntegral (l ^ 2) • QuantumGaussianRounding.skewY A);
+                have N := fun i j => (QuantumGaussianRounding.B3 * A i j - Astar i j) / (√(p i) * √(p j));
+                √(∑ a, QuantumGaussianRounding.skewX N a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY N a ^ 2) ≤
+                  QuantumGaussianRounding.B3 - 39 / 100
+@QuantumGaussianRounding.rankThree_skew_norm_core : ∀ {p : Fin 4 → ℝ},
+  (∀ (i : Fin 4), 0 ≤ p i) →
+    ∑ i, p i = 1 →
+      ∀ {K : Matrix (Fin 4) (Fin 4) ℝ},
+        QuantumGaussianRounding.IsSkew4 K →
+          √(∑ a, QuantumGaussianRounding.skewX K a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY K a ^ 2) ≤ 1 →
+            0 ≤ QuantumGaussianRounding.pfaffian K →
+              ∀ {m b0 : ℝ},
+                424 / 1000 ≤ m →
+                  m ≤ 1 / 2 →
+                    0 ≤ b0 →
+                      b0 ≤ 2 →
+                        b0 ≤ 344 / 1000 + (2 - 344 / 1000) * (m - 424 / 1000) / (76 / 1000) →
+                          have α := QuantumGaussianRounding.B3 - m;
+                          have DKD := fun i j => p i * K i j * p j;
+                          have N :=
+                            α • K - (b0 * QuantumGaussianRounding.pfaffian K) • QuantumGaussianRounding.hodgeDual DKD;
+                          √(∑ a, QuantumGaussianRounding.skewX N a ^ 2) +
+                              √(∑ a, QuantumGaussianRounding.skewY N a ^ 2) ≤
+                            QuantumGaussianRounding.B3 - 39 / 100
+@QuantumGaussianRounding.rankTwoPhi_div_sq_mono : ∀ {s₁ s₂ : ℝ},
+  0 < s₁ →
+    s₁ ≤ s₂ → s₂ ≤ 1 → QuantumGaussianRounding.rankTwoPhi s₁ / s₁ ^ 2 ≤ QuantumGaussianRounding.rankTwoPhi s₂ / s₂ ^ 2
+@QuantumGaussianRounding.rankTwo_bell_diag_lower : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ {v : Fin 4 → ℝ},
+      (∀ (i : Fin 4), 0 ≤ v i) →
+        (∀ (i : Fin 4), v i ≤ 1) →
+          ∑ i, v i = 2 →
+            have p := fun s => (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4;
+            have Q := fun s =>
+              (1 + ∑ k, QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k) / 4;
+            have T := ∑ i, (1 - v i) * p i;
+            QuantumGaussianRounding.B2 - 3863 / 10000 * T ≤ ∑ i, v i * Q i
+@QuantumGaussianRounding.rankTwo_general_bell_trace_ge : ∀ {a b t : Fin 3 → ℝ},
+  (QuantumGaussianRounding.pauliState a b (Matrix.diagonal t)).PosSemidef →
+    ∀ {P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+      P.IsHermitian →
+        P * P = P →
+          P.trace = 2 →
+            0 ≤
+              (P *
+                    (QuantumGaussianRounding.pauliState (QuantumGaussianRounding.hIntegral (∑ k, a k ^ 2) • a)
+                        (QuantumGaussianRounding.hIntegral (∑ k, b k ^ 2) • b)
+                        (Matrix.diagonal (QuantumGaussianRounding.qIntegral t)) -
+                      ↑QuantumGaussianRounding.B2 •
+                        QuantumGaussianRounding.pauliState a b (Matrix.diagonal t))).trace.re
+@QuantumGaussianRounding.rankTwo_joint_pfaffian_estimate : ∀ {P : Matrix (Fin 4) (Fin 4) ℂ},
+  P.IsHermitian →
+    P * P = P →
+      P.trace = 2 →
+        ∀ {p : Fin 4 → ℝ},
+          (∀ (i : Fin 4), 0 ≤ p i) →
+            ∑ i, p i = 1 →
+              ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
+                QuantumGaussianRounding.IsSkew4 A →
+                  ((Matrix.diagonal fun s => ↑(p s)) + Complex.I • A.map Complex.ofReal).PosSemidef →
+                    have D := Matrix.diagonal fun s => ↑(p s);
+                    have T := ((1 - P) * D).trace.re;
+                    |QuantumGaussianRounding.pfaffian A| *
+                        |(P * Complex.I • (QuantumGaussianRounding.hodgeDual A).map Complex.ofReal).trace.re| ≤
+                      T / 16
+@QuantumGaussianRounding.rankTwo_proj_real_orth_blocks : ∀ {Q : Matrix (Fin 4) (Fin 4) ℂ},
+  Q.IsHermitian →
+    Q * Q = Q →
+      Q.trace = 2 →
+        ∃ O lam1 lam2,
+          O.transpose * O = 1 ∧
+            0 ≤ lam1 ∧
+              lam1 ≤ 1 ∧
+                0 ≤ lam2 ∧
+                  lam2 ≤ 1 ∧
+                    have Q' := (O.map Complex.ofReal).transpose * Q * O.map Complex.ofReal;
+                    Q' 0 0 = ↑lam1 ∧
+                      Q' 1 1 = ↑(1 - lam1) ∧
+                        Q' 2 2 = ↑lam2 ∧
+                          Q' 3 3 = ↑(1 - lam2) ∧
+                            (Q' 0 1).re = 0 ∧
+                              |(Q' 0 1).im| = √(lam1 * (1 - lam1)) ∧
+                                (Q' 2 3).re = 0 ∧
+                                  |(Q' 2 3).im| = √(lam2 * (1 - lam2)) ∧
+                                    Q' 0 2 = 0 ∧ Q' 0 3 = 0 ∧ Q' 1 2 = 0 ∧ Q' 1 3 = 0
+@QuantumGaussianRounding.rankTwo_secant_or_near_one : ∀ {a b : ℝ},
+  0 ≤ a →
+    a ≤ b →
+      b ≤ 1 →
+        have m := (QuantumGaussianRounding.hIntegral a + QuantumGaussianRounding.hIntegral b) / 2;
+        (∃ b0,
+            (QuantumGaussianRounding.hIntegral b - QuantumGaussianRounding.hIntegral a) / 2 = b0 * ((b - a) / 16) ∧
+              0 ≤ b0 ∧ b0 ≤ 2 ∧ b0 ≤ 16 * (m - 3863 / 10000)) ∨
+          1 - 2 * (64 / 10000) < a ∧ 1 - 2 * (64 / 10000) < b ∧ b - a < 64 / 10000
+QuantumGaussianRounding.ratioH_mul_isoCoeff : ∀ (j : ℕ),
+  ↑(j + 1) * QuantumGaussianRounding.isoCoeff (j + 1) =
+    QuantumGaussianRounding.ratioH j * QuantumGaussianRounding.isoCoeff j
+QuantumGaussianRounding.ratioH_strictMono : StrictMono QuantumGaussianRounding.ratioH
+@QuantumGaussianRounding.real_psd_hadamard : ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ), M.PosSemidef → M.det ≤ ∏ i, M i i
+QuantumGaussianRounding.roundedSign_abs : ∀ (w : ℝ), |QuantumGaussianRounding.roundedSign w| = 1
+QuantumGaussianRounding.roundedSign_measurable : Measurable QuantumGaussianRounding.roundedSign
+QuantumGaussianRounding.roundedSign_mul_self : ∀ (w : ℝ),
+  QuantumGaussianRounding.roundedSign w * QuantumGaussianRounding.roundedSign w = 1
+QuantumGaussianRounding.rpow_beta_split : ∀ (j : ℕ) {u : ℝ},
+  0 < u → u ^ (-(1 / 2)) * (1 - u) * u ^ j = u ^ (↑j - 1 / 2) - u ^ (↑j + 1 / 2)
+@QuantumGaussianRounding.schmidtProj_eq_pauliState : ∀ {v : ℝ},
+  0 ≤ v →
+    v ≤ 1 →
+      QuantumGaussianRounding.schmidtProj v =
+        QuantumGaussianRounding.pauliState ![0, 0, v] ![0, 0, v] (Matrix.diagonal ![√(1 - v ^ 2), -√(1 - v ^ 2), 1])
+@QuantumGaussianRounding.schmidtProj_isProjector_and_state : ∀ {v : ℝ},
+  0 ≤ v →
+    v ≤ 1 →
+      QuantumGaussianRounding.IsTwoQubitProjector (QuantumGaussianRounding.schmidtProj v) ∧
+        QuantumGaussianRounding.IsTwoQubitState (QuantumGaussianRounding.schmidtProj v)
+QuantumGaussianRounding.schmidtVec_00 : ∀ (v : ℝ), QuantumGaussianRounding.schmidtVec v (0, 0) = ↑√((1 + v) / 2)
+QuantumGaussianRounding.schmidtVec_01 : ∀ (v : ℝ), QuantumGaussianRounding.schmidtVec v (0, 1) = 0
+QuantumGaussianRounding.schmidtVec_10 : ∀ (v : ℝ), QuantumGaussianRounding.schmidtVec v (1, 0) = 0
+QuantumGaussianRounding.schmidtVec_11 : ∀ (v : ℝ), QuantumGaussianRounding.schmidtVec v (1, 1) = ↑√((1 - v) / 2)
+@QuantumGaussianRounding.schwingerTrunc_continuous : ∀ {R : ℝ},
+  0 ≤ R → Continuous fun A => QuantumGaussianRounding.schwingerTrunc R A
+@QuantumGaussianRounding.schwingerTrunc_eq_erf : ∀ {R A : ℝ},
+  0 ≤ R →
+    0 < A →
+      QuantumGaussianRounding.schwingerTrunc R A = (√A)⁻¹ * (2 / √Real.pi * ∫ (u : ℝ) in 0..√(A * R), Real.exp (-u ^ 2))
+@QuantumGaussianRounding.schwingerTrunc_nonneg_and_le : ∀ {R A : ℝ},
+  0 ≤ R → 0 < A → 0 ≤ QuantumGaussianRounding.schwingerTrunc R A ∧ QuantumGaussianRounding.schwingerTrunc R A ≤ (√A)⁻¹
+@QuantumGaussianRounding.schwinger_D_ge_iso : ∀ {z : ℝ},
+  0 < z →
+    z < 1 →
+      ∀ {u : Fin 3 → ℝ},
+        (∀ (k : Fin 3), |u k| ≤ 1) →
+          have x := (∑ k, u k) / 3;
+          (1 - z * x ^ 2) ^ (-(3 / 2)) ≤ ∏ k, (1 - z * u k ^ 2) ^ (-(1 / 2))
+@QuantumGaussianRounding.schwinger_pointwise_strengthened_jensen : ∀ {z w : ℝ},
+  0 < z →
+    z < 1 →
+      0 ≤ w →
+        w ≤ 1 →
+          ∀ {u : Fin 3 → ℝ},
+            (∀ (j : Fin 3), w ≤ u j) →
+              (∀ (j : Fin 3), u j ≤ 1) →
+                have x := (∑ j, u j) / 3;
+                3 * x * (1 - z * x ^ 2) ^ (-(5 / 2)) +
+                    1 / 2 * z * w * (9 + 5 * z * w ^ 2) * (1 - z * w ^ 2) ^ (-(9 / 2)) * ∑ j, (u j - x) ^ 2 ≤
+                  (∏ j, (1 - z * u j ^ 2) ^ (-(1 / 2))) * ∑ j, u j / (1 - z * u j ^ 2)
+@QuantumGaussianRounding.sdp_feasible_nonempty : ∀ {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)),
+  QuantumGaussianRounding.IsSDPFeasible edges 1 fun x => (1 / 4) • 1
+@QuantumGaussianRounding.sdp_feasible_of_multiQubitState : ∀ {n : ℕ}
+  (edges : List (QuantumGaussianRounding.WeightedEdge n)) {σ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ},
+  QuantumGaussianRounding.IsMultiQubitState σ →
+    ∃ M ρ,
+      QuantumGaussianRounding.IsSDPFeasible edges M ρ ∧
+        QuantumGaussianRounding.sdpObjective edges ρ = (QuantumGaussianRounding.hamiltonian edges * σ).trace.re ∧
+          ∀ (idx : Fin edges.length), ρ idx = QuantumGaussianRounding.partialTraceTwoQubit ⋯ σ
+QuantumGaussianRounding.sepCertRun_sound : ∀ (N : ℕ),
+  have st := QuantumGaussianRounding.sepCertRun N;
+  have b2 := 1225 / 1369;
+  QuantumGaussianRounding.sepP12 N ≤ ↑st.p12 / ↑QuantumGaussianRounding.certScale ∧
+    QuantumGaussianRounding.sepP32 N ≤ ↑st.p32 / ↑QuantumGaussianRounding.certScale ∧
+      QuantumGaussianRounding.sepU b2 N ≤ ↑st.uHi / ↑QuantumGaussianRounding.certScale ∧
+        QuantumGaussianRounding.sepV b2 N ≤ ↑st.vHi / ↑QuantumGaussianRounding.certScale ∧
+          QuantumGaussianRounding.sepW b2 N ≤ ↑st.wHi / ↑QuantumGaussianRounding.certScale ∧
+            ↑st.isoLo / ↑QuantumGaussianRounding.certScale ≤ QuantumGaussianRounding.sepP52 N ∧
+              ∑ n ∈ Finset.range N,
+                    QuantumGaussianRounding.sepV b2 n *
+                      (QuantumGaussianRounding.pochhammer (1 / 2) n / QuantumGaussianRounding.pochhammer (5 / 2) n) ^
+                        2 ≤
+                  ↑st.sumV / ↑QuantumGaussianRounding.certScale ∧
+                ∑ n ∈ Finset.range N,
+                      QuantumGaussianRounding.sepW b2 n *
+                        (QuantumGaussianRounding.pochhammer (1 / 2) n / QuantumGaussianRounding.pochhammer (5 / 2) n) ^
+                          2 ≤
+                    ↑st.sumW / ↑QuantumGaussianRounding.certScale ∧
+                  ↑st.sumIso / ↑QuantumGaussianRounding.certScale ≤
+                    ∑ n ∈ Finset.range N,
+                      QuantumGaussianRounding.sepP52 n *
+                        (QuantumGaussianRounding.pochhammer (1 / 2) n / QuantumGaussianRounding.pochhammer (5 / 2) n) ^
+                          2
+QuantumGaussianRounding.sepFinalCheck_ok : QuantumGaussianRounding.sepFinalCheck = true
+QuantumGaussianRounding.sepHRun_sound : ∀ (M : ℕ),
+  match QuantumGaussianRounding.sepHRun M with
+  | (pm, rpow, acc) =>
+    QuantumGaussianRounding.sepP12 M ≤ ↑pm / ↑QuantumGaussianRounding.certScale ∧
+      (144 / 1369) ^ M ≤ ↑rpow / ↑QuantumGaussianRounding.certScale ∧
+        ∑ m ∈ Finset.range M, QuantumGaussianRounding.sepP12 m / ((2 * ↑m + 1) * (2 * ↑m + 3)) * (144 / 1369) ^ m ≤
+          ↑acc / ↑QuantumGaussianRounding.certScale
+QuantumGaussianRounding.sepP32_succ_eq : ∀ (n : ℕ),
+  QuantumGaussianRounding.sepP32 (n + 1) = QuantumGaussianRounding.sepP32 n + QuantumGaussianRounding.sepP12 (n + 1)
+QuantumGaussianRounding.sepP52_succ_eq : ∀ (n : ℕ),
+  QuantumGaussianRounding.sepP52 (n + 1) = QuantumGaussianRounding.sepP52 n + QuantumGaussianRounding.sepP32 (n + 1)
+@QuantumGaussianRounding.sep_nonneg_and_le : ∀ {b2 : ℝ},
+  0 ≤ b2 →
+    b2 ≤ 1 →
+      ∀ (n : ℕ),
+        (0 ≤ QuantumGaussianRounding.sepU b2 n ∧ QuantumGaussianRounding.sepU b2 n ≤ QuantumGaussianRounding.sepP32 n) ∧
+          (0 ≤ QuantumGaussianRounding.sepV b2 n ∧
+              QuantumGaussianRounding.sepV b2 n ≤ QuantumGaussianRounding.sepP52 n) ∧
+            0 ≤ QuantumGaussianRounding.sepW b2 n ∧ QuantumGaussianRounding.sepW b2 n ≤ QuantumGaussianRounding.sepP52 n
+QuantumGaussianRounding.sep_pointwise_upper : ∀ (N : ℕ) {b2 z : ℝ},
+  0 ≤ b2 →
+    b2 ≤ 1 →
+      0 < z →
+        z < 1 →
+          (1 - b2 * z) ^ (-2) * (1 - z) ^ (-(1 / 2)) ≤
+              (1 - z) ^ (-(5 / 2)) -
+                ∑ n ∈ Finset.range N, (QuantumGaussianRounding.sepP52 n - QuantumGaussianRounding.sepV b2 n) * z ^ n ∧
+            (1 - b2 * z) ^ (-1) * (1 - z) ^ (-(3 / 2)) ≤
+              (1 - z) ^ (-(5 / 2)) -
+                ∑ n ∈ Finset.range N, (QuantumGaussianRounding.sepP52 n - QuantumGaussianRounding.sepW b2 n) * z ^ n
+QuantumGaussianRounding.signed_coord_eq_bell_mass : ∀ (t : Fin 3 → ℝ) (s₀ : Fin 4) (k : Fin 3),
+  have p := fun s => (1 + ∑ j, QuantumGaussianRounding.bellSign s j * t j) / 4;
+  QuantumGaussianRounding.bellSign s₀ k * t k = 1 - 2 * (1 - p s₀) + 2 * p (QuantumGaussianRounding.otherBellRow s₀ k)
+QuantumGaussianRounding.single_edge_sdp_witness : ∀ (e : QuantumGaussianRounding.WeightedEdge 2),
+  e.site1 = 0 →
+    e.site2 = 1 →
+      ∀ {ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+        QuantumGaussianRounding.IsTwoQubitState ρ →
+          ∃ M L, (QuantumGaussianRounding.IsSDPFeasible [e] M fun x => ρ) ∧ L * L.transpose = M
+QuantumGaussianRounding.skewFromXYG_map : ∀ (X Y : Fin 3 → ℤ),
+  (QuantumGaussianRounding.skewFromXYG X Y).map QuantumGaussianRounding.gToC =
+    Complex.I • (QuantumGaussianRounding.skewFromXY (fun k => ↑(X k)) fun k => ↑(Y k)).map Complex.ofReal
+QuantumGaussianRounding.skewFromXY_add : ∀ (X Y : Fin 3 → ℝ),
+  QuantumGaussianRounding.skewFromXY X Y =
+    QuantumGaussianRounding.skewFromXY X 0 + QuantumGaussianRounding.skewFromXY 0 Y
+QuantumGaussianRounding.skewFromXY_antiSelfDual_mul : ∀ (Y : Fin 3 → ℝ),
+  (QuantumGaussianRounding.skewFromXY 0 Y).transpose * QuantumGaussianRounding.skewFromXY 0 Y = (∑ a, Y a ^ 2) • 1
+QuantumGaussianRounding.skewFromXY_comm : ∀ (X Y : Fin 3 → ℝ),
+  QuantumGaussianRounding.skewFromXY X 0 * QuantumGaussianRounding.skewFromXY 0 Y =
+    QuantumGaussianRounding.skewFromXY 0 Y * QuantumGaussianRounding.skewFromXY X 0
+QuantumGaussianRounding.skewFromXY_scale_eq_hodge : ∀ (X Y : Fin 3 → ℝ) (hr hl : ℝ),
+  QuantumGaussianRounding.skewFromXY (hr • X) (hl • Y) =
+    ((hr + hl) / 2) • QuantumGaussianRounding.skewFromXY X Y +
+      ((hr - hl) / 2) • QuantumGaussianRounding.hodgeDual (QuantumGaussianRounding.skewFromXY X Y)
+QuantumGaussianRounding.skewFromXY_selfDual_antiSelfDual_trace : ∀ (X Y : Fin 3 → ℝ),
+  ((QuantumGaussianRounding.skewFromXY X 0).transpose * QuantumGaussianRounding.skewFromXY 0 Y).trace = 0
+QuantumGaussianRounding.skewFromXY_selfDual_mul : ∀ (X : Fin 3 → ℝ),
+  (QuantumGaussianRounding.skewFromXY X 0).transpose * QuantumGaussianRounding.skewFromXY X 0 = (∑ a, X a ^ 2) • 1
+@QuantumGaussianRounding.skew_exists_unit_attaining_norm : ∀ {K : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 K →
+    ∃ u,
+      ∑ i, u i ^ 2 = 1 ∧
+        ∑ i, K.mulVec u i ^ 2 =
+          (√(∑ a, QuantumGaussianRounding.skewX K a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY K a ^ 2)) ^ 2
+@QuantumGaussianRounding.skew_frobenius_sq : ∀ {K : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 K →
+    ∑ i, ∑ j, K i j ^ 2 = 4 * (∑ a, QuantumGaussianRounding.skewX K a ^ 2 + ∑ a, QuantumGaussianRounding.skewY K a ^ 2)
+@QuantumGaussianRounding.skew_mulVec_normSq_le : ∀ {K : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 K →
+    ∀ (v : Fin 4 → ℝ),
+      ∑ i, K.mulVec v i ^ 2 ≤
+        (√(∑ a, QuantumGaussianRounding.skewX K a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY K a ^ 2)) ^ 2 *
+          ∑ i, v i ^ 2
+@QuantumGaussianRounding.skew_norm_eq5 : ∀ {r l : ℝ},
+  0 ≤ r →
+    r ≤ 1 →
+      0 ≤ l →
+        l ≤ 1 →
+          have nrmA := (r + l) / 4;
+          have nrmL :=
+            (r * |QuantumGaussianRounding.B1 - QuantumGaussianRounding.hIntegral (r ^ 2)| +
+                l * |QuantumGaussianRounding.B1 - QuantumGaussianRounding.hIntegral (l ^ 2)|) /
+              4;
+          nrmL ≤ 74 / 1000 * nrmA - 168 / 1000 * nrmA ^ 3 ∧ nrmL ≤ 37 / 1000
+@QuantumGaussianRounding.skew_norm_le_one_of_posSemidef : ∀ {K : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 K →
+    (1 + Complex.I • K.map Complex.ofReal).PosSemidef →
+      √(∑ a, QuantumGaussianRounding.skewX K a ^ 2) + √(∑ a, QuantumGaussianRounding.skewY K a ^ 2) ≤ 1
+@QuantumGaussianRounding.skew_norm_sq_le_Rcub : ∀ {nrmA nrmL z : ℝ},
+  0 ≤ nrmL →
+    0 ≤ nrmA →
+      nrmL ≤ 74 / 1000 * nrmA - 168 / 1000 * nrmA ^ 3 →
+        0 ≤ z →
+          nrmA ^ 2 ≤ z → (z ≤ 1 / 10 → nrmL ^ 2 ≤ z * (74 / 1000 - 168 / 1000 * z) ^ 2) ∧ nrmL ^ 2 ≤ z * (74 / 1000) ^ 2
+@QuantumGaussianRounding.small_mass_gap_lower : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ (s : Fin 4),
+      (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4 ≤ 1 / 2 →
+        have p_s := (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4;
+        have Q_s := (1 + ∑ k, QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k) / 4;
+        58 / 1000 < Q_s - QuantumGaussianRounding.B1 * p_s ∧ 0 < Q_s - 1 / 2 * p_s
+@QuantumGaussianRounding.smaller_mass_M_bound : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    (∀ (s : Fin 4), 0 ≤ (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4) →
+      ∀ (s₀ : Fin 4),
+        1 / 2 ≤ (1 + ∑ k, QuantumGaussianRounding.bellSign s₀ k * t k) / 4 →
+          ∀ (j : Fin 3),
+            have p := fun s => (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4;
+            have Q := fun s =>
+              (1 + ∑ k, QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k) / 4;
+            have T := 1 - p s₀;
+            1 / 6 - 216 / 1000 * T ≤
+                Q (QuantumGaussianRounding.otherBellRow s₀ j) -
+                  QuantumGaussianRounding.B1 * p (QuantumGaussianRounding.otherBellRow s₀ j) ∧
+              58 / 1000 < 1 / 6 - 216 / 1000 * T
+QuantumGaussianRounding.so3AxisRot_isSO3 : ∀ (a : Fin 3) (φ : ℝ),
+  QuantumGaussianRounding.IsSO3 (QuantumGaussianRounding.so3AxisRot a φ)
+@QuantumGaussianRounding.so3_euler_zyz : ∀ {R : Matrix (Fin 3) (Fin 3) ℝ},
+  QuantumGaussianRounding.IsSO3 R →
+    ∃ α β γ,
+      R =
+        QuantumGaussianRounding.so3AxisRot 2 α * QuantumGaussianRounding.so3AxisRot 1 β *
+          QuantumGaussianRounding.so3AxisRot 2 γ
+QuantumGaussianRounding.sqrt_sum_add_le_fin3 : ∀ (u v : Fin 3 → ℝ),
+  √(∑ a, (u a + v a) ^ 2) ≤ √(∑ a, u a ^ 2) + √(∑ a, v a ^ 2)
+QuantumGaussianRounding.stdGauss3_normSq_ne_zero_ae : ∀ᵐ (x : Fin 3 → ℝ) ∂QuantumGaussianRounding.stdGauss 3,
+  ∑ k, x k ^ 2 ≠ 0
+@QuantumGaussianRounding.stdGauss4_linear_tilted : ∀ {r s : ℝ},
+  0 ≤ r →
+    r ≤ 1 →
+      0 ≤ s →
+        ∫ (z : Fin 4 → ℝ),
+            QuantumGaussianRounding.roundedSign (r * z 1 + √(1 - r ^ 2) * z 0) * z 1 *
+              Real.exp (-s * (z 1 ^ 2 + z 2 ^ 2 + z 3 ^ 2)) ∂QuantumGaussianRounding.stdGauss 4 =
+          √(2 / Real.pi) * r * (1 + 2 * s) ^ (-2) * (1 + 2 * s * (1 - r ^ 2)) ^ (-(1 / 2))
+@QuantumGaussianRounding.stdGauss6_quad_tilted : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ {r l : ℝ},
+      0 ≤ r →
+        0 ≤ l →
+          ∀ (a : Fin 3),
+            have X := fun z k => z (Fin.castAdd 3 k);
+            have Y := fun z k => t k * z (Fin.castAdd 3 k) + √(1 - t k ^ 2) * z (Fin.natAdd 3 k);
+            have L := fun k => (1 + 2 * r) * (1 + 2 * l) - 4 * r * l * t k ^ 2;
+            ∫ (z : Fin 6 → ℝ),
+                X z a * Y z a *
+                  Real.exp (-r * ∑ k, X z k ^ 2 - l * ∑ k, Y z k ^ 2) ∂QuantumGaussianRounding.stdGauss 6 =
+              (∏ k, L k ^ (-(1 / 2))) * (t a / L a)
+QuantumGaussianRounding.stdGaussPDF1_eq_gaussianPDFReal : ∀ (x : ℝ),
+  QuantumGaussianRounding.stdGaussPDF1 x = ProbabilityTheory.gaussianPDFReal 0 1 x
+QuantumGaussianRounding.stdGaussPDF1_pos : ∀ (x : ℝ), 0 < QuantumGaussianRounding.stdGaussPDF1 x
+QuantumGaussianRounding.stdGaussPDF_continuous : ∀ (m : ℕ), Continuous (QuantumGaussianRounding.stdGaussPDF m)
+QuantumGaussianRounding.stdGaussPDF_eq_exp : ∀ (m : ℕ) (g : Fin m → ℝ),
+  QuantumGaussianRounding.stdGaussPDF m g = (√(2 * Real.pi))⁻¹ ^ m * Real.exp ((-∑ r, g r ^ 2) / 2)
+QuantumGaussianRounding.stdGaussPDF_nonneg : ∀ (m : ℕ) (g : Fin m → ℝ), 0 ≤ QuantumGaussianRounding.stdGaussPDF m g
+QuantumGaussianRounding.stdGauss_eq_withDensity : ∀ (m : ℕ),
+  QuantumGaussianRounding.stdGauss m =
+    MeasureTheory.volume.withDensity fun g => ENNReal.ofReal (QuantumGaussianRounding.stdGaussPDF m g)
+@QuantumGaussianRounding.stdGauss_integral_comp_orth : ∀ {m : ℕ} {O : Matrix (Fin m) (Fin m) ℝ},
+  O.transpose * O = 1 →
+    ∀ (f : (Fin m → ℝ) → ℝ),
+      ∫ (g : Fin m → ℝ), f (O.mulVec g) ∂QuantumGaussianRounding.stdGauss m =
+        ∫ (g : Fin m → ℝ), f g ∂QuantumGaussianRounding.stdGauss m
+@QuantumGaussianRounding.stdGauss_linear_4d_law : ∀ {m : ℕ} {w : Fin m → ℝ} {LX : Matrix (Fin 3) (Fin m) ℝ},
+  ∑ r, w r ^ 2 = 1 →
+    LX * LX.transpose = 1 →
+      have a := LX.mulVec w;
+      MeasureTheory.Measure.map (fun g => (w ⬝ᵥ g, LX.mulVec g)) (QuantumGaussianRounding.stdGauss m) =
+        MeasureTheory.Measure.map (fun z => ((a ⬝ᵥ fun k => z k.succ) + √(1 - ∑ k, a k ^ 2) * z 0, fun k => z k.succ))
+          (QuantumGaussianRounding.stdGauss 4)
+@QuantumGaussianRounding.stdGauss_measurePreserving_orth : ∀ {m : ℕ} {O : Matrix (Fin m) (Fin m) ℝ},
+  O.transpose * O = 1 →
+    MeasureTheory.MeasurePreserving (fun g => O.mulVec g) (QuantumGaussianRounding.stdGauss m)
+      (QuantumGaussianRounding.stdGauss m)
+@QuantumGaussianRounding.stdGauss_measurePreserving_orthonormal_rows : ∀ {k m : ℕ} {A : Matrix (Fin k) (Fin m) ℝ},
+  A * A.transpose = 1 →
+    MeasureTheory.MeasurePreserving (fun g => A.mulVec g) (QuantumGaussianRounding.stdGauss m)
+      (QuantumGaussianRounding.stdGauss k)
+@QuantumGaussianRounding.stdGauss_measurePreserving_proj : ∀ {k m : ℕ} (f : Fin k ↪ Fin m),
+  MeasureTheory.MeasurePreserving (fun g i => g (f i)) (QuantumGaussianRounding.stdGauss m)
+    (QuantumGaussianRounding.stdGauss k)
+@QuantumGaussianRounding.stdGauss_quad_6d_law : ∀ {m : ℕ} {LX LY : Matrix (Fin 3) (Fin m) ℝ} {t : Fin 3 → ℝ},
+  LX * LX.transpose = 1 →
+    LY * LY.transpose = 1 →
+      LX * LY.transpose = Matrix.diagonal t →
+        MeasureTheory.Measure.map (fun g => (LX.mulVec g, LY.mulVec g)) (QuantumGaussianRounding.stdGauss m) =
+          MeasureTheory.Measure.map
+            (fun z =>
+              (fun k => z (Fin.castAdd 3 k), fun k => t k * z (Fin.castAdd 3 k) + √(1 - t k ^ 2) * z (Fin.natAdd 3 k)))
+            (QuantumGaussianRounding.stdGauss 6)
+QuantumGaussianRounding.strengthened_jensen_eq6 : ∀ (N : ℕ) {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    (∀ (s : Fin 4), 0 ≤ (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4) →
+      ∀ (s₀ : Fin 4),
+        1 / 2 ≤ (1 + ∑ k, QuantumGaussianRounding.bellSign s₀ k * t k) / 4 →
+          (1 + ∑ k, QuantumGaussianRounding.bellSign s₀ k * t k) / 4 < 1 →
+            ∀ (j₀ : Fin 3),
+              have p := fun s => (1 + ∑ k, QuantumGaussianRounding.bellSign s k * t k) / 4;
+              have Q := fun s =>
+                (1 + ∑ k, QuantumGaussianRounding.bellSign s k * QuantumGaussianRounding.qIntegral t k) / 4;
+              have T := 1 - p s₀;
+              have y := p (QuantumGaussianRounding.otherBellRow s₀ j₀);
+              (1 + 3 * QuantumGaussianRounding.fIso (1 - 4 * T / 3)) / 4 - QuantumGaussianRounding.B1 * (1 - T) +
+                  3 / 2 * QuantumGaussianRounding.JPolyExact N (1 - 2 * T) * (y - T / 3) ^ 2 ≤
+                Q s₀ - QuantumGaussianRounding.B1 * p s₀
+@QuantumGaussianRounding.strict_constants_largest : ∀ {k : ℕ},
+  k = 1 ∨ k = 2 ∨ k = 3 →
+    ∀ {γ : ℝ},
+      QuantumGaussianRounding.boundC k < γ →
+        ∃ e M L ρ,
+          e.weight = 1 ∧
+            e.proj.rank = k ∧
+              QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧
+                (QuantumGaussianRounding.IsSDPFeasible [e] M fun x => ρ) ∧
+                  L * L.transpose = M ∧
+                    0 < (e.proj * ρ).trace.re ∧
+                      QuantumGaussianRounding.expectedEdgeValue L e < γ * (e.proj * ρ).trace.re
+@QuantumGaussianRounding.strict_rankOne_ratio_gt : ∀ {x : ℝ},
+  0 ≤ x → x ≤ 1 → 4986 / 10000 < (1 + 3 * QuantumGaussianRounding.fIso x) / (1 + 3 * x)
+QuantumGaussianRounding.strict_rankOne_sharp : ∃ e M L ρ,
+  e.weight = 1 ∧
+    e.proj.rank = 1 ∧
+      QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧
+        (QuantumGaussianRounding.IsSDPFeasible [e] M fun x => ρ) ∧
+          L * L.transpose = M ∧
+            0 < (e.proj * ρ).trace.re ∧
+              QuantumGaussianRounding.expectedEdgeValue L e = QuantumGaussianRounding.C1 * (e.proj * ρ).trace.re
+QuantumGaussianRounding.su2AxisRot_conjTranspose : ∀ (a : Fin 3) (φ : ℝ),
+  (QuantumGaussianRounding.su2AxisRot a φ).conjTranspose =
+    ↑(Real.cos (φ / 2)) • 1 + (Complex.I * ↑(Real.sin (φ / 2))) • QuantumGaussianRounding.pauli a
+QuantumGaussianRounding.su2AxisRot_conj_pauli : ∀ (a b : Fin 3) (φ : ℝ),
+  QuantumGaussianRounding.su2AxisRot a φ * QuantumGaussianRounding.pauli b *
+      (QuantumGaussianRounding.su2AxisRot a φ).conjTranspose =
+    ∑ c, ↑(QuantumGaussianRounding.so3AxisRot a φ c b) • QuantumGaussianRounding.pauli c
+QuantumGaussianRounding.su2AxisRot_unitary : ∀ (a : Fin 3) (φ : ℝ),
+  (QuantumGaussianRounding.su2AxisRot a φ).conjTranspose * QuantumGaussianRounding.su2AxisRot a φ = 1 ∧
+    QuantumGaussianRounding.su2AxisRot a φ * (QuantumGaussianRounding.su2AxisRot a φ).conjTranspose = 1
+QuantumGaussianRounding.sum_fin4_split_otherBellRow : ∀ (s₀ : Fin 4) (f : Fin 4 → ℝ),
+  ∑ s, f s = f s₀ + ∑ k, f (QuantumGaussianRounding.otherBellRow s₀ k)
+@QuantumGaussianRounding.sum_qIntegral_ge_three_fIso_of_pt : ∀ {u : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |u k| ≤ 1) →
+    ∀ {x : ℝ},
+      0 ≤ x →
+        x ≤ 1 →
+          (∀ (z : ℝ),
+              0 < z →
+                z < 1 →
+                  3 * x * (1 - z * x ^ 2) ^ (-(5 / 2)) ≤
+                    (∏ j, (1 - z * u j ^ 2) ^ (-(1 / 2))) * ∑ j, u j / (1 - z * u j ^ 2)) →
+            3 * QuantumGaussianRounding.fIso x ≤ ∑ k, QuantumGaussianRounding.qIntegral u k
+@QuantumGaussianRounding.summable_fSeriesTerm : ∀ {x : ℝ}, |x| ≤ 1 → Summable (QuantumGaussianRounding.fSeriesTerm x)
+QuantumGaussianRounding.summable_five_halves_beta : Summable fun j =>
+  QuantumGaussianRounding.pochhammer (5 / 2) j / ↑j.factorial *
+    (QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j) ^ 2
+@QuantumGaussianRounding.summable_hDeriv_term : ∀ {s : ℝ},
+  0 ≤ s → s ≤ 1 → Summable fun j => ↑(j + 1) * QuantumGaussianRounding.isoCoeff (j + 1) * s ^ j
+QuantumGaussianRounding.summable_isoCoeff : Summable QuantumGaussianRounding.isoCoeff
+QuantumGaussianRounding.summable_q0Coeff : Summable QuantumGaussianRounding.q0Coeff
+QuantumGaussianRounding.summable_q0Coeff_deriv : Summable fun n => (2 * ↑n + 1) * QuantumGaussianRounding.q0Coeff n
+QuantumGaussianRounding.summable_q0Coeff_weighted : Summable fun n => (2 * ↑n + 3) * QuantumGaussianRounding.q0Coeff n
+QuantumGaussianRounding.summable_seven_halves_beta : Summable fun j =>
+  QuantumGaussianRounding.pochhammer (7 / 2) j / ↑j.factorial *
+    (QuantumGaussianRounding.pochhammer (1 / 2) j / QuantumGaussianRounding.pochhammer (5 / 2) j) ^ 2
+@QuantumGaussianRounding.tendsto_hIntegral_radial : ∀ {s : ℝ},
+  0 ≤ s →
+    s ≤ 1 →
+      Filter.Tendsto (fun c => QuantumGaussianRounding.hIntegral (c ^ 2 * s)) (nhdsWithin 1 (Set.Ioo 0 1))
+        (nhds (QuantumGaussianRounding.hIntegral s))
+@QuantumGaussianRounding.tendsto_qIntegral_radial : ∀ {t : Fin 3 → ℝ},
+  (∀ (k : Fin 3), |t k| ≤ 1) →
+    ∀ (a : Fin 3),
+      Filter.Tendsto (fun c => QuantumGaussianRounding.qIntegral (c • t) a) (nhdsWithin 1 (Set.Ioo 0 1))
+        (nhds (QuantumGaussianRounding.qIntegral t a))
+@QuantumGaussianRounding.tendsto_schwingerTrunc : ∀ {A : ℝ},
+  0 < A → Filter.Tendsto (fun R => QuantumGaussianRounding.schwingerTrunc R A) Filter.atTop (nhds (√A)⁻¹)
+@QuantumGaussianRounding.three_fIso_div_three_le : ∀ {S : ℝ},
+  0 ≤ S → S ≤ 1 → 3 * QuantumGaussianRounding.fIso (S / 3) ≤ QuantumGaussianRounding.fIso S
+@QuantumGaussianRounding.trace_mul_hodgeDual_eq_pfaffian_polar : ∀ {A B : Matrix (Fin 4) (Fin 4) ℝ},
+  QuantumGaussianRounding.IsSkew4 A →
+    QuantumGaussianRounding.IsSkew4 B →
+      (B * QuantumGaussianRounding.hodgeDual A).trace =
+        -2 *
+          (QuantumGaussianRounding.pfaffian (A + B) - QuantumGaussianRounding.pfaffian A -
+            QuantumGaussianRounding.pfaffian B)
+QuantumGaussianRounding.tsum_isoCoeff : ∑' (j : ℕ), QuantumGaussianRounding.isoCoeff j = 3 * Real.pi / 8
+QuantumGaussianRounding.tsum_nat_mul_isoCoeff : (Summable fun j => ↑j * QuantumGaussianRounding.isoCoeff j) ∧
+  ∑' (j : ℕ), ↑j * QuantumGaussianRounding.isoCoeff j = 1 / 2 * ∑' (j : ℕ), QuantumGaussianRounding.isoCoeff j
+QuantumGaussianRounding.tsum_q0Coeff_deriv_eq : ∑' (n : ℕ), (2 * ↑n + 1) * QuantumGaussianRounding.q0Coeff n =
+  2 * Real.log 2 - 1
+QuantumGaussianRounding.tsum_q0Coeff_weighted_eq_one : ∑' (n : ℕ), (2 * ↑n + 3) * QuantumGaussianRounding.q0Coeff n = 1
+QuantumGaussianRounding.twoQubitKron_bloch_moments : ∀ (u v : Fin 3 → ℝ),
+  (QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.blochMat u)
+          (QuantumGaussianRounding.blochMat v)).trace =
+      1 ∧
+    (∀ (a : Fin 3),
+        (QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.blochMat u)
+                (QuantumGaussianRounding.blochMat v) *
+              QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1).trace =
+          ↑(u a)) ∧
+      (∀ (b : Fin 3),
+          (QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.blochMat u)
+                  (QuantumGaussianRounding.blochMat v) *
+                QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli b)).trace =
+            ↑(v b)) ∧
+        ∀ (a b : Fin 3),
+          (QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.blochMat u)
+                  (QuantumGaussianRounding.blochMat v) *
+                QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a)
+                  (QuantumGaussianRounding.pauli b)).trace =
+            ↑(u a) * ↑(v b)
+QuantumGaussianRounding.twoQubitKron_conjTranspose : ∀ (A B : Matrix (Fin 2) (Fin 2) ℂ),
+  (QuantumGaussianRounding.twoQubitKron A B).conjTranspose =
+    QuantumGaussianRounding.twoQubitKron A.conjTranspose B.conjTranspose
+@QuantumGaussianRounding.twoQubitKron_isHermitian : ∀ {A B : Matrix (Fin 2) (Fin 2) ℂ},
+  A.IsHermitian → B.IsHermitian → (QuantumGaussianRounding.twoQubitKron A B).IsHermitian
+QuantumGaussianRounding.twoQubitKron_mul : ∀ (A₁ A₂ B₁ B₂ : Matrix (Fin 2) (Fin 2) ℂ),
+  QuantumGaussianRounding.twoQubitKron A₁ B₁ * QuantumGaussianRounding.twoQubitKron A₂ B₂ =
+    QuantumGaussianRounding.twoQubitKron (A₁ * A₂) (B₁ * B₂)
+QuantumGaussianRounding.twoQubitKron_one_one : QuantumGaussianRounding.twoQubitKron 1 1 = 1
+QuantumGaussianRounding.twoQubitKron_trace : ∀ (A B : Matrix (Fin 2) (Fin 2) ℂ),
+  (QuantumGaussianRounding.twoQubitKron A B).trace = A.trace * B.trace
+@QuantumGaussianRounding.twoQubitKron_unitary : ∀ {U V : Matrix (Fin 2) (Fin 2) ℂ},
+  U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1 →
+    V.conjTranspose * V = 1 ∧ V * V.conjTranspose = 1 →
+      (QuantumGaussianRounding.twoQubitKron U V).conjTranspose * QuantumGaussianRounding.twoQubitKron U V = 1 ∧
+        QuantumGaussianRounding.twoQubitKron U V * (QuantumGaussianRounding.twoQubitKron U V).conjTranspose = 1
+@QuantumGaussianRounding.twoQubitState_eq_pauliState : ∀ {ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  QuantumGaussianRounding.IsTwoQubitState ρ →
+    ρ =
+      QuantumGaussianRounding.pauliState
+        (fun i => (ρ * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli i) 1).trace.re)
+        (fun j => (ρ * QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli j)).trace.re) fun i j =>
+        (ρ *
+              QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli i)
+                (QuantumGaussianRounding.pauli j)).trace.re
+QuantumGaussianRounding.twoQubit_pauli_expansion : ∀ (H : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),
+  4 • H =
+    H.trace • 1 +
+          ∑ a,
+            (H * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1).trace •
+              QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1 +
+        ∑ b,
+          (H * QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli b)).trace •
+            QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli b) +
+      ∑ a,
+        ∑ b,
+          (H *
+                QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a)
+                  (QuantumGaussianRounding.pauli b)).trace •
+            QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) (QuantumGaussianRounding.pauli b)
+QuantumGaussianRounding.twoQubit_trace_pauli_expansion : ∀ (P ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),
+  4 * (P * ρ).trace =
+    P.trace * ρ.trace +
+          ∑ a,
+            (P * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1).trace *
+              (ρ * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1).trace +
+        ∑ b,
+          (P * QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli b)).trace *
+            (ρ * QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli b)).trace +
+      ∑ a,
+        ∑ b,
+          (P *
+                QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a)
+                  (QuantumGaussianRounding.pauli b)).trace *
+            (ρ *
+                QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a)
+                  (QuantumGaussianRounding.pauli b)).trace
+@QuantumGaussianRounding.two_div_pi_mul_le_sin : ∀ {θ : ℝ}, 0 ≤ θ → θ ≤ Real.pi / 2 → 2 / Real.pi * θ ≤ Real.sin θ
+QuantumGaussianRounding.unitNormalize_abs_le_one : ∀ (v : Fin 3 → ℝ) (a : Fin 3),
+  |QuantumGaussianRounding.unitNormalize v a| ≤ 1
+@QuantumGaussianRounding.unitNormalize_eq_div_of_ne_zero : ∀ {v : Fin 3 → ℝ},
+  ∑ k, v k ^ 2 ≠ 0 → ∀ (a : Fin 3), QuantumGaussianRounding.unitNormalize v a = v a * (√(∑ k, v k ^ 2))⁻¹
+QuantumGaussianRounding.unitNormalize_measurable : Measurable QuantumGaussianRounding.unitNormalize
+@QuantumGaussianRounding.unitNormalize_mulVec_orth : ∀ {Q : Matrix (Fin 3) (Fin 3) ℝ},
+  Q.transpose * Q = 1 →
+    ∀ {v : Fin 3 → ℝ},
+      ∑ k, v k ^ 2 ≠ 0 →
+        QuantumGaussianRounding.unitNormalize (Q.mulVec v) = Q.mulVec (QuantumGaussianRounding.unitNormalize v)
+@QuantumGaussianRounding.unitary_conj_preserves_projector : ∀ {W P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  W.conjTranspose * W = 1 ∧ W * W.conjTranspose = 1 →
+    QuantumGaussianRounding.IsTwoQubitProjector P →
+      QuantumGaussianRounding.IsTwoQubitProjector (W.conjTranspose * P * W)
+@QuantumGaussianRounding.unitary_conj_preserves_rank : ∀ {W P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  W.conjTranspose * W = 1 ∧ W * W.conjTranspose = 1 → (W.conjTranspose * P * W).rank = P.rank
+@QuantumGaussianRounding.unitary_conj_preserves_state : ∀ {W ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  W.conjTranspose * W = 1 ∧ W * W.conjTranspose = 1 →
+    QuantumGaussianRounding.IsTwoQubitState ρ → QuantumGaussianRounding.IsTwoQubitState (W.conjTranspose * ρ * W)
+@QuantumGaussianRounding.unitary_conj_preserves_trace_mul : ∀ {W P Q : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
+  W.conjTranspose * W = 1 ∧ W * W.conjTranspose = 1 →
+    (W.conjTranspose * P * W * (W.conjTranspose * Q * W)).trace = (P * Q).trace
+'QuantumGaussianRounding.B2_bounds_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.B3_bounds_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.C1_attained_and_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.G_gt_quarter_on_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.Gtilde_at_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.Gtilde_tangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.IsSO3.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.IsSO3.mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.IsSO3.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.IsSO3.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.abs_B1_sub_hIntegral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.arctan_between_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellSign_eq_one_or_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellSign_mul_qIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellSign_otherBellRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellSign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellUInt_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellU_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellU_conj_of_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellU_conj_pauliState_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellU_conj_pauli_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellU_conj_pauli_left_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellU_posSemidef_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bellU_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_diag_skew_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_masses_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_pair_mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_posSemidef_of_pair_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_posSemidef_of_scaled_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.bell_psd_area_and_pfaffian_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_psd_area_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_psd_diag_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_psd_scaled_norm_and_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.bell_psd_xy_normSq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.betaDensity_integral_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.betaDensity_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.betaDensity_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.betaDensity_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.betaDensity_mul_pow_integrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.betaDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.blochMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.blochMat_pauli_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.blochMat_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.blochMat_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.boundB_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.boundB_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.boundC_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.boundC_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.cConst_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.cdiv_ge_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.certIntervals_all_ok' depends on axioms: [propext]
+'QuantumGaussianRounding.cert_interval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.cfNat_le_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.cj1Nat_le_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.cj2Nat_le_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.constants_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.constants_strict_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.continuousAt_one_sub_mul_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.continuousAt_one_sub_var_mul_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.cross3_orthonormal_so3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.dotProduct_mulVec_self_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.dotProduct_mulVec_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.dotProduct_mulVec_skew_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.double_beta_divdiff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.double_beta_inner_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.double_beta_integrable_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.double_beta_inv_rpow_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.double_beta_inv_rpow_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.double_beta_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.edge_guarantee_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.edge_guarantee_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.embedOneQubit_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.embedOneQubit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.embedOneQubit_mul_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.embedOneQubit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.embedTwoQubit_mul_productState_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.exists_angle_cos_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.exists_gram_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.exists_otherBellRow_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.exists_sdp_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.exists_signed_svd_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.exists_so3_of_orth_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.exists_su2_of_so3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.expectedEdgeValue_eq_rotated_schwinger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.expectedEdgeValue_pauliState_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.expectedHamiltonianValue_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.fIso_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.fIso_eq_hIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.fIso_lip_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.fIso_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.fIso_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.fPolyLo_le_fIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.fSeriesTerm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.four_Q_otherBellRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_conjT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_gSum22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_gSum4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_matMul22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_matMul4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gToC_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gauss1_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gauss1_exp_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gauss2_mul_roundedSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gauss2_tilted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.gaussianReal_zero_one_eq_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.hDeriv_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hDeriv_le_affine_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hDeriv_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hDeriv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hDeriv_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hDeriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_bounds_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_eq_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_ge_tangent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_ge_tangent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_integral_le_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_one_sub_e_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_secant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_secant_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_sub_eq_integral_hDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_sub_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hIntegral_zero_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hamiltonian_guarantee_general_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.hamiltonian_guarantee_general_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.hasSum_pochhammer_inv_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hodgeDual_conj_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hodgeDual_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hodgeDual_isSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hodgeDual_skewFromXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hornerCeilFrom_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hornerFloorFrom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.hypersimplex_fin4_pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_arcsin_sub_div_four_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_exp_neg_mul_sq_add_linear'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_gaussianReal_eq_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_log_sin_zero_pi_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_mul_cot_zero_pi_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_add_linear'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.integral_mul_exp_neg_mul_sq_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_pow_le_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_sq_exp_neg_mul_sq'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.integral_tsum_pow_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.intervalIntegrable_congr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.intervalIntegrable_log_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.intervalIntegrable_rpow_neg_half_mul_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.inv_sqrt_two_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isSkew4_diag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isSkew4_entry_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isSkew4_eq_skewFromXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoCoeffRat_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoCoeff_le_inv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoCoeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoCoeff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoCoeff_weighted_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoCoeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoDerivPartSumRat_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.isoPartSumRat_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.kronG_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.lagrange_fin4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.lambdaMax_le_sdpOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.linear_gauss4_axis_eq_hIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.linear_gauss4_eq_hIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.lintegral_fin_prod_eq_prod'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.local_so3_conj_preserves_strictlyQuadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.log_two_bounds_d11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.machin_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.mat3_eq_so3Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.mem_certIntervals_of_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.mul_mul_sq_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.mul_two_add_three_q0Coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.oneG2_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.oneQubit_pauli_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.one_sub_mul_le_one_sub_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.one_sub_mul_mul_sq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.optimal_sharpness_rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.optimal_sharpness_rankTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.otherBellRow_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.otherBellRow_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.partialTraceTwoQubit_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauliG_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauliState_conj_local_so3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauliState_diag_marginal_normSq_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.pauliState_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauliState_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauli_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauli_mul_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauli_mul_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauli_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pauli_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.perpUnit3_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pfaffian_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pfaffian_eq_perm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pfaffian_eq_sq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pi_bounds_d13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.poch2_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pochhammer_half_div_five_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pochhammer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pochhammer_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pochhammer_three_halves_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pochhammer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.posSemidef_trace_mul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.pow_ge_tangent_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.projector_spectral_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.q0Coeff_eq_schwinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.q0Coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.q0Func_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.q0Func_le_qIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.q0Func_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.q0Func_tangent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_divdiff_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_ge_third_sub_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_outer_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_rankTwo_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qIntegral_sign_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qLe_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qLt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qVal_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qVal_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qVal_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qVal_ofNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.qVal_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.quad_gauss6_eq_qIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.quadratic_lower_of_second_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankOne_cert_on_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankOne_general_bell_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankOne_separation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankOne_strict_bell_diag_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankOne_strict_pauliState_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankOne_strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankThree_diag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankThree_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankThree_eq11_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankThree_general_upper_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankThree_skew_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankThree_skew_norm_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankTwoPhi_div_sq_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankTwo_bell_diag_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankTwo_general_bell_trace_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankTwo_joint_pfaffian_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankTwo_proj_real_orth_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rankTwo_secant_or_near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.ratioH_mul_isoCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.ratioH_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.real_psd_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.roundedSign_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.roundedSign_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.roundedSign_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.rpow_beta_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schmidtProj_eq_pauliState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schmidtProj_isProjector_and_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schmidtVec_00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schmidtVec_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schmidtVec_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schmidtVec_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schwingerTrunc_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schwingerTrunc_eq_erf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schwingerTrunc_nonneg_and_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schwinger_D_ge_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.schwinger_pointwise_strengthened_jensen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.sdp_feasible_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sdp_feasible_of_multiQubitState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sepCertRun_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sepFinalCheck_ok' depends on axioms: [propext]
+'QuantumGaussianRounding.sepHRun_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sepP32_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sepP52_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sep_nonneg_and_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sep_pointwise_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.signed_coord_eq_bell_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.single_edge_sdp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skewFromXYG_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skewFromXY_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skewFromXY_antiSelfDual_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skewFromXY_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skewFromXY_scale_eq_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skewFromXY_selfDual_antiSelfDual_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.skewFromXY_selfDual_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skew_exists_unit_attaining_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skew_frobenius_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skew_mulVec_normSq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skew_norm_eq5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skew_norm_le_one_of_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.skew_norm_sq_le_Rcub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.small_mass_gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.smaller_mass_M_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.so3AxisRot_isSO3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.so3_euler_zyz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sqrt_sum_add_le_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss3_normSq_ne_zero_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss4_linear_tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss6_quad_tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGaussPDF1_eq_gaussianPDFReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGaussPDF1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGaussPDF_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGaussPDF_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGaussPDF_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss_eq_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss_integral_comp_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss_linear_4d_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss_measurePreserving_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss_measurePreserving_orthonormal_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.stdGauss_measurePreserving_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.stdGauss_quad_6d_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.strengthened_jensen_eq6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.strict_constants_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.strict_rankOne_ratio_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.strict_rankOne_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.su2AxisRot_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.su2AxisRot_conj_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.su2AxisRot_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sum_fin4_split_otherBellRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.sum_qIntegral_ge_three_fIso_of_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_fSeriesTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_five_halves_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_hDeriv_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_isoCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_q0Coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_q0Coeff_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_q0Coeff_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.summable_seven_halves_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.tendsto_hIntegral_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.tendsto_qIntegral_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.tendsto_schwingerTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.three_fIso_div_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.trace_mul_hodgeDual_eq_pfaffian_polar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuantumGaussianRounding.tsum_isoCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.tsum_nat_mul_isoCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.tsum_q0Coeff_deriv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.tsum_q0Coeff_weighted_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitKron_bloch_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitKron_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitKron_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitKron_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitKron_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitKron_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitKron_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubitState_eq_pauliState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubit_pauli_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.twoQubit_trace_pauli_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.two_div_pi_mul_le_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitNormalize_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitNormalize_eq_div_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitNormalize_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitNormalize_mulVec_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitary_conj_preserves_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitary_conj_preserves_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitary_conj_preserves_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumGaussianRounding.unitary_conj_preserves_trace_mul' depends on axioms: [propext, Classical.choice, Quot.sound]

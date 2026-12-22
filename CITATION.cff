@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "QuantumGaussianRounding: Pure-Kernel Lean 4 Proof of Parekh–Thompson Conjectures 3 and 12"
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Tyler B.
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: Apache-2.0
+url: "https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove"
+keywords:
+  - lean4
+  - mathlib
+  - quantum-information
+  - 2-local-hamiltonians
+  - semidefinite-programming
+  - gaussian-rounding

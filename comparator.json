@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuantumGaussianRounding.constants_strict_brackets",
+    "QuantumGaussianRounding.C1_attained_and_bounds",
+    "QuantumGaussianRounding.edge_guarantee_general",
+    "QuantumGaussianRounding.edge_guarantee_strict",
+    "QuantumGaussianRounding.exists_gram_factor",
+    "QuantumGaussianRounding.exists_sdp_optimum",
+    "QuantumGaussianRounding.lambdaMax_le_sdpOptimum",
+    "QuantumGaussianRounding.hamiltonian_guarantee_general_feasible",
+    "QuantumGaussianRounding.hamiltonian_guarantee_general_optimal",
+    "QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible",
+    "QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal",
+    "QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12",
+    "QuantumGaussianRounding.strict_rankOne_sharp",
+    "QuantumGaussianRounding.strict_constants_largest",
+    "QuantumGaussianRounding.optimal_sharpness_rankTwo",
+    "QuantumGaussianRounding.optimal_sharpness_rankThree",
+    "QuantumGaussianRounding.rankOne_strict_separation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

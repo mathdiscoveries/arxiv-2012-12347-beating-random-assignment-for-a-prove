@@ -1,0 +1,77 @@
+{
+  "title": "QuantumGaussianRounding: Pure-Kernel Lean 4 Proof of Parekh–Thompson Conjectures 3 and 12",
+  "description": "Pure-kernel Lean 4 formalization of 17 compared theorems (C1-C17) for Gaussian product-state rounding (Algorithm 9) of the Problem 7 semidefinite relaxation on weighted two-qubit projector Hamiltonians, from Ojas Parekh and Kevin Thompson (arXiv:2012.12347v1, ESA 2021). The 10 main results prove Conjecture 3 for general projectors allowing one-local terms (0.498, 0.653, 0.821), with sharp constants B_2 = 1 - (1/2) log 2 and B_3 = (3 + 3 f(1/3)) / 4 attained on two qubits at a selected optimal solution, together with Conjecture 12. They also prove a strict rank-one separation on a suboptimal feasible input, where a general rank-one edge achieves less than 0.4983 of its relaxation value while the strictly quadratic constant C_1 exceeds 0.4986. Three supporting lemmas (C5-C7) and four supporting aggregation corollaries (C8-C11) complete the comparison. Conjecture 12 and the rank-two and rank-three witnesses were proved earlier in the strictly quadratic companion paper doi:10.5281/zenodo.25506403. Zero external hypotheses and standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Results page: https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "quantum information",
+    "2-local Hamiltonians",
+    "semidefinite programming",
+    "Gaussian rounding"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2012.12347",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ESA.2021.74",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2206.08342",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.APPROX/RANDOM.2020.59",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.22331/q-2023-11-09-1180",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ISAAC.2022.48",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/FOCS54457.2022.00054",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.22331/q-2024-08-28-1451",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2506.03441",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.25506403",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "QuantumGaussianRounding.B1.eq_1",
+          "statement": "QuantumGaussianRounding.B1 = 498 / 1000"
+        }
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.B1",
+      "type": "ℝ",
+      "value": "498 / 1000"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.B2",
+      "type": "ℝ",
+      "value": "1 - Real.log 2 / 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "QuantumGaussianRounding.B3.eq_1",
+          "statement": "QuantumGaussianRounding.B3 = (3 + 3 * QuantumGaussianRounding.fIso (1 / 3)) / 4"
+        }
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.B3",
+      "type": "ℝ",
+      "value": "(3 + 3 * QuantumGaussianRounding.fIso (1 / 3)) / 4"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.C1",
+      "type": "ℝ",
+      "value": "sInf {r : ℝ | ∃ x ∈ Set.Icc 0 1, r = (1 + 3 * QuantumGaussianRounding.fIso x) / (1 + 3 * x)}"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.IsMultiQubitState",
+      "type": "{n : ℕ} → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ → Prop",
+      "value": "fun {n : ℕ} (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) => ρ.PosSemidef ∧ ρ.trace = 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "QuantumGaussianRounding.IsSDPFeasible.eq_1",
+          "statement": "∀ {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)) (M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ) (ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  QuantumGaussianRounding.IsSDPFeasible edges M ρ =\n    (M.PosSemidef ∧\n      M none none = 1 ∧\n        (∀ (i : Fin n) (a b : Fin 3), M (some (i, a)) (some (i, b)) = if a = b then 1 else 0) ∧\n          ∀ (idx : Fin edges.length),\n            have e := edges[idx];\n            QuantumGaussianRounding.IsTwoQubitState (ρ idx) ∧ (∀ (a : Fin 3), M none (some (e.site1, a)) = (ρ idx * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1).trace.re) ∧ (∀ (b : Fin 3), M none (some (e.site2, b)) = (ρ idx * QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli b)).trace.re) ∧ ∀ (a b : Fin 3), M (some (e.site1, a)) (some (e.site2, b)) = (ρ idx * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) (QuantumGaussianRounding.pauli b)).trace.re)"
+        }
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.IsSDPFeasible",
+      "type": "{n : ℕ} →\n  (edges : List (QuantumGaussianRounding.WeightedEdge n)) →\n    Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ →\n      (Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) → Prop",
+      "value": "fun {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n))\n    (M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ)\n    (ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) =>\n  M.PosSemidef ∧\n    M none none = 1 ∧\n      (∀ (i : Fin n) (a b : Fin 3), M (some (i, a)) (some (i, b)) = if a = b then 1 else 0) ∧\n        ∀ (idx : Fin edges.length),\n          have e := edges[idx];\n          QuantumGaussianRounding.IsTwoQubitState (ρ idx) ∧\n            (∀ (a : Fin 3),\n                M none (some (e.site1, a)) =\n                  (ρ idx * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1).trace.re) ∧\n              (∀ (b : Fin 3),\n                  M none (some (e.site2, b)) =\n                    (ρ idx * QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli b)).trace.re) ∧\n                ∀ (a b : Fin 3),\n                  M (some (e.site1, a)) (some (e.site2, b)) =\n                    (ρ idx *\n                          QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a)\n                            (QuantumGaussianRounding.pauli b)).trace.re"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.IsStrictlyQuadratic",
+      "type": "Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ → Prop",
+      "value": "fun (P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) =>\n  ∀ (a : Fin 3),\n    (P * QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli a) 1).trace = 0 ∧\n      (P * QuantumGaussianRounding.twoQubitKron 1 (QuantumGaussianRounding.pauli a)).trace = 0"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.IsTwoQubitProjector",
+      "type": "Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ → Prop",
+      "value": "fun (P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) => P.IsHermitian ∧ P * P = P"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.IsTwoQubitState",
+      "type": "Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ → Prop",
+      "value": "fun (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) => ρ.PosSemidef ∧ ρ.trace = 1"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.P2_proj",
+      "type": "Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ",
+      "value": "(1 / 2) • (1 + QuantumGaussianRounding.twoQubitKron (QuantumGaussianRounding.pauli 0) (QuantumGaussianRounding.pauli 0))"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.P3_proj",
+      "type": "Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ",
+      "value": "1 -\n  Matrix.of fun (p q : Fin 2 × Fin 2) =>\n    QuantumGaussianRounding.singletVec p * star (QuantumGaussianRounding.singletVec q)",
+      "value_typed": "1 -\n  (Matrix.of : (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℂ) → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    fun (p q : Fin 2 × Fin 2) => QuantumGaussianRounding.singletVec p * star (QuantumGaussianRounding.singletVec q)"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.SDPIdx",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => Option (Fin n × Fin 3)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "site1",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "site2",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "distinct",
+              "type": "site1 ≠ site2"
+            },
+            {
+              "binder": "explicit",
+              "name": "weight",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "weight_nonneg",
+              "type": "0 ≤ weight"
+            },
+            {
+              "binder": "explicit",
+              "name": "proj",
+              "type": "Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ"
+            },
+            {
+              "binder": "explicit",
+              "name": "isProjector",
+              "type": "QuantumGaussianRounding.IsTwoQubitProjector proj"
+            }
+          ],
+          "name": "QuantumGaussianRounding.WeightedEdge.mk",
+          "type": "{n : ℕ} →\n  (site1 site2 : Fin n) →\n    site1 ≠ site2 →\n      (weight : ℝ) →\n        0 ≤ weight →\n          (proj : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) →\n            QuantumGaussianRounding.IsTwoQubitProjector proj → QuantumGaussianRounding.WeightedEdge n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "site1",
+          "projection": "QuantumGaussianRounding.WeightedEdge.site1",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "site2",
+          "projection": "QuantumGaussianRounding.WeightedEdge.site2",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "distinct",
+          "projection": "QuantumGaussianRounding.WeightedEdge.distinct",
+          "type": "site1 ≠ site2"
+        },
+        {
+          "binder": "explicit",
+          "name": "weight",
+          "projection": "QuantumGaussianRounding.WeightedEdge.weight",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "weight_nonneg",
+          "projection": "QuantumGaussianRounding.WeightedEdge.weight_nonneg",
+          "type": "0 ≤ weight"
+        },
+        {
+          "binder": "explicit",
+          "name": "proj",
+          "projection": "QuantumGaussianRounding.WeightedEdge.proj",
+          "type": "Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ"
+        },
+        {
+          "binder": "explicit",
+          "name": "isProjector",
+          "projection": "QuantumGaussianRounding.WeightedEdge.isProjector",
+          "type": "QuantumGaussianRounding.IsTwoQubitProjector proj"
+        }
+      ],
+      "kind": "structure",
+      "name": "QuantumGaussianRounding.WeightedEdge",
+      "type": "ℕ → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "QuantumGaussianRounding.blochMat.eq_1",
+          "statement": "∀ (v : Fin 3 → ℝ), QuantumGaussianRounding.blochMat v = (1 / 2) • (1 + ∑ a : Fin 3, (↑(v a) : ℂ) • QuantumGaussianRounding.pauli a)"
+        }
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.blochMat",
+      "type": "(Fin 3 → ℝ) → Matrix (Fin 2) (Fin 2) ℂ",
+      "value": "fun (v : Fin 3 → ℝ) => (1 / 2) • (1 + ∑ a : Fin 3, ↑(v a) • QuantumGaussianRounding.pauli a)",
+      "value_typed": "fun (v : Fin 3 → ℝ) => (1 / 2) • (1 + ∑ a : Fin 3, (↑(v a) : ℂ) • QuantumGaussianRounding.pauli a)"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.boundB",
+      "type": "ℕ → ℝ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 1 => QuantumGaussianRounding.B1\n  | 2 => QuantumGaussianRounding.B2\n  | 3 => QuantumGaussianRounding.B3\n  | x => 1"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.boundC",
+      "type": "ℕ → ℝ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 1 => QuantumGaussianRounding.C1\n  | 2 => QuantumGaussianRounding.B2\n  | 3 => QuantumGaussianRounding.B3\n  | x => 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "QuantumGaussianRounding.cConst.eq_1",
+          "statement": "QuantumGaussianRounding.cConst = 8 / (9 * Real.pi)"
+        }
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.cConst",
+      "type": "ℝ",
+      "value": "8 / (9 * Real.pi)"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.embedTwoQubit",
+      "type": "{n : ℕ} → Fin n → Fin n → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ",
+      "value": "fun {n : ℕ} (i j : Fin n) (P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (x y : Fin n → Fin 2) =>\n  if ∀ (k : Fin n), k ≠ i → k ≠ j → x k = y k then P (x i, x j) (y i, y j) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.expectedEdgeValue",
+      "type": "{n m : ℕ} → Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ → QuantumGaussianRounding.WeightedEdge n → ℝ",
+      "value": "fun {n m : ℕ} (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ) (e : QuantumGaussianRounding.WeightedEdge n) =>\n  ∫ (g : Fin m → ℝ),\n    (QuantumGaussianRounding.embedTwoQubit e.site1 e.site2 e.proj *\n          QuantumGaussianRounding.roundedState L g).trace.re ∂QuantumGaussianRounding.stdGauss m"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.expectedHamiltonianValue",
+      "type": "{n m : ℕ} → Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ → List (QuantumGaussianRounding.WeightedEdge n) → ℝ",
+      "value": "fun {n m : ℕ} (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ)\n    (edges : List (QuantumGaussianRounding.WeightedEdge n)) =>\n  ∫ (g : Fin m → ℝ),\n    (QuantumGaussianRounding.hamiltonian edges *\n          QuantumGaussianRounding.roundedState L g).trace.re ∂QuantumGaussianRounding.stdGauss m"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.fIso",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => QuantumGaussianRounding.cConst * x * ∑' (j : ℕ), QuantumGaussianRounding.fSeriesTerm x j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "QuantumGaussianRounding.fSeriesTerm.eq_1",
+          "statement": "∀ (x : ℝ) (j : ℕ), QuantumGaussianRounding.fSeriesTerm x j = QuantumGaussianRounding.pochhammer (1 / 2) j ^ 2 / (QuantumGaussianRounding.pochhammer (5 / 2) j * (↑j.factorial : ℝ)) * x ^ (2 * j)"
+        }
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.fSeriesTerm",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (x : ℝ) (j : ℕ) =>\n  QuantumGaussianRounding.pochhammer (1 / 2) j ^ 2 / (QuantumGaussianRounding.pochhammer (5 / 2) j * ↑j.factorial) *\n    x ^ (2 * j)",
+      "value_typed": "fun (x : ℝ) (j : ℕ) =>\n  QuantumGaussianRounding.pochhammer (1 / 2) j ^ 2 /\n      (QuantumGaussianRounding.pochhammer (5 / 2) j * (↑j.factorial : ℝ)) *\n    x ^ (2 * j)"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.gaussW",
+      "type": "{n m : ℕ} → Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ → (Fin m → ℝ) → ℝ",
+      "value": "fun {n m : ℕ} (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ) (g : Fin m → ℝ) => ∑ r : Fin m, L none r * g r"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.gaussX",
+      "type": "{n m : ℕ} → Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ → Fin n → (Fin m → ℝ) → Fin 3 → ℝ",
+      "value": "fun {n m : ℕ} (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ) (i : Fin n) (g : Fin m → ℝ) (a : Fin 3) =>\n  ∑ r : Fin m, L (some (i, a)) r * g r"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.hamiltonian",
+      "type": "{n : ℕ} → List (QuantumGaussianRounding.WeightedEdge n) → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ",
+      "value": "fun {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)) =>\n  (List.map\n      (fun (e : QuantumGaussianRounding.WeightedEdge n) =>\n        ↑e.weight • QuantumGaussianRounding.embedTwoQubit e.site1 e.site2 e.proj)\n      edges).sum",
+      "value_typed": "fun {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)) =>\n  (List.map\n      (fun (e : QuantumGaussianRounding.WeightedEdge n) =>\n        (↑e.weight : ℂ) • QuantumGaussianRounding.embedTwoQubit e.site1 e.site2 e.proj)\n      edges).sum"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.lambdaMax",
+      "type": "{n : ℕ} → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ → ℝ",
+      "value": "fun {n : ℕ} (H : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) =>\n  sSup\n    {v : ℝ |\n      ∃ (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ),\n        QuantumGaussianRounding.IsMultiQubitState ρ ∧ v = (H * ρ).trace.re}"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.pauli",
+      "type": "Fin 3 → Matrix (Fin 2) (Fin 2) ℂ",
+      "value": "fun (x : Fin 3) =>\n  match x with\n  | ⟨0, isLt⟩ => !![0, 1; 1, 0]\n  | ⟨1, isLt⟩ => !![0, -Complex.I; Complex.I, 0]\n  | ⟨2, isLt⟩ => !![1, 0; 0, -1]"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.pochhammer",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (a : ℝ) (j : ℕ) => ∏ l ∈ Finset.range j, (a + ↑l)",
+      "value_typed": "fun (a : ℝ) (j : ℕ) => ∏ l ∈ Finset.range j, (a + (↑l : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.productState",
+      "type": "{n : ℕ} → (Fin n → Fin 3 → ℝ) → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ",
+      "value": "fun {n : ℕ} (θ : Fin n → Fin 3 → ℝ) (x y : Fin n → Fin 2) =>\n  ∏ k : Fin n, QuantumGaussianRounding.blochMat (θ k) (x k) (y k)"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.roundedDir",
+      "type": "{n m : ℕ} → Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ → Fin n → (Fin m → ℝ) → Fin 3 → ℝ",
+      "value": "fun {n m : ℕ} (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ) (i : Fin n) (g : Fin m → ℝ) (a : Fin 3) =>\n  QuantumGaussianRounding.roundedSign (QuantumGaussianRounding.gaussW L g) *\n    QuantumGaussianRounding.unitNormalize (QuantumGaussianRounding.gaussX L i g) a"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.roundedSign",
+      "type": "ℝ → ℝ",
+      "value": "fun (w : ℝ) => if w < 0 then -1 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.roundedState",
+      "type": "{n m : ℕ} → Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ → (Fin m → ℝ) → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ",
+      "value": "fun {n m : ℕ} (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ) (g : Fin m → ℝ) =>\n  QuantumGaussianRounding.productState fun (i : Fin n) => QuantumGaussianRounding.roundedDir L i g"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.schmidtProj",
+      "type": "ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ",
+      "value": "fun (v : ℝ) =>\n  Matrix.of fun (p q : Fin 2 × Fin 2) =>\n    QuantumGaussianRounding.schmidtVec v p * star (QuantumGaussianRounding.schmidtVec v q)",
+      "value_typed": "fun (v : ℝ) =>\n  (Matrix.of : (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℂ) → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    fun (p q : Fin 2 × Fin 2) => QuantumGaussianRounding.schmidtVec v p * star (QuantumGaussianRounding.schmidtVec v q)"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.schmidtVec",
+      "type": "ℝ → Fin 2 × Fin 2 → ℂ",
+      "value": "fun (v : ℝ) (x : Fin 2 × Fin 2) =>\n  match x with\n  | (⟨0, isLt⟩, ⟨0, isLt_1⟩) => ↑√((1 + v) / 2)\n  | (⟨1, isLt⟩, ⟨1, isLt_1⟩) => ↑√((1 - v) / 2)\n  | x => 0",
+      "value_typed": "fun (v : ℝ) (x : Fin 2 × Fin 2) =>\n  match x with\n  | (⟨0, isLt⟩, ⟨0, isLt_1⟩) => (↑√((1 + v) / 2) : ℂ)\n  | (⟨1, isLt⟩, ⟨1, isLt_1⟩) => (↑√((1 - v) / 2) : ℂ)\n  | x => 0"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.sdpObjective",
+      "type": "{n : ℕ} →\n  (edges : List (QuantumGaussianRounding.WeightedEdge n)) →\n    (Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) → ℝ",
+      "value": "fun {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n))\n    (ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) =>\n  ∑ idx : Fin edges.length, edges[idx].weight * (edges[idx].proj * ρ idx).trace.re"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.sdpOptimum",
+      "type": "{n : ℕ} → List (QuantumGaussianRounding.WeightedEdge n) → ℝ",
+      "value": "fun {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)) =>\n  sSup\n    {v : ℝ |\n      ∃ (M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ) (ρ :\n        Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n        QuantumGaussianRounding.IsSDPFeasible edges M ρ ∧ v = QuantumGaussianRounding.sdpObjective edges ρ}"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.singletVec",
+      "type": "Fin 2 × Fin 2 → ℂ",
+      "value": "fun (x : Fin 2 × Fin 2) =>\n  match x with\n  | (⟨0, isLt⟩, ⟨1, isLt_1⟩) => 1 / ↑√2\n  | (⟨1, isLt⟩, ⟨0, isLt_1⟩) => -(1 / ↑√2)\n  | x => 0",
+      "value_typed": "fun (x : Fin 2 × Fin 2) =>\n  match x with\n  | (⟨0, isLt⟩, ⟨1, isLt_1⟩) => 1 / (↑√2 : ℂ)\n  | (⟨1, isLt⟩, ⟨0, isLt_1⟩) => -(1 / (↑√2 : ℂ))\n  | x => 0"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.stdGauss",
+      "type": "(m : ℕ) → MeasureTheory.Measure (Fin m → ℝ)",
+      "value": "fun (m : ℕ) => MeasureTheory.Measure.pi fun (x : Fin m) => ProbabilityTheory.gaussianReal 0 1"
+    },
+    {
+      "kind": "def",
+      "name": "QuantumGaussianRounding.twoQubitKron",
+      "type": "Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ",
+      "value": "fun (A B : Matrix (Fin 2) (Fin 2) ℂ) (p q : Fin 2 × Fin 2) => A p.1 q.1 * B p.2 q.2"
+    },
+    {
+      "equations": [
+        {
+          "name": "QuantumGaussianRounding.unitNormalize.eq_1",
+          "statement": "∀ (v : Fin 3 → ℝ), QuantumGaussianRounding.unitNormalize v = if √(∑ a : Fin 3, v a ^ 2) = 0 then fun (a : Fin 3) => if a = 0 then 1 else 0 else fun (a : Fin 3) => v a / √(∑ a : Fin 3, v a ^ 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "QuantumGaussianRounding.unitNormalize",
+      "type": "(Fin 3 → ℝ) → Fin 3 → ℝ",
+      "value": "fun (v : Fin 3 → ℝ) =>\n  have r := √(∑ a : Fin 3, v a ^ 2);\n  if r = 0 then fun (a : Fin 3) => if a = 0 then 1 else 0 else fun (a : Fin 3) => v a / r"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "QuantumGaussianRounding.B1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.B2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.B2",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.B3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.C1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.C1",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.C1_attained_and_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.P2_proj",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.blochMat",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.cConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.constants_strict_brackets",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.expectedEdgeValue",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.expectedHamiltonianValue",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.fIso",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.fSeriesTerm",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.lambdaMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.optimal_sharpness_rankThree",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.optimal_sharpness_rankTwo",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.rankOne_strict_separation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.schmidtVec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.schmidtVec",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.sdpOptimum",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.singletVec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.singletVec",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.unitNormalize",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "QuantumGaussianRounding.unitNormalize",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "QuantumGaussianRounding.C1_attained_and_bounds",
+      "statement": "(∃ x ∈ Set.Icc 0 1, (1 + 3 * QuantumGaussianRounding.fIso x) / (1 + 3 * x) = QuantumGaussianRounding.C1 ∧ ∀ y ∈ Set.Icc 0 1, QuantumGaussianRounding.C1 ≤ (1 + 3 * QuantumGaussianRounding.fIso y) / (1 + 3 * y)) ∧ 4986 / 10000 < QuantumGaussianRounding.C1 ∧ QuantumGaussianRounding.C1 ≤ 1 / 2",
+      "statement_sha256": "e0e4ddb3ff433692656f53e9985377ae38c29726ac64d6dbb6b790b970fc5838"
+    },
+    {
+      "name": "QuantumGaussianRounding.constants_strict_brackets",
+      "statement": "QuantumGaussianRounding.B1 = 498 / 1000 ∧ QuantumGaussianRounding.B1 < 4983 / 10000 ∧ 4983 / 10000 < 4986 / 10000 ∧ 4986 / 10000 < QuantumGaussianRounding.C1 ∧ QuantumGaussianRounding.C1 ≤ 1 / 2 ∧ 653 / 1000 < 6534264097 / 10 ^ 10 ∧ 6534264097 / 10 ^ 10 < QuantumGaussianRounding.B2 ∧ QuantumGaussianRounding.B2 < 6534264098 / 10 ^ 10 ∧ QuantumGaussianRounding.B2 < 654 / 1000 ∧ 821 / 1000 < 82155109018 / 10 ^ 11 ∧ 82155109018 / 10 ^ 11 < QuantumGaussianRounding.B3 ∧ QuantumGaussianRounding.B3 < 82155109019 / 10 ^ 11 ∧ QuantumGaussianRounding.B3 < 822 / 1000",
+      "statement_sha256": "0571c4942c61af1ee313236e18b2cc1169bcded44c5db52c382a0c478eed0780"
+    },
+    {
+      "name": "QuantumGaussianRounding.edge_guarantee_general",
+      "statement": "∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)} {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ} {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, QuantumGaussianRounding.IsSDPFeasible edges M ρ → ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ}, L * L.transpose = M → ∀ (idx : Fin edges.length) {k : ℕ}, 1 ≤ k → k ≤ edges[idx].proj.rank → QuantumGaussianRounding.boundB k * (edges[idx].proj * ρ idx).trace.re ≤ QuantumGaussianRounding.expectedEdgeValue L edges[idx]",
+      "statement_sha256": "9582a1d37b01405c2dd7988923000087445e1ee005528ea19ba53b494526439f"
+    },
+    {
+      "name": "QuantumGaussianRounding.edge_guarantee_strict",
+      "statement": "∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)} {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ} {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, QuantumGaussianRounding.IsSDPFeasible edges M ρ → ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ}, L * L.transpose = M → ∀ (idx : Fin edges.length), QuantumGaussianRounding.IsStrictlyQuadratic (edges.get idx).proj → ∀ {k : ℕ}, 1 ≤ k → k ≤ (edges.get idx).proj.rank → QuantumGaussianRounding.boundC k * ((edges.get idx).proj * ρ idx).trace.re ≤ QuantumGaussianRounding.expectedEdgeValue L (edges.get idx)",
+      "statement_sha256": "febb90531b408a02ce7e6af112b8cea0b329c45ae50a7ba64384cb2cb6c87248"
+    },
+    {
+      "name": "QuantumGaussianRounding.exists_gram_factor",
+      "statement": "∀ {n : ℕ} {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ}, M.PosSemidef → ∃ (L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin (1 + 3 * n)) ℝ), L * L.transpose = M",
+      "statement_sha256": "86c1f3e9848217eed4dce98bf615465350a619821f3129635c312202a7fe832b"
+    },
+    {
+      "name": "QuantumGaussianRounding.exists_sdp_optimum",
+      "statement": "∀ {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)), ∃ (M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ) (ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ), QuantumGaussianRounding.IsSDPFeasible edges M ρ ∧ QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges ∧ ∀ (M' : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ) (ρ' : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ), QuantumGaussianRounding.IsSDPFeasible edges M' ρ' → QuantumGaussianRounding.sdpObjective edges ρ' ≤ QuantumGaussianRounding.sdpOptimum edges",
+      "statement_sha256": "bae0448ea3e99bf7ae657e6e123bafcb89ae1e7dfb4a69e3e3adfdbce15e2bb4"
+    },
+    {
+      "name": "QuantumGaussianRounding.hamiltonian_guarantee_general_feasible",
+      "statement": "∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)} {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ} {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, QuantumGaussianRounding.IsSDPFeasible edges M ρ → ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ}, L * L.transpose = M → ∀ {k : ℕ}, 1 ≤ k → (∀ e ∈ edges, k ≤ e.proj.rank) → QuantumGaussianRounding.boundB k * QuantumGaussianRounding.sdpObjective edges ρ ≤ QuantumGaussianRounding.expectedHamiltonianValue L edges",
+      "statement_sha256": "2cd0a60656e257266769d99dd838ac1569af859ca1a689c28faf0d3aac529616"
+    },
+    {
+      "name": "QuantumGaussianRounding.hamiltonian_guarantee_general_optimal",
+      "statement": "∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)} {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ} {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, QuantumGaussianRounding.IsSDPFeasible edges M ρ → QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges → ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ}, L * L.transpose = M → ∀ {k : ℕ}, 1 ≤ k → (∀ e ∈ edges, k ≤ e.proj.rank) → QuantumGaussianRounding.boundB k * QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤ QuantumGaussianRounding.boundB k * QuantumGaussianRounding.sdpOptimum edges ∧ QuantumGaussianRounding.boundB k * QuantumGaussianRounding.sdpOptimum edges ≤ QuantumGaussianRounding.expectedHamiltonianValue L edges",
+      "statement_sha256": "3c040ce5143899058eaeee42f81c972bbad84b3e7ebd27fa3adb4487e96b9e48"
+    },
+    {
+      "name": "QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible",
+      "statement": "∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)} {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ} {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, QuantumGaussianRounding.IsSDPFeasible edges M ρ → ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ}, L * L.transpose = M → ∀ {k : ℕ}, 1 ≤ k → (∀ e ∈ edges, k ≤ e.proj.rank) → (∀ e ∈ edges, QuantumGaussianRounding.IsStrictlyQuadratic e.proj) → QuantumGaussianRounding.boundC k * QuantumGaussianRounding.sdpObjective edges ρ ≤ QuantumGaussianRounding.expectedHamiltonianValue L edges",
+      "statement_sha256": "25455243dfaa0a928a172b19373e9c75f4a1559ae5d4f61c855f46fddde47e78"
+    },
+    {
+      "name": "QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal",
+      "statement": "∀ {n m : ℕ} {edges : List (QuantumGaussianRounding.WeightedEdge n)} {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ} {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, QuantumGaussianRounding.IsSDPFeasible edges M ρ → QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges → ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ}, L * L.transpose = M → ∀ {k : ℕ}, 1 ≤ k → (∀ e ∈ edges, k ≤ e.proj.rank) → (∀ e ∈ edges, QuantumGaussianRounding.IsStrictlyQuadratic e.proj) → QuantumGaussianRounding.boundC k * QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤ QuantumGaussianRounding.boundC k * QuantumGaussianRounding.sdpOptimum edges ∧ QuantumGaussianRounding.boundC k * QuantumGaussianRounding.sdpOptimum edges ≤ QuantumGaussianRounding.expectedHamiltonianValue L edges",
+      "statement_sha256": "1eb2b87db4b6a69e88acbb739262b6a854348411ab2eaada68edd6483b8242b3"
+    },
+    {
+      "name": "QuantumGaussianRounding.lambdaMax_le_sdpOptimum",
+      "statement": "∀ {n : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)), QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤ QuantumGaussianRounding.sdpOptimum edges",
+      "statement_sha256": "558df303b69460ba7eaa2a5a9e9e324d4c5b131d1a64cb83bd9b88a8292fd6fc"
+    },
+    {
+      "name": "QuantumGaussianRounding.optimal_sharpness_rankThree",
+      "statement": "∃ (e : QuantumGaussianRounding.WeightedEdge 2) (M : Matrix (QuantumGaussianRounding.SDPIdx 2) (QuantumGaussianRounding.SDPIdx 2) ℝ) (L : Matrix (QuantumGaussianRounding.SDPIdx 2) (Fin 7) ℝ) (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ), e.weight = 1 ∧ e.proj = QuantumGaussianRounding.P3_proj ∧ e.proj.rank = 3 ∧ QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧ ρ = (1 / 3) • QuantumGaussianRounding.P3_proj ∧ (QuantumGaussianRounding.IsSDPFeasible [e] M fun (x : Fin [e].length) => ρ) ∧ L * L.transpose = M ∧ (QuantumGaussianRounding.sdpObjective [e] fun (x : Fin [e].length) => ρ) = 1 ∧ QuantumGaussianRounding.sdpOptimum [e] = 1 ∧ QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian [e]) = 1 ∧ QuantumGaussianRounding.expectedHamiltonianValue L [e] = QuantumGaussianRounding.B3",
+      "statement_sha256": "2f63ae8eb9fbed2bc364a081d803acfc584c5ebc45c2968aed5779d5b74a03a5"
+    },
+    {
+      "name": "QuantumGaussianRounding.optimal_sharpness_rankTwo",
+      "statement": "∃ (e : QuantumGaussianRounding.WeightedEdge 2) (M : Matrix (QuantumGaussianRounding.SDPIdx 2) (QuantumGaussianRounding.SDPIdx 2) ℝ) (L : Matrix (QuantumGaussianRounding.SDPIdx 2) (Fin 7) ℝ) (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ), e.weight = 1 ∧ e.proj = QuantumGaussianRounding.P2_proj ∧ e.proj.rank = 2 ∧ QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧ ρ = (1 / 2) • QuantumGaussianRounding.P2_proj ∧ (QuantumGaussianRounding.IsSDPFeasible [e] M fun (x : Fin [e].length) => ρ) ∧ L * L.transpose = M ∧ (QuantumGaussianRounding.sdpObjective [e] fun (x : Fin [e].length) => ρ) = 1 ∧ QuantumGaussianRounding.sdpOptimum [e] = 1 ∧ QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian [e]) = 1 ∧ QuantumGaussianRounding.expectedHamiltonianValue L [e] = QuantumGaussianRounding.B2",
+      "statement_sha256": "b2faeb4d8addc285d690327cb11e411e3fd612cb28c1177ca12747379e83b2ea"
+    },
+    {
+      "name": "QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12",
+      "statement": "∀ {n m : ℕ} (edges : List (QuantumGaussianRounding.WeightedEdge n)) {M : Matrix (QuantumGaussianRounding.SDPIdx n) (QuantumGaussianRounding.SDPIdx n) ℝ} {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},\n  QuantumGaussianRounding.IsSDPFeasible edges M ρ →\n    QuantumGaussianRounding.sdpObjective edges ρ = QuantumGaussianRounding.sdpOptimum edges →\n      ∀ {L : Matrix (QuantumGaussianRounding.SDPIdx n) (Fin m) ℝ},\n        L * L.transpose = M →\n          ∀ {k : ℕ},\n            k = 1 ∨ k = 2 ∨ k = 3 →\n              (∀ e ∈ edges, k ≤ e.proj.rank) →\n                have conjRatio := fun (j : ℕ) => if j = 1 then 498 / 1000 else if j = 2 then 653 / 1000 else if j = 3 then 821 / 1000 else 1;\n                conjRatio k * QuantumGaussianRounding.lambdaMax (QuantumGaussianRounding.hamiltonian edges) ≤ conjRatio k * QuantumGaussianRounding.sdpOptimum edges ∧ conjRatio k * QuantumGaussianRounding.sdpOptimum edges ≤ QuantumGaussianRounding.expectedHamiltonianValue L edges",
+      "statement_sha256": "9bef443746a5ecb1766047668beb54a006c977a2579f47529bfe9d8af120f0b1"
+    },
+    {
+      "name": "QuantumGaussianRounding.rankOne_strict_separation",
+      "statement": "∃ (e : QuantumGaussianRounding.WeightedEdge 2) (M : Matrix (QuantumGaussianRounding.SDPIdx 2) (QuantumGaussianRounding.SDPIdx 2) ℝ) (L : Matrix (QuantumGaussianRounding.SDPIdx 2) (Fin 7) ℝ) (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ), e.weight = 1 ∧ e.proj = QuantumGaussianRounding.schmidtProj (28 / 197) ∧ e.proj.rank = 1 ∧ ρ = QuantumGaussianRounding.schmidtProj (12 / 37) ∧ (QuantumGaussianRounding.IsSDPFeasible [e] M fun (x : Fin [e].length) => ρ) ∧ L * L.transpose = M ∧ (e.proj * ρ).trace.re = 7225 / 7289 ∧ QuantumGaussianRounding.expectedEdgeValue L e < 4983 / 10000 * (e.proj * ρ).trace.re",
+      "statement_sha256": "aca18a3aa8d4975af2e543090363951df72014b1ecdf4eab83efb46a26aa9c4b"
+    },
+    {
+      "name": "QuantumGaussianRounding.strict_constants_largest",
+      "statement": "∀ {k : ℕ}, k = 1 ∨ k = 2 ∨ k = 3 → ∀ {γ : ℝ}, QuantumGaussianRounding.boundC k < γ → ∃ (e : QuantumGaussianRounding.WeightedEdge 2) (M : Matrix (QuantumGaussianRounding.SDPIdx 2) (QuantumGaussianRounding.SDPIdx 2) ℝ) (L : Matrix (QuantumGaussianRounding.SDPIdx 2) (Fin 7) ℝ) (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ), e.weight = 1 ∧ e.proj.rank = k ∧ QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧ (QuantumGaussianRounding.IsSDPFeasible [e] M fun (x : Fin [e].length) => ρ) ∧ L * L.transpose = M ∧ 0 < (e.proj * ρ).trace.re ∧ QuantumGaussianRounding.expectedEdgeValue L e < γ * (e.proj * ρ).trace.re",
+      "statement_sha256": "8f72caf7a97cf6c631fcd28c3747badd5c96138e445ff0e271a395c220a14488"
+    },
+    {
+      "name": "QuantumGaussianRounding.strict_rankOne_sharp",
+      "statement": "∃ (e : QuantumGaussianRounding.WeightedEdge 2) (M : Matrix (QuantumGaussianRounding.SDPIdx 2) (QuantumGaussianRounding.SDPIdx 2) ℝ) (L : Matrix (QuantumGaussianRounding.SDPIdx 2) (Fin 7) ℝ) (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ), e.weight = 1 ∧ e.proj.rank = 1 ∧ QuantumGaussianRounding.IsStrictlyQuadratic e.proj ∧ (QuantumGaussianRounding.IsSDPFeasible [e] M fun (x : Fin [e].length) => ρ) ∧ L * L.transpose = M ∧ 0 < (e.proj * ρ).trace.re ∧ QuantumGaussianRounding.expectedEdgeValue L e = QuantumGaussianRounding.C1 * (e.proj * ρ).trace.re",
+      "statement_sha256": "a949e5ae6591cd607c32982a0c999ffef0c71aeeaa000c79633e4d0a232a771a"
+    }
+  ]
+}

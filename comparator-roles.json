@@ -1,0 +1,27 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "Rounding constants, edge guarantees, conjectures, optimal sharpness and rank-one separation (C1 to C4 and C12 to C17).",
+    "supporting": "Gram factors, attainment and the relaxation bound (C5 to C7), followed by the four Hamiltonian aggregation corollaries (C8 to C11)."
+  },
+  "roles": {
+    "QuantumGaussianRounding.constants_strict_brackets": "core",
+    "QuantumGaussianRounding.C1_attained_and_bounds": "core",
+    "QuantumGaussianRounding.edge_guarantee_general": "core",
+    "QuantumGaussianRounding.edge_guarantee_strict": "core",
+    "QuantumGaussianRounding.exists_gram_factor": "supporting",
+    "QuantumGaussianRounding.exists_sdp_optimum": "supporting",
+    "QuantumGaussianRounding.lambdaMax_le_sdpOptimum": "supporting",
+    "QuantumGaussianRounding.hamiltonian_guarantee_general_feasible": "supporting",
+    "QuantumGaussianRounding.hamiltonian_guarantee_general_optimal": "supporting",
+    "QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible": "supporting",
+    "QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal": "supporting",
+    "QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12": "core",
+    "QuantumGaussianRounding.strict_rankOne_sharp": "core",
+    "QuantumGaussianRounding.strict_constants_largest": "core",
+    "QuantumGaussianRounding.optimal_sharpness_rankTwo": "core",
+    "QuantumGaussianRounding.optimal_sharpness_rankThree": "core",
+    "QuantumGaussianRounding.rankOne_strict_separation": "core"
+  }
+}
