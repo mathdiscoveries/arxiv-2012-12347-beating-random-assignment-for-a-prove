@@ -18,12 +18,12 @@ sources:
   - title: "Gaussian rounding for two-qubit projectors with sharp rank-two and rank-three guarantees"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove"
+    id: "https://doi.org/10.5281/zenodo.25531306"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove"
+    location: "https://doi.org/10.5281/zenodo.25531306"
     relationship: formalizes
     author_endorsement: participated
-    note: "Research destination for this package, which formalizes all 17 of 17 compared theorems (C1-C17) unconditionally with zero external hypotheses. The 10 of 10 main results are bounds for B_1, C_1, B_2, B_3 (C1-C2), general and strictly quadratic edgewise rounding guarantees (C3-C4), settlement of Parekh-Thompson Conjectures 3 and 12 at every optimal SDP solution (C12), attainment of C_1 on a feasible input and maximality of C_1, C_2, C_3 over feasible inputs (C13-C14), attainment of B_2 and B_3 at a selected optimal SDP solution at P_2/2 and P_3/3 (C15-C16), and strict rank-one feasible-input separation at L(28/197), L(12/37) (C17). The 3 supporting lemmas are Gram-factor existence, SDP attainment, and the inherited relaxation bound lambda_max(H) <= V (C5-C7). The 4 supporting aggregation corollaries are the global feasible and optimal guarantees (C8-C11). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Research destination for this package, which formalizes all 17 of 17 compared theorems (C1-C17) unconditionally with zero external hypotheses. The 10 of 10 main results are bounds for B_1, C_1, B_2, B_3 (C1-C2), general and strictly quadratic edgewise rounding guarantees (C3-C4), settlement of Parekh-Thompson Conjectures 3 and 12 at every optimal SDP solution (C12), attainment of C_1 on a feasible input and maximality of C_1, C_2, C_3 over feasible inputs (C13-C14), attainment of B_2 and B_3 at a selected optimal SDP solution at P_2/2 and P_3/3 (C15-C16), and strict rank-one feasible-input separation at L(28/197), L(12/37) (C17). The 3 supporting lemmas are Gram-factor existence, SDP attainment, and the inherited relaxation bound lambda_max(H) <= V (C5-C7). The 4 supporting aggregation corollaries are the global feasible and optimal guarantees (C8-C11). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove."
   - title: "Beating Random Assignment for Approximating Quantum 2-Local Hamiltonian Problems"
     authors:
       - "Ojas Parekh"
