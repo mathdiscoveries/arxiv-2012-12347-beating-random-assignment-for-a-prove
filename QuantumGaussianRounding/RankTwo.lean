@@ -44,7 +44,8 @@ Implements Section 4 of the proof in pure-kernel Lean 4:
   joint estimate Eq `(9)`: `|pf A| * |Tr(P (i *A))| ≤ T / 16`.
 - Secant localization via `φ(s) = 8 h'(s) - 16 h(s) + 16 δ` at `e = 0.0064`,
   near-boundary Frobenius/Cauchy-Schwarz bound (including `T = 0`), and
-  main sharp general rank-2 theorem `Tr(P (R_* - B_2 ρ)) ≥ 0`.
+  main sharp general rank-2 theorem `Tr(P (R_* - B_2 ρ)) ≥ 0` for every rank-2 projector `P`
+  and every diagonal-correlation two-qubit state `ρ`.
 -/
 
 @[expose] public section

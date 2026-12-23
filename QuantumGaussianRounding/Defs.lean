@@ -82,7 +82,8 @@ noncomputable def productState {n : ℕ} (θ : Fin n → Fin 3 → ℝ) :
     Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=
   fun x y => ∏ k : Fin n, blochMat (θ k) (x k) (y k)
 
-/-- A weighted two-qubit projector edge `e = (site1, site2)` on `n` qubits. -/
+/-- A weighted two-qubit projector edge `e = (site1, site2)` on `n` qubits: two distinct sites,
+    a nonnegative real weight, and a two-qubit orthogonal projector. -/
 structure WeightedEdge (n : ℕ) where
   site1 : Fin n
   site2 : Fin n
@@ -125,7 +126,7 @@ def IsSDPFeasible {n : ℕ} (edges : List (WeightedEdge n))
   (∀ (i : Fin n) (a b : Fin 3),
     M (some (i, a)) (some (i, b)) = if a = b then 1 else 0) ∧
   (∀ idx : Fin edges.length,
-    let e := edges[idx]
+    let e := edges[idx]'idx.isLt
     IsTwoQubitState (ρ idx) ∧
     (∀ a : Fin 3,
       M none (some (e.site1, a)) = (ρ idx * twoQubitKron (pauli a) 1).trace.re) ∧
@@ -138,7 +139,7 @@ def IsSDPFeasible {n : ℕ} (edges : List (WeightedEdge n))
 /-- SDP objective value `∑_e w_e Re Tr(P_e ρ_e)`. -/
 noncomputable def sdpObjective {n : ℕ} (edges : List (WeightedEdge n))
     (ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : ℝ :=
-  ∑ idx : Fin edges.length, (edges[idx]).weight * ((edges[idx]).proj * ρ idx).trace.re
+  ∑ idx : Fin edges.length, (edges[idx]'idx.isLt).weight * ((edges[idx]'idx.isLt).proj * ρ idx).trace.re
 
 /-- Optimal SDP value `V` of Problem 7. -/
 noncomputable def sdpOptimum {n : ℕ} (edges : List (WeightedEdge n)) : ℝ :=
@@ -189,7 +190,7 @@ noncomputable def expectedHamiltonianValue {n m : ℕ} (L : Matrix (SDPIdx n) (F
     (edges : List (WeightedEdge n)) : ℝ :=
   ∫ g, (hamiltonian edges * roundedState L g).trace.re ∂(stdGauss m)
 
-/-! ## Special Functions, Schwinger Integrals, and Constants -/
+/-! ## Special Functions and Rounding Threshold Constants -/
 
 /-- Prefactor `c = 8 / (9 π)`. -/
 noncomputable def cConst : ℝ := 8 / (9 * Real.pi)
@@ -206,48 +207,28 @@ noncomputable def fSeriesTerm (x : ℝ) (j : ℕ) : ℝ :=
 noncomputable def fIso (x : ℝ) : ℝ :=
   cConst * x * ∑' j : ℕ, fSeriesTerm x j
 
-/-- Schwinger Beta(1/2, 2) marginal density `(3/4) u^{-1/2} (1 - u)` on `(0, 1)`. -/
-noncomputable def betaDensity (u : ℝ) : ℝ :=
-  (3 / 4 : ℝ) * u ^ (-(1 / 2 : ℝ)) * (1 - u)
-
-/-- Schwinger integral representation of the `a`-th rounded correlation `q_a(t)`
-    for diagonal correlations `t : Fin 3 → ℝ`. -/
-noncomputable def qIntegral (t : Fin 3 → ℝ) (a : Fin 3) : ℝ :=
-  cConst * ∫ u in (0 : ℝ)..1, betaDensity u *
-    ∫ v in (0 : ℝ)..1, betaDensity v *
-      (∏ k : Fin 3, (1 - u * v * (t k) ^ 2) ^ (-(1 / 2 : ℝ))) *
-      (t a / (1 - u * v * (t a) ^ 2))
-
-/-- Single-axis rounded correlation `q_0(t) = qIntegral (t, 0, 0) 0`. -/
-noncomputable def q0Func (t : ℝ) : ℝ :=
-  qIntegral ![t, 0, 0] 0
-
-/-- Linear-term Schwinger scaling factor `h(s) = (1/π) ∫_0^1 u^{-1/2} (1 - u) / √(1 - s u) du`. -/
-noncomputable def hIntegral (s : ℝ) : ℝ :=
-  (1 / Real.pi) * ∫ u in (0 : ℝ)..1, u ^ (-(1 / 2 : ℝ)) * (1 - u) / Real.sqrt (1 - s * u)
-
-/-- Conjectured general rank-1 guarantee `B_1 = 0.498`. -/
+/-- General rank-1 lower-bound constant `B_1 = 0.498`. -/
 noncomputable def B1 : ℝ := 498 / 1000
 
-/-- Sharp rank-2 guarantee `B_2 = 1 - (1/2) log 2`. -/
+/-- Rank-2 rounding constant `B_2 = 1 - (1/2) log 2` (natural logarithm). -/
 noncomputable def B2 : ℝ := 1 - Real.log 2 / 2
 
-/-- Sharp rank-3 guarantee `B_3 = (3 + 3 f(1/3)) / 4`. -/
+/-- Rank-3 rounding constant `B_3 = (3 + 3 f(1/3)) / 4`. -/
 noncomputable def B3 : ℝ := (3 + 3 * fIso (1 / 3)) / 4
 
-/-- Sharp strictly quadratic rank-1 feasible-edge constant
+/-- Strictly quadratic rank-1 feasible-edge constant
     `C_1 = inf_{0 ≤ x ≤ 1} (1 + 3 f(x)) / (1 + 3 x)`. -/
 noncomputable def C1 : ℝ :=
   sInf {r : ℝ | ∃ x ∈ Set.Icc (0 : ℝ) 1, r = (1 + 3 * fIso x) / (1 + 3 * x)}
 
-/-- Rank-indexed general rounding bound `B_k` for `k ∈ {1, 2, 3}`. -/
+/-- Rank-indexed general rounding bound `B_k` (`B_1, B_2, B_3` for `k = 1, 2, 3`, and `1` otherwise). -/
 noncomputable def boundB : ℕ → ℝ
   | 1 => B1
   | 2 => B2
   | 3 => B3
   | _ => 1
 
-/-- Rank-indexed strictly quadratic rounding bound `C_k` for `k ∈ {1, 2, 3}`. -/
+/-- Rank-indexed strictly quadratic rounding bound `C_k` (`C_1, B_2, B_3` for `k = 1, 2, 3`, and `1` otherwise). -/
 noncomputable def boundC : ℕ → ℝ
   | 1 => C1
   | 2 => B2
@@ -279,5 +260,27 @@ noncomputable def schmidtVec (v : ℝ) : Fin 2 × Fin 2 → ℂ
 /-- Rank-1 Schmidt projector `L(v) = |ψ(v)⟩⟨ψ(v)|` for `0 ≤ v ≤ 1`. -/
 noncomputable def schmidtProj (v : ℝ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
   Matrix.of (fun p q => schmidtVec v p * star (schmidtVec v q))
+
+/-! ## Schwinger Integrals -/
+
+/-- Schwinger Beta(1/2, 2) marginal density `(3/4) u^{-1/2} (1 - u)` on `(0, 1)`. -/
+noncomputable def betaDensity (u : ℝ) : ℝ :=
+  (3 / 4 : ℝ) * u ^ (-(1 / 2 : ℝ)) * (1 - u)
+
+/-- Schwinger integral representation of the `a`-th rounded correlation `q_a(t)`
+    for diagonal correlations `t : Fin 3 → ℝ`. -/
+noncomputable def qIntegral (t : Fin 3 → ℝ) (a : Fin 3) : ℝ :=
+  cConst * ∫ u in (0 : ℝ)..1, betaDensity u *
+    ∫ v in (0 : ℝ)..1, betaDensity v *
+      (∏ k : Fin 3, (1 - u * v * (t k) ^ 2) ^ (-(1 / 2 : ℝ))) *
+      (t a / (1 - u * v * (t a) ^ 2))
+
+/-- Single-axis rounded correlation `q_0(t) = qIntegral (t, 0, 0) 0`. -/
+noncomputable def q0Func (t : ℝ) : ℝ :=
+  qIntegral ![t, 0, 0] 0
+
+/-- Linear-term Schwinger scaling factor `h(s) = (1/π) ∫_0^1 u^{-1/2} (1 - u) / √(1 - s u) du`. -/
+noncomputable def hIntegral (s : ℝ) : ℝ :=
+  (1 / Real.pi) * ∫ u in (0 : ℝ)..1, u ^ (-(1 / 2 : ℝ)) * (1 - u) / Real.sqrt (1 - s * u)
 
 end QuantumGaussianRounding

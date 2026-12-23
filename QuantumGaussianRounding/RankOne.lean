@@ -30,9 +30,12 @@ Implements Section 3 and the rank-one separation analysis of Section 6 in pure-k
 - Strengthened Jensen inequality Eq `(6)` directly yielding the degree-24 polynomial lower bound.
 - Pure-`Nat` degree-24, 19-interval certificate proving Eq `(7)` on `(0, 1/4]`, `G(T) > 0.025`
   on `[1/4, 1/2]`, and `0.4986 < C_1 ≤ 1/2`.
-- General rank-1 PSD guarantee `R_* - B_1 ρ ≥ 0` and strictly quadratic rank-1 bound `C_1`.
-- Order-82 positive-recurrence certificate proving strict rank-1 feasible-edge separation
-  `a_e < 0.4983 d_e` at `ρ = L(12/37)`, `P = L(28/197)`.
+- General rank-1 PSD guarantee `R_* - B_1 ρ ≥ 0` for every diagonal-correlation two-qubit state
+  `ρ`, and the strictly quadratic rank-1 bound `C_1 p_s ≤ Q_s` on every Bell row of every valid
+  two-qubit correlation vector.
+- Order-82 positive-recurrence certificate proving the strict two-qubit separation
+  `a_e < 0.4983 d_e` for the rank-1 projector `P = L(28/197)` at the state `ρ = L(12/37)`, which is
+  a suboptimal feasible input for the single unit-weight edge `P`.
 -/
 
 @[expose] public section
@@ -2512,8 +2515,8 @@ lemma strict_rankOne_ratio_gt {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     rw [h1mT] at hG_gt
     linarith
 
-/-- Attainment and tight bounds for `C_1`: `C_1` is attained on `[0, 1]` and satisfies
-    `0.4986 < C_1 ≤ 1/2`. -/
+/-- `C2`: Attainment and bounds for `C_1`: the infimum `C_1` is attained on `[0, 1]`
+    by `(1 + 3 f(x)) / (1 + 3 x)` and satisfies `0.4986 < C_1 ≤ 1/2`. -/
 lemma C1_attained_and_bounds :
     (∃ x ∈ Set.Icc (0 : ℝ) 1,
       (1 + 3 * fIso x) / (1 + 3 * x) = C1 ∧

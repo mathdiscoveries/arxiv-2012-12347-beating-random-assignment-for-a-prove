@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Gaussian Rounding for Weighted Two-Qubit Projectors"
-  description: "Pure-kernel Lean 4 formalization of 17 compared theorems (C1-C17) for Gaussian product-state rounding (Algorithm 9) of the Problem 7 semidefinite relaxation on weighted two-qubit projector Hamiltonians, from Ojas Parekh and Kevin Thompson (arXiv:2012.12347v1, ESA 2021). The 10 main results prove Conjecture 3 for general projectors allowing one-local terms (0.498, 0.653, 0.821), with sharp constants B_2 = 1 - (1/2) log 2 and B_3 = (3 + 3 f(1/3)) / 4 attained on two qubits at a selected optimal solution, together with Conjecture 12. They also prove a strict rank-one separation on a suboptimal feasible input, where a general rank-one edge achieves less than 0.4983 of its relaxation value while the strictly quadratic constant C_1 exceeds 0.4986. Three supporting lemmas (C5-C7) and four supporting aggregation corollaries (C8-C11) complete the comparison. Conjecture 12 and the rank-two and rank-three witnesses were proved earlier in the strictly quadratic companion paper doi:10.5281/zenodo.25506403. Zero external hypotheses and standard axioms only. Results page: https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove"
+  description: "Pure-kernel Lean 4 formalization of 17 compared theorems (C1-C17) on Gaussian product-state rounding (Algorithm 9) of the Problem 7 semidefinite relaxation, with optimum V, for nonnegatively weighted two-qubit projector Hamiltonians, from Ojas Parekh and Kevin Thompson (arXiv:2012.12347v1, ESA 2021). Main results prove Conjecture 3 (projectors may have one-local terms) and Conjecture 12 (strictly quadratic): if every projector has rank at least k, every optimal solution and Gram factor give expected value at least 0.498 V, 0.653 V, 0.821 V for k = 1, 2, 3, and V >= lambda_max(H). The sharper constants B_2 = 1-(log 2)/2 and B_3 = (3+3f(1/3))/4 are attained on a single unit-weight strictly quadratic two-qubit edge of rank 2 or 3 at a selected optimal solution. On a single unit-weight two-qubit rank-1 edge, a suboptimal feasible input gives less than 0.4983 of its relaxation value, while the strictly quadratic constant C_1 exceeds 0.4986. C5-C11 are supporting lemmas and corollaries. The companion doi:10.5281/zenodo.25506403 proved Conjecture 12 and the rank-2 and rank-3 witnesses earlier. The library proofs use only standard axioms, without external hypotheses. Results page: https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25531306"
     relationship: formalizes
     author_endorsement: participated
-    note: "Research destination for this package, which formalizes all 17 of 17 compared theorems (C1-C17) unconditionally with zero external hypotheses. The 10 of 10 main results are bounds for B_1, C_1, B_2, B_3 (C1-C2), general and strictly quadratic edgewise rounding guarantees (C3-C4), settlement of Parekh-Thompson Conjectures 3 and 12 at every optimal SDP solution (C12), attainment of C_1 on a feasible input and maximality of C_1, C_2, C_3 over feasible inputs (C13-C14), attainment of B_2 and B_3 at a selected optimal SDP solution at P_2/2 and P_3/3 (C15-C16), and strict rank-one feasible-input separation at L(28/197), L(12/37) (C17). The 3 supporting lemmas are Gram-factor existence, SDP attainment, and the inherited relaxation bound lambda_max(H) <= V (C5-C7). The 4 supporting aggregation corollaries are the global feasible and optimal guarantees (C8-C11). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove."
+    note: "Research destination for this package, which formalizes all 17 of 17 compared theorems (C1-C17) unconditionally with zero external hypotheses. The 10 of 10 main results are bounds for B_1, C_1, B_2, B_3 (C1-C2), edgewise rounding guarantees for every feasible SDP point, Gram factor and k >= 1 not exceeding the edge rank, with B_k for general and C_k for strictly quadratic projectors (C3-C4), Parekh-Thompson Conjectures 3 and 12 for k = 1, 2, 3 at every optimal SDP solution and Gram factor when every projector has rank at least k (C12), and results on a single unit-weight edge on n = 2 qubits (C13-C17). These are attainment of C_1 at rank 1 and maximality of C_1, C_2, C_3 at rank k = 1, 2, 3, on strictly quadratic edges and feasible inputs with d_e > 0 (C13-C14), attainment of B_2 and B_3 by the strictly quadratic edges P_2 (rank 2) and P_3 (rank 3) at the selected optimal SDP solutions P_2/2 and P_3/3 (C15-C16), and the strict separation for the rank-one edge L(28/197) at the suboptimal feasible input L(12/37) (C17). The 3 supporting lemmas are Gram-factor existence for real positive semidefinite matrices, SDP attainment, and the inherited relaxation bound lambda_max(H) <= V, the last two for every n and finite edge list (C5-C7). The 4 supporting aggregation corollaries are the global guarantees at every feasible and every optimal SDP point for every Gram factor and k >= 1 when every edge has rank at least k, with C_k when every edge is also strictly quadratic (C8-C11). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2012-12347-beating-random-assignment-for-a-prove."
   - title: "Beating Random Assignment for Approximating Quantum 2-Local Hamiltonian Problems"
     authors:
       - "Ojas Parekh"
@@ -174,11 +174,14 @@ status:
     pure-kernel Lean 4, modeling the exact Problem 7 SDP and exact centered
     Gaussian sampling law of Algorithm 9 without runtime or finite-precision
     solver claims. As in the target statement, the rank-one separation
-    witness (C17) uses a suboptimal feasible SDP input and makes no sharpness
-    claim for rank one at an SDP optimum. At ranks two and three the
-    guarantees hold at every optimal SDP solution and are attained at a
-    selected optimal SDP solution (C15-C16), so no larger constant holds
-    uniformly over all optimal SDP solutions. The strictly quadratic case
+    witness (C17), a single unit-weight edge on two qubits, uses a suboptimal
+    feasible SDP input and makes no sharpness claim for rank one at an SDP
+    optimum. When every edge has rank at least two, or at least three, the
+    guarantees with B_2, or B_3, hold at every optimal SDP solution and Gram
+    factor (C9). They are attained on a single unit-weight strictly quadratic
+    two-qubit edge of rank two, or three, at a selected optimal SDP solution
+    (C15-C16), so no larger constant holds uniformly over all optimal SDP
+    solutions. The strictly quadratic case
     (Conjecture 12) was proved earlier in the companion paper
     doi:10.5281/zenodo.25506403, whose Kneser-graph theorem is not
     formalized here.
@@ -197,37 +200,16 @@ automation:
         spend_usd: "not tracked"
         hardware: "local machine and cloud build VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization. Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
-    - method: agent
-      models: []
-      framework: "AI systems (statement-fidelity audit)"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "cloud API"
-      prompting_notes: "Automated statement-fidelity review mapped all 17 formal Lean 4 theorem statements and all 40 project-local definitions in Challenge.lean against their informal claims, paired with definition tests and premise-satisfiability witnesses in QuantumGaussianRounding/Sanity.lean."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on all 17 of 17 compared theorems (C1-C17), comprising 10 main results and 7 supporting results. All 17 theorems are completely unconditional in pure-kernel Lean 4 with zero external hypotheses. Edge and Hamiltonian lower bounds (C3-C4, C8-C11) quantify over all rank thresholds k >= 1 (covering k in {1, 2, 3} as well as k = 4 with bound 1; vacuous for k >= 5 on nonempty edge lists, while the empty edge list has objective 0 and expectation 0 for all k), while C12 and C14 explicitly specialize to k in {1, 2, 3}. As stated in the target problem, C17 concerns a suboptimal feasible SDP input (rho = L(12/37)) and makes no rank-one optimal-input sharpness claim."
+  divergences: "None on all 17 of 17 compared theorems (C1-C17), comprising 10 main results and 7 supporting results. All 17 theorems are completely unconditional in pure-kernel Lean 4 with zero external hypotheses. Edge and Hamiltonian lower bounds (C3-C4, C8-C11) quantify over all rank thresholds k >= 1 (covering k in {1, 2, 3} as well as k = 4 with bound 1; vacuous for k >= 5 on nonempty edge lists, while the empty edge list has objective 0 and expectation 0 for all k), while C12 and C14 explicitly specialize to k in {1, 2, 3}. In C3-C4 the edge has rank at least k, and in C8-C12 every edge does. C4 needs its edge to be strictly quadratic, and C10-C11 need every edge to be. As stated in the target problem, C17 concerns a single unit-weight rank-one edge on n = 2 qubits with a suboptimal feasible SDP input (rho = L(12/37)) and makes no rank-one optimal-input sharpness claim."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI systems (automated statement-fidelity assessment)"
-  notes: >-
-    Exposes 17 compared theorem specifications (10 main results and 7
-    supporting results) in Challenge.lean (which
-    intentionally holds Palomar Comparator sorry placeholders) proved in
-    Solution.lean and the audited QuantumGaussianRounding library modules
-    listed in QuantumGaussianRounding/Verify.lean (zero sorry in Solution.lean
-    and the audited library, zero native_decide, standard axioms only);
-    comparator.json restricts all 17 compared theorems to the standard axioms.
-    An automated statement-fidelity assessment mapped all 17 formal Lean
-    theorem statements and 40 project-local definitions against their informal
-    mathematical statements, backed by QuantumGaussianRounding/Sanity.lean. No
-    human mathematician has yet refereed the proof.
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "QuantumGaussianRounding"
@@ -239,32 +221,32 @@ alignment:
     - name: "edge_guarantee_general"
       informal: "For every n, finite weighted two-qubit projector edge list, feasible Problem 7 SDP point (M, rho), Gram factor L with L * L^T = M, edge index idx, and threshold k >= 1 with k <= rank(P_e), expectedEdgeValue L e >= boundB k * Re Tr(P_e rho_e)."
     - name: "edge_guarantee_strict"
-      informal: "Under the same setup with strictly quadratic projector P_e, expectedEdgeValue L e >= boundC k * Re Tr(P_e rho_e) for every threshold k >= 1 with k <= rank(P_e)."
+      informal: "For every n, finite weighted two-qubit projector edge list, feasible Problem 7 SDP point (M, rho), Gram factor L with L * L^T = M, edge index idx whose projector P_e is strictly quadratic, and threshold k >= 1 with k <= rank(P_e), expectedEdgeValue L e >= boundC k * Re Tr(P_e rho_e). The other edges need not be strictly quadratic."
     - name: "exists_gram_factor"
-      informal: "Every real positive semidefinite matrix M indexed by SDPIdx n admits a real Gram factor L : Matrix (SDPIdx n) (Fin (1 + 3 * n)) R with L * L^T = M."
+      informal: "For every n, every real positive semidefinite matrix M indexed by SDPIdx n admits a real Gram factor L : Matrix (SDPIdx n) (Fin (1 + 3 * n)) R with L * L^T = M."
     - name: "exists_sdp_optimum"
-      informal: "For every n and finite edge list, Problem 7 is feasible and attains its optimal value V = sdpOptimum edges."
+      informal: "For every n and finite edge list, Problem 7 is feasible and attains its optimal value V = sdpOptimum edges at a feasible point, and V bounds the objective of every feasible point from above."
     - name: "lambdaMax_le_sdpOptimum"
       informal: "For every n and finite edge list, the SDP optimum V upper bounds the maximum eigenvalue: lambdaMax (hamiltonian edges) <= sdpOptimum edges."
     - name: "hamiltonian_guarantee_general_feasible"
-      informal: "For every feasible SDP point (M, rho), Gram factor L * L^T = M, and threshold k >= 1 with k <= rank(P_e) on every edge, expectedHamiltonianValue L edges >= boundB k * sdpObjective edges rho."
+      informal: "For every n, finite edge list, feasible SDP point (M, rho), Gram factor L * L^T = M, and threshold k >= 1 with k <= rank(P_e) on every edge, expectedHamiltonianValue L edges >= boundB k * sdpObjective edges rho."
     - name: "hamiltonian_guarantee_general_optimal"
-      informal: "For every optimal SDP solution (M, rho), Gram factor L * L^T = M, and threshold k >= 1 with k <= rank(P_e) on every edge, boundB k * lambdaMax (hamiltonian edges) <= boundB k * sdpOptimum edges <= expectedHamiltonianValue L edges."
+      informal: "For every n, finite edge list, optimal SDP solution (M, rho) (feasible with objective V = sdpOptimum edges), Gram factor L * L^T = M, and threshold k >= 1 with k <= rank(P_e) on every edge, boundB k * lambdaMax (hamiltonian edges) <= boundB k * sdpOptimum edges <= expectedHamiltonianValue L edges."
     - name: "hamiltonian_guarantee_strict_feasible"
-      informal: "For every feasible SDP point (M, rho), Gram factor L * L^T = M, and threshold k >= 1 where every edge is strictly quadratic with k <= rank(P_e), expectedHamiltonianValue L edges >= boundC k * sdpObjective edges rho."
+      informal: "For every n, finite edge list, feasible SDP point (M, rho), Gram factor L * L^T = M, and threshold k >= 1 where every edge is strictly quadratic with k <= rank(P_e), expectedHamiltonianValue L edges >= boundC k * sdpObjective edges rho."
     - name: "hamiltonian_guarantee_strict_optimal"
-      informal: "For every optimal SDP solution (M, rho), Gram factor L * L^T = M, and threshold k >= 1 where every edge is strictly quadratic with k <= rank(P_e), boundC k * lambdaMax (hamiltonian edges) <= boundC k * sdpOptimum edges <= expectedHamiltonianValue L edges."
+      informal: "For every n, finite edge list, optimal SDP solution (M, rho) (feasible with objective V = sdpOptimum edges), Gram factor L * L^T = M, and threshold k >= 1 where every edge is strictly quadratic with k <= rank(P_e), boundC k * lambdaMax (hamiltonian edges) <= boundC k * sdpOptimum edges <= expectedHamiltonianValue L edges."
     - name: "parekh_thompson_conjectures_3_and_12"
-      informal: "Parekh and Thompson Conjectures 3 and 12 (arXiv:2012.12347v1): for every n, weighted two-qubit projector Hamiltonian with minimum rank k in {1, 2, 3}, optimal SDP solution (M, rho), and Gram factor L * L^T = M, Algorithm 9 achieves at least 0.498 V >= 0.498 lambda_max(H) (k = 1), 0.653 V >= 0.653 lambda_max(H) (k = 2), and 0.821 V >= 0.821 lambda_max(H) (k = 3)."
+      informal: "Parekh and Thompson Conjectures 3 and 12 (arXiv:2012.12347v1): for every n, finite weighted two-qubit projector edge list, k in {1, 2, 3} such that every edge projector has rank at least k, optimal SDP solution (M, rho) (feasible with objective V), and Gram factor L * L^T = M, Algorithm 9 achieves at least 0.498 V >= 0.498 lambda_max(H) (k = 1), 0.653 V >= 0.653 lambda_max(H) (k = 2), and 0.821 V >= 0.821 lambda_max(H) (k = 3)."
     - name: "strict_rankOne_sharp"
-      informal: "Attained sharpness of C_1: there exist a strictly quadratic rank-1 unit-weight edge on n = 2 qubits, a feasible SDP point (M, rho), and a Gram factor L * L^T = M with d_e > 0 and expectedEdgeValue L e = C_1 * d_e."
+      informal: "Attained sharpness of C_1: there exist a single strictly quadratic rank-1 unit-weight edge e on n = 2 qubits, a feasible SDP point (M, rho), and a Gram factor L * L^T = M with d_e = Re Tr(P_e rho) > 0 and expectedEdgeValue L e = C_1 * d_e."
     - name: "strict_constants_largest"
-      informal: "Maximality of C_1, C_2 = B_2, C_3 = B_3: for each k in {1, 2, 3} and every real gamma > boundC k, there exist a strictly quadratic rank-k unit-weight edge on n = 2 qubits, a feasible SDP point (M, rho), and a Gram factor L * L^T = M with d_e > 0 and expectedEdgeValue L e < gamma * d_e."
+      informal: "Maximality of C_1, C_2 = B_2, C_3 = B_3: for each k in {1, 2, 3} and every real gamma > boundC k, there exist a single strictly quadratic rank-k unit-weight edge e on n = 2 qubits, a feasible SDP point (M, rho), and a Gram factor L * L^T = M with d_e = Re Tr(P_e rho) > 0 and expectedEdgeValue L e < gamma * d_e."
     - name: "optimal_sharpness_rankTwo"
-      informal: "Optimal-input sharpness of B_2 = 1 - (1/2) log 2 in both classes: on n = 2 qubits with unit-weight strictly quadratic rank-2 edge P_2 = (I + sigma_1 otimes sigma_1) / 2, there is an optimal SDP solution with V = lambda_max = 1 and expectedHamiltonianValue L [e] = B_2."
+      informal: "Optimal-input sharpness of B_2 = 1 - (1/2) log 2 in both classes: on n = 2 qubits with the single unit-weight strictly quadratic rank-2 edge P_2 = (I + sigma_1 otimes sigma_1) / 2, there are a selected optimal SDP solution with rho = P_2 / 2 and a Gram factor L * L^T = M with V = lambda_max = 1 and expectedHamiltonianValue L [e] = B_2."
     - name: "optimal_sharpness_rankThree"
-      informal: "Optimal-input sharpness of B_3 = (3 + 3 f(1/3)) / 4 in both classes: on n = 2 qubits with unit-weight strictly quadratic rank-3 edge P_3 = I - |Psi_-><Psi_-|, there is an optimal SDP solution with V = lambda_max = 1 and expectedHamiltonianValue L [e] = B_3."
+      informal: "Optimal-input sharpness of B_3 = (3 + 3 f(1/3)) / 4 in both classes: on n = 2 qubits with the single unit-weight strictly quadratic rank-3 edge P_3 = I - |Psi_-><Psi_-|, there are a selected optimal SDP solution with rho = P_3 / 3 and a Gram factor L * L^T = M with V = lambda_max = 1 and expectedHamiltonianValue L [e] = B_3."
     - name: "rankOne_strict_separation"
-      informal: "Strict rank-one feasible-input separation: on n = 2 qubits with unit-weight rank-1 edge P = L(28/197) and suboptimal feasible SDP input rho = L(12/37), Re Tr(P rho) = 7225 / 7289 and expectedEdgeValue L e < 0.4983 * Re Tr(P rho), strictly below C_1 > 0.4986."
+      informal: "Strict rank-one feasible-input separation: on n = 2 qubits with the single unit-weight rank-1 edge P = L(28/197) and suboptimal feasible SDP input rho = L(12/37), there is a Gram factor L * L^T = M with Re Tr(P rho) = 7225 / 7289 and expectedEdgeValue L e < 0.4983 * Re Tr(P rho), strictly below C_1 > 0.4986."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

@@ -1,717 +1,726 @@
 {
   "schema_version": 2,
-  "verdict": "PASS",
-  "blocking_reds": 0,
-  "target": "QuantumGaussianRounding",
-  "spec_module": "Challenge",
-  "sources_sha256": "08f6a224c6318092b823b7b834604d682370c4d309b61d785a35395aa7a3c672",
   "discipline": "physics",
+  "spec_sha256": "e75ee8e624c94a3ec9f66b4694a3ab1d2dbbf691be740200c4c3c1fee11db1aa",
+  "sources_sha256": "899a07ebcebe566aa23b52d1ceea13c6a63238f40e6f1d2a336c03aa5beffbf3",
   "scope": {
     "axiom_reports": 362,
-    "specification_definitions": 40,
+    "specification_definitions": 59,
     "compared_theorems": 17,
     "supporting": 345,
-    "note": "axiom_reports counts the 362 explicitly listed #print axioms queries in Verify.lean, not every public declaration in Mathlib or Sanity."
+    "note": "Verify.lean queries 17 compared theorems and 345 supporting results. Private helpers and generated equations have no separate axiom reports here. The comparator records 59 definition entries. The packet and physics assessment cover 40 source definitions, with WeightedEdge.mk additionally present on the wider kernel surface."
   },
-  "open_problems": [],
-  "external_hypotheses": [],
-  "out_of_scope_note": "Exact Problem 7 SDP and exact Algorithm 9 Gaussian rounding in expectation. No runtime or finite-precision solver claim. C17 uses a suboptimal feasible rank-one input and makes no rank-one optimal-input sharpness claim.",
   "claims": [
     {
+      "id": "C1",
       "claim_id": "C1",
-      "informal_statement": "The threshold constants satisfy `B_1 = 0.498 < 0.4983 < 0.4986 < C_1 ≤ 1/2`, `0.653 < 0.6534264097 < B_2 < 0.6534264098 < 0.654`, and `0.821 < 0.82155109018 < B_3 < 0.82155109019 < 0.822`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "The threshold constants satisfy `B_1 = 0.498 < 0.4983 < 0.4986 < C_1 ≤ 1/2`, `0.653 < 0.6534264097 < B_2 < 0.6534264098 < 0.654`, and `0.821 < 0.82155109018 < B_3 < 0.82155109019 < 0.822`.",
       "lean_theorem": "QuantumGaussianRounding.constants_strict_brackets",
       "lean_statement_sha256": "0571c4942c61af1ee313236e18b2cc1169bcded44c5db52c382a0c478eed0780",
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "fidelity": "exact",
+      "counts_as_lean": true
     },
     {
+      "id": "C2",
       "claim_id": "C2",
-      "informal_statement": "The strictly quadratic rank-1 constant `C_1 = inf_{0 ≤ x ≤ 1} (1 + 3 f(x)) / (1 + 3 x)` is genuinely attained at some `x ∈ [0, 1]` and satisfies `0.4986 < C_1 ≤ 1/2`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "The strictly quadratic rank-1 constant `C_1 = inf_{0 ≤ x ≤ 1} (1 + 3 f(x)) / (1 + 3 x)` is genuinely attained at some `x ∈ [0, 1]` and satisfies `0.4986 < C_1 ≤ 1/2`.",
       "lean_theorem": "QuantumGaussianRounding.C1_attained_and_bounds",
       "lean_statement_sha256": "e0e4ddb3ff433692656f53e9985377ae38c29726ac64d6dbb6b790b970fc5838",
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "fidelity": "exact",
+      "counts_as_lean": true
     },
     {
+      "id": "C3",
       "claim_id": "C3",
-      "informal_statement": "For every `n`, finite multiset (list) of weighted two-qubit projector edges `edges`, feasible Problem 7 SDP solution `(M, ρ)`, Gram factor `L` (`m` arbitrary) with `L * Lᵀ = M`, edge index `idx`, and threshold `k ≥ 1` with `k ≤ rank(P_e)`, the rounded expectation satisfies `expectedEdgeValue L e ≥ boundB k * Re Tr(P_e ρ_e)`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every `n`, finite multiset (list) of weighted two-qubit projector edges `edges`, feasible Problem 7 SDP solution `(M, ρ)`, Gram factor `L` (`m` arbitrary) with `L * Lᵀ = M`, edge index `idx`, and threshold `k ≥ 1` with `k ≤ rank(P_e)`, the rounded expectation satisfies `expectedEdgeValue L e ≥ boundB k * Re Tr(P_e ρ_e)`.",
       "lean_theorem": "QuantumGaussianRounding.edge_guarantee_general",
       "lean_statement_sha256": "9582a1d37b01405c2dd7988923000087445e1ee005528ea19ba53b494526439f",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_edge_guarantee_general"
     },
     {
+      "id": "C4",
       "claim_id": "C4",
-      "informal_statement": "Under the same setup with strictly quadratic projector `P_e`, the rounded expectation satisfies `expectedEdgeValue L e ≥ boundC k * Re Tr(P_e ρ_e)` for every threshold `k ≥ 1` with `k ≤ rank(P_e)`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "Under the same setup with strictly quadratic projector `P_e`, the rounded expectation satisfies `expectedEdgeValue L e ≥ boundC k * Re Tr(P_e ρ_e)` for every threshold `k ≥ 1` with `k ≤ rank(P_e)`.",
       "lean_theorem": "QuantumGaussianRounding.edge_guarantee_strict",
       "lean_statement_sha256": "febb90531b408a02ce7e6af112b8cea0b329c45ae50a7ba64384cb2cb6c87248",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_edge_guarantee_strict"
     },
     {
+      "id": "C5",
       "claim_id": "C5",
-      "informal_statement": "Every real PSD moment matrix `M` on `SDPIdx n` admits an explicit real Gram factorization `L : Matrix (SDPIdx n) (Fin (1 + 3 * n)) ℝ` satisfying `L * Lᵀ = M`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "Every real PSD moment matrix `M` on `SDPIdx n` admits an explicit real Gram factorization `L : Matrix (SDPIdx n) (Fin (1 + 3 * n)) ℝ` satisfying `L * Lᵀ = M`.",
       "lean_theorem": "QuantumGaussianRounding.exists_gram_factor",
       "lean_statement_sha256": "86c1f3e9848217eed4dce98bf615465350a619821f3129635c312202a7fe832b",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_exists_gram_factor"
     },
     {
+      "id": "C6",
       "claim_id": "C6",
-      "informal_statement": "For every `n` and finite edge list `edges`, Problem 7 is feasible and attains its optimal value `V = sdpOptimum edges`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every `n` and finite edge list `edges`, Problem 7 is feasible and attains its optimal value `V = sdpOptimum edges`.",
       "lean_theorem": "QuantumGaussianRounding.exists_sdp_optimum",
       "lean_statement_sha256": "bae0448ea3e99bf7ae657e6e123bafcb89ae1e7dfb4a69e3e3adfdbce15e2bb4",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_exists_sdp_optimum"
     },
     {
+      "id": "C7",
       "claim_id": "C7",
-      "informal_statement": "For every `n` and finite edge list `edges`, the SDP optimum `V` upper bounds the maximum eigenvalue: `lambdaMax (hamiltonian edges) ≤ sdpOptimum edges`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every `n` and finite edge list `edges`, the SDP optimum `V` upper bounds the maximum eigenvalue: `lambdaMax (hamiltonian edges) ≤ sdpOptimum edges`.",
       "lean_theorem": "QuantumGaussianRounding.lambdaMax_le_sdpOptimum",
       "lean_statement_sha256": "558df303b69460ba7eaa2a5a9e9e324d4c5b131d1a64cb83bd9b88a8292fd6fc",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_lambdaMax_le_sdpOptimum"
     },
     {
+      "id": "C8",
       "claim_id": "C8",
-      "informal_statement": "For every feasible SDP point `(M, ρ)`, Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` with `k ≤ rank(P_e)` on every edge, `expectedHamiltonianValue L edges ≥ boundB k * sdpObjective edges ρ`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every feasible SDP point `(M, ρ)`, Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` with `k ≤ rank(P_e)` on every edge, `expectedHamiltonianValue L edges ≥ boundB k * sdpObjective edges ρ`.",
       "lean_theorem": "QuantumGaussianRounding.hamiltonian_guarantee_general_feasible",
       "lean_statement_sha256": "2cd0a60656e257266769d99dd838ac1569af859ca1a689c28faf0d3aac529616",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_general_feasible"
     },
     {
+      "id": "C9",
       "claim_id": "C9",
-      "informal_statement": "For every optimal SDP solution `(M, ρ)` (`sdpObjective = sdpOptimum`), Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` with `k ≤ rank(P_e)` on every edge, `boundB k * lambdaMax (hamiltonian edges) ≤ boundB k * sdpOptimum edges ≤ expectedHamiltonianValue L edges`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every optimal SDP solution `(M, ρ)` (`sdpObjective = sdpOptimum`), Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` with `k ≤ rank(P_e)` on every edge, `boundB k * lambdaMax (hamiltonian edges) ≤ boundB k * sdpOptimum edges ≤ expectedHamiltonianValue L edges`.",
       "lean_theorem": "QuantumGaussianRounding.hamiltonian_guarantee_general_optimal",
       "lean_statement_sha256": "3c040ce5143899058eaeee42f81c972bbad84b3e7ebd27fa3adb4487e96b9e48",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_general_optimal"
     },
     {
+      "id": "C10",
       "claim_id": "C10",
-      "informal_statement": "For every feasible SDP point `(M, ρ)`, Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` where every edge is strictly quadratic with `k ≤ rank(P_e)`, `expectedHamiltonianValue L edges ≥ boundC k * sdpObjective edges ρ`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every feasible SDP point `(M, ρ)`, Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` where every edge is strictly quadratic with `k ≤ rank(P_e)`, `expectedHamiltonianValue L edges ≥ boundC k * sdpObjective edges ρ`.",
       "lean_theorem": "QuantumGaussianRounding.hamiltonian_guarantee_strict_feasible",
       "lean_statement_sha256": "25455243dfaa0a928a172b19373e9c75f4a1559ae5d4f61c855f46fddde47e78",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_strict_feasible"
     },
     {
+      "id": "C11",
       "claim_id": "C11",
-      "informal_statement": "For every optimal SDP solution `(M, ρ)`, Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` where every edge is strictly quadratic with `k ≤ rank(P_e)`, `boundC k * lambdaMax (hamiltonian edges) ≤ boundC k * sdpOptimum edges ≤ expectedHamiltonianValue L edges`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every optimal SDP solution `(M, ρ)`, Gram factor `L * Lᵀ = M`, and threshold `k ≥ 1` where every edge is strictly quadratic with `k ≤ rank(P_e)`, `boundC k * lambdaMax (hamiltonian edges) ≤ boundC k * sdpOptimum edges ≤ expectedHamiltonianValue L edges`.",
       "lean_theorem": "QuantumGaussianRounding.hamiltonian_guarantee_strict_optimal",
       "lean_statement_sha256": "1eb2b87db4b6a69e88acbb739262b6a854348411ab2eaada68edd6483b8242b3",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_strict_optimal"
     },
     {
+      "id": "C12",
       "claim_id": "C12",
-      "informal_statement": "Parekh and Thompson's Conjectures 3 and 12 (`arXiv:2012.12347v1`) hold: for every `n`, every weighted two-qubit projector Hamiltonian with minimum projector rank `k ∈ {1, 2, 3}`, every optimal SDP solution `(M, ρ)`, and every Gram factor `L * Lᵀ = M`, Algorithm 9 satisfies `𝔼 Re Tr(H R) ≥ α(k) V ≥ α(k) λ_max(H)` with `α(1) = 0.498`, `α(2) = 0.653`, and `α(3) = 0.821`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "Parekh and Thompson's Conjectures 3 and 12 (`arXiv:2012.12347v1`) hold: for every `n`, every weighted two-qubit projector Hamiltonian with minimum projector rank `k ∈ {1, 2, 3}`, every optimal SDP solution `(M, ρ)`, and every Gram factor `L * Lᵀ = M`, Algorithm 9 satisfies `𝔼 Re Tr(H R) ≥ α(k) V ≥ α(k) λ_max(H)` with `α(1) = 0.498`, `α(2) = 0.653`, and `α(3) = 0.821`.",
       "lean_theorem": "QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12",
       "lean_statement_sha256": "9bef443746a5ecb1766047668beb54a006c977a2579f47529bfe9d8af120f0b1",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_parekh_thompson_conjectures_3_and_12"
     },
     {
+      "id": "C13",
       "claim_id": "C13",
-      "informal_statement": "`C_1` is attained on a single unit-weight strictly quadratic rank-1 edge on `n = 2` qubits with a feasible SDP solution `(M, ρ)` and Gram factor `L * Lᵀ = M` having `d_e > 0` and `expectedEdgeValue L e = C_1 * d_e`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "`C_1` is attained on a single unit-weight strictly quadratic rank-1 edge on `n = 2` qubits with a feasible SDP solution `(M, ρ)` and Gram factor `L * Lᵀ = M` having `d_e > 0` and `expectedEdgeValue L e = C_1 * d_e`.",
       "lean_theorem": "QuantumGaussianRounding.strict_rankOne_sharp",
       "lean_statement_sha256": "a949e5ae6591cd607c32982a0c999ffef0c71aeeaa000c79633e4d0a232a771a",
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "fidelity": "exact",
+      "counts_as_lean": true
     },
     {
+      "id": "C14",
       "claim_id": "C14",
-      "informal_statement": "For each `k ∈ {1, 2, 3}` and every real `γ > boundC k`, there exists a unit-weight strictly quadratic rank-`k` edge on `n = 2` qubits and a feasible SDP solution `(M, ρ)` with Gram factor `L * Lᵀ = M` and `d_e > 0` such that `expectedEdgeValue L e < γ * d_e`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For each `k ∈ {1, 2, 3}` and every real `γ > boundC k`, there exists a unit-weight strictly quadratic rank-`k` edge on `n = 2` qubits and a feasible SDP solution `(M, ρ)` with Gram factor `L * Lᵀ = M` and `d_e > 0` such that `expectedEdgeValue L e < γ * d_e`.",
       "lean_theorem": "QuantumGaussianRounding.strict_constants_largest",
       "lean_statement_sha256": "8f72caf7a97cf6c631fcd28c3747badd5c96138e445ff0e271a395c220a14488",
       "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "nonvacuous_witness": "QuantumGaussianRounding.Sanity.witness_strict_constants_largest"
     },
     {
+      "id": "C15",
       "claim_id": "C15",
-      "informal_statement": "`B_2 = 1 - (1/2) log 2` is sharp in both classes even against `λ_max(H)` across optimal SDP solutions: on `n = 2` qubits with unit-weight strictly quadratic rank-2 edge `P_2 = (I + σ_1 ⊗ σ_1) / 2`, there is an optimal SDP solution `(M, ρ)` with `ρ = P_2 / 2`, Gram factor `L * Lᵀ = M`, `sdpObjective = sdpOptimum = lambdaMax = 1`, and `expectedHamiltonianValue L [e] = B_2`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "`B_2 = 1 - (1/2) log 2` is sharp in both classes even against `λ_max(H)` across optimal SDP solutions: on `n = 2` qubits with unit-weight strictly quadratic rank-2 edge `P_2 = (I + σ_1 ⊗ σ_1) / 2`, there is an optimal SDP solution `(M, ρ)` with `ρ = P_2 / 2`, Gram factor `L * Lᵀ = M`, `sdpObjective = sdpOptimum = lambdaMax = 1`, and `expectedHamiltonianValue L [e] = B_2`.",
       "lean_theorem": "QuantumGaussianRounding.optimal_sharpness_rankTwo",
       "lean_statement_sha256": "b2faeb4d8addc285d690327cb11e411e3fd612cb28c1177ca12747379e83b2ea",
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "fidelity": "exact",
+      "counts_as_lean": true
     },
     {
+      "id": "C16",
       "claim_id": "C16",
-      "informal_statement": "`B_3 = (3 + 3 f(1/3)) / 4` is sharp in both classes even against `λ_max(H)` across optimal SDP solutions: on `n = 2` qubits with unit-weight strictly quadratic rank-3 edge `P_3 = I - |Ψ_−⟩⟨Ψ_−|`, there is an optimal SDP solution `(M, ρ)` with `ρ = P_3 / 3`, Gram factor `L * Lᵀ = M`, `sdpObjective = sdpOptimum = lambdaMax = 1`, and `expectedHamiltonianValue L [e] = B_3`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "`B_3 = (3 + 3 f(1/3)) / 4` is sharp in both classes even against `λ_max(H)` across optimal SDP solutions: on `n = 2` qubits with unit-weight strictly quadratic rank-3 edge `P_3 = I - |Ψ_−⟩⟨Ψ_−|`, there is an optimal SDP solution `(M, ρ)` with `ρ = P_3 / 3`, Gram factor `L * Lᵀ = M`, `sdpObjective = sdpOptimum = lambdaMax = 1`, and `expectedHamiltonianValue L [e] = B_3`.",
       "lean_theorem": "QuantumGaussianRounding.optimal_sharpness_rankThree",
       "lean_statement_sha256": "2f63ae8eb9fbed2bc364a081d803acfc584c5ebc45c2968aed5779d5b74a03a5",
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "fidelity": "exact",
+      "counts_as_lean": true
     },
     {
+      "id": "C17",
       "claim_id": "C17",
-      "informal_statement": "For rank 1, the general feasible-solution edge constant is strictly smaller than `C_1`: on `n = 2` qubits with unit-weight rank-1 edge `P = L(28/197)` and feasible SDP input `ρ = L(12/37)`, `Re Tr(P ρ) = 7225 / 7289` and `expectedEdgeValue L e < 0.4983 * Re Tr(P ρ)` (strictly below `C_1 > 0.4986`, with no sharpness claim for rank 1 at an SDP optimum).",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For rank 1, the general feasible-solution edge constant is strictly smaller than `C_1`: on `n = 2` qubits with unit-weight rank-1 edge `P = L(28/197)` and feasible SDP input `ρ = L(12/37)`, `Re Tr(P ρ) = 7225 / 7289` and `expectedEdgeValue L e < 0.4983 * Re Tr(P ρ)` (strictly below `C_1 > 0.4986`, with no sharpness claim for rank 1 at an SDP optimum).",
       "lean_theorem": "QuantumGaussianRounding.rankOne_strict_separation",
       "lean_statement_sha256": "aca18a3aa8d4975af2e543090363951df72014b1ecdf4eab83efb46a26aa9c4b",
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "QuantumGaussianRounding.B3",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, Rank-three constant (3 + 3f(1/3))/4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The factor three multiplies the correlation before division by four."
+    },
+    {
+      "decl": "QuantumGaussianRounding.fIso",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, Isotropic Gaussian correlation f(x)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The full series is multiplied by cx. Summability holds through x = 1."
+    },
+    {
+      "decl": "QuantumGaussianRounding.fSeriesTerm",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, Coefficient of x^(2j) in f(x)/(cx)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Both numerator factors are rising half-factorials. The denominator includes (5/2)ⱼ and j!, and the exponent is 2j."
+    },
+    {
+      "decl": "QuantumGaussianRounding.pochhammer",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, Rising factorial (a)ⱼ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The product starts at offset zero and has j factors, hence value one for j = 0."
+    },
+    {
+      "decl": "QuantumGaussianRounding.cConst",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, Gaussian prefactor c",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real π and the entire denominator 9π give 8/(9π)."
+    },
+    {
+      "decl": "QuantumGaussianRounding.B2",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, Rank-two constant 1 − (log 2)/2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The logarithm is natural and the factor one half applies only to the logarithm."
+    },
+    {
+      "decl": "QuantumGaussianRounding.C1",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Minimum of (1 + 3f(x))/(1 + 3x) on [0,1]",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The image includes both endpoints. C1_attained_and_bounds identifies the infimum with a realized minimum."
+    },
+    {
+      "decl": "QuantumGaussianRounding.B1",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, General rank-one constant 0.498",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The fraction 498/1000 represents the exact decimal."
+    },
+    {
+      "decl": "QuantumGaussianRounding.expectedEdgeValue",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Expected trace of a rounded embedded projector",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The integral uses the whole product state and a single embedded projector. The edge weight belongs to aggregation."
+    },
+    {
+      "decl": "QuantumGaussianRounding.roundedState",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Algorithm 9, Output product state",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All local Bloch matrices use the same sample. Their tensor product is the state R."
+    },
+    {
+      "decl": "QuantumGaussianRounding.roundedDir",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Algorithm 9, Signed normalized site vector",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each site uses the shared scalar sign and its own normalized three-vector."
+    },
+    {
+      "decl": "QuantumGaussianRounding.gaussX",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Algorithm 9, Three Pauli projections at a site",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Rows for all three components act on the same standard Gaussian as the scalar. Their joint covariance with the other rows is determined by LLᵀ."
+    },
+    {
+      "decl": "QuantumGaussianRounding.SDPIdx",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Problem 7, Index set for scalar and Pauli moments",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "One extra index and three coordinates per site give dimension 1 + 3n."
+    },
+    {
+      "decl": "QuantumGaussianRounding.unitNormalize",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Algorithm 9, Euclidean normalization in three dimensions",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The zero case supplies a unit axis. Each feasible site has covariance I₃, so the choice at zero has probability zero."
+    },
+    {
+      "decl": "QuantumGaussianRounding.gaussW",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Algorithm 9, Scalar reference projection",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The distinguished row of L acts on the common Gaussian input and has variance one under feasibility."
+    },
+    {
+      "decl": "QuantumGaussianRounding.roundedSign",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Algorithm 9, Reference sign",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Negative samples give −1 and all others give +1. The convention at zero is immaterial for a standard normal."
+    },
+    {
+      "decl": "QuantumGaussianRounding.productState",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Tensor product of one-qubit density operators",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The entrywise product over sites gives the tensor matrix in the computational basis. Rounding supplies unit Bloch vectors."
+    },
+    {
+      "decl": "QuantumGaussianRounding.blochMat",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Bloch representation of a qubit",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The complex half scales both I and the full real Pauli combination. Unit rounded vectors give pure states."
+    },
+    {
+      "decl": "QuantumGaussianRounding.pauli",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Pauli X, Y and Z",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Indices 0, 1 and 2 select X, Y and Z respectively, including the negative imaginary upper entry of Y."
+    },
+    {
+      "decl": "QuantumGaussianRounding.WeightedEdge",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Problem 6, Weighted two-site projector term",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Ordered distinct sites, nonnegative real weight and any orthogonal projector are retained. The list preserves multiplicities and theorems specify rank."
+    },
+    {
+      "decl": "QuantumGaussianRounding.IsTwoQubitProjector",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Orthogonal projection on two qubits",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Hermiticity and idempotence on the complex four-dimensional space permit every projector rank."
+    },
+    {
+      "decl": "QuantumGaussianRounding.embedTwoQubit",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Problem 6, Extension of a local term by spectator identities",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All other bits must agree, while the selected bits index the projector in endpoint order. Edges ensure distinct sites."
+    },
+    {
+      "decl": "QuantumGaussianRounding.stdGauss",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Algorithm 9, Independent standard normal input",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The product law has m independent centered variance-one coordinates. The factor may have any finite width compatible with the moments."
+    },
+    {
+      "decl": "QuantumGaussianRounding.boundB",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, General feasible edge constants Bₖ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The first three branches give B₁, B₂ and B₃. Rank four forces identity, and zero is excluded by the threshold hypothesis."
+    },
+    {
+      "decl": "QuantumGaussianRounding.IsSDPFeasible",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Problem 7, Real moment matrix and local density constraints",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "PSD, normalization, identity site blocks, both local marginals and all nine cross moments are imposed per occurrence where applicable. Hermitian pairings are real. No global extension of the local states is required."
+    },
+    {
+      "decl": "QuantumGaussianRounding.twoQubitKron",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Kronecker product",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The two component entries multiply in bit-pair order with no transpose or conjugation."
+    },
+    {
+      "decl": "QuantumGaussianRounding.IsTwoQubitState",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Two-qubit density matrix",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Complex positive semidefiniteness entails Hermiticity. Trace one permits mixed and entangled states."
+    },
+    {
+      "decl": "QuantumGaussianRounding.boundC",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Strictly quadratic feasible edge constants Cₖ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only rank one changes from the general table. Ranks two and three retain B₂ and B₃, and rank four uses one."
+    },
+    {
+      "decl": "QuantumGaussianRounding.IsStrictlyQuadratic",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Definitions, Vanishing one-site Pauli coefficients",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The six trace tests equal four times the respective Pauli coefficients by orthogonality. The edge carries the projector requirement."
+    },
+    {
+      "decl": "QuantumGaussianRounding.sdpOptimum",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Problem 7, Optimal relaxed energy V",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The supremum ranges over every feasible pair. Nonemptiness and attainment follow from exists_sdp_optimum."
+    },
+    {
+      "decl": "QuantumGaussianRounding.sdpObjective",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Problem 7, Weighted sum of projector overlaps",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each position contributes one weight times its real trace pairing, including repeated terms."
+    },
+    {
+      "decl": "QuantumGaussianRounding.hamiltonian",
+      "discipline": "physics",
+      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1, Problem 6, Weighted two-local Hamiltonian",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The list sum embeds each projector once and scales it by the real weight cast to complex."
+    },
+    {
+      "decl": "QuantumGaussianRounding.lambdaMax",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Variational characterization of the highest eigenvalue of an observable",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For Hermitian H every density expectation is a convex combination of eigenvalues in an eigenbasis, and a top eigenstate realizes the largest. The supremum includes entangled states."
+    },
+    {
+      "decl": "QuantumGaussianRounding.IsMultiQubitState",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Density operator on n qubits",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All PSD trace-one complex matrices on the full bit-string basis are allowed."
+    },
+    {
+      "decl": "QuantumGaussianRounding.expectedHamiltonianValue",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Expected energy of Algorithm 9",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The global trace is integrated against the full standard Gaussian law. H already contains the weights."
+    },
+    {
+      "decl": "QuantumGaussianRounding.P2_proj",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Rank-two example P₂ = (I + X ⊗ X)/2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Pauli index zero is X. The half scales the entire sum and the sharpness theorem verifies rank two."
+    },
+    {
+      "decl": "QuantumGaussianRounding.P3_proj",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Rank-three example P₃ = I minus the singlet projector",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Identity minus the conjugated outer product removes exactly the singlet direction."
+    },
+    {
+      "decl": "QuantumGaussianRounding.singletVec",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, ch. 2, Bell singlet",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The amplitudes on 01 and 10 are opposite and normalized by √2. The other two vanish."
+    },
+    {
+      "decl": "QuantumGaussianRounding.schmidtProj",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Rank-one example L(v)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The complex outer product uses conjugation on the second index. Both parameters in the separation lie in the specified interval."
+    },
+    {
+      "decl": "QuantumGaussianRounding.schmidtVec",
+      "discipline": "physics",
+      "canonical_reference": "Gaussian rounding for weighted two-qubit projectors, Theorem, Schmidt vector ψ(v)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The nonnegative square roots of (1+v)/2 and (1−v)/2 occur on 00 and 11 only, with squared norm one on [0,1]."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "QuantumGaussianRounding.B1",
       "kind": "division_operator",
-      "justification": "1000 is a positive real denominator. The quotient is exactly .498."
+      "justification": "Real division by 1000 gives the exact decimal 0.498."
     },
     {
       "declaration": "QuantumGaussianRounding.B2",
       "kind": "division_operator",
-      "justification": "The logarithm is divided by the nonzero real 2, giving half its value."
+      "justification": "The divisor of the real logarithm is the nonzero real number 2."
     },
     {
       "declaration": "QuantumGaussianRounding.B2",
       "kind": "junk_value_api",
-      "justification": "Real.log is evaluated only at 2 > 0, where it is the ordinary natural logarithm."
+      "justification": "Real.log is evaluated only at the positive argument 2."
     },
     {
       "declaration": "QuantumGaussianRounding.B3",
       "kind": "division_operator",
-      "justification": "The series argument divides one by three and the final numerator by four. Both divisors are positive reals."
+      "justification": "The inner real fraction 1/3 and outer division by 4 have positive denominators."
     },
     {
       "declaration": "QuantumGaussianRounding.C1",
       "kind": "division_operator",
-      "justification": "For every x in the defining interval, 1 + 3x ≥ 1, so the ratio is defined even at the endpoints."
+      "justification": "Throughout the image of [0,1], 1 + 3x is at least one."
     },
     {
       "declaration": "QuantumGaussianRounding.C1",
       "kind": "junk_value_api",
-      "justification": "The image contains the value 1 at zero. Nonnegative coefficients and a denominator at most four give a lower bound of 1/4. C2 proves attainment and minimality."
+      "justification": "The interval contains zero. RankOne.lean proves continuity, attainment and a lower bound for the image in C1_attained_and_bounds."
     },
     {
       "declaration": "QuantumGaussianRounding.C1_attained_and_bounds",
       "kind": "division_operator",
-      "justification": "Both the candidate x and every comparison y lie in [0,1], so both variable denominators are at least one. The bounds divide only by 10000 and 2."
+      "justification": "Both ratio variables belong to [0,1], giving positive denominators. The numerical bounds divide by 10000 and 2 in ℝ."
     },
     {
       "declaration": "QuantumGaussianRounding.P2_proj",
       "kind": "division_operator",
-      "justification": "Two is invertible in ℂ. The half-sum normalizes the plus eigenspace projection of X⊗X."
+      "justification": "A complex scalar 1/2 scales the matrix sum, with nonzero divisor."
     },
     {
       "declaration": "QuantumGaussianRounding.P3_proj",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean line 256 subtracts a complex outer-product matrix from the matrix identity. Off-diagonal signs follow ordinary matrix subtraction, with no natural-number truncation."
+      "justification": "The subtraction takes place in the complex matrix ring. The leading one is the identity matrix."
     },
     {
       "declaration": "QuantumGaussianRounding.blochMat",
       "kind": "division_operator",
-      "justification": "The scalar is one divided by two in ℂ, a nonzero normalization making the trace one."
+      "justification": "The half is computed in ℂ with divisor 2 and scales the entire Bloch expression."
     },
     {
       "declaration": "QuantumGaussianRounding.cConst",
       "kind": "division_operator",
-      "justification": "Real.pi is positive. Hence 9π is strictly positive and the prefactor is well-defined."
+      "justification": "The divisor 9π is positive in ℝ."
     },
     {
       "declaration": "QuantumGaussianRounding.constants_strict_brackets",
       "kind": "division_operator",
-      "justification": "The ratios use real denominators 2, 1000, 10000, 10^10 and 10^11. Each is positive and preserves the strict decimal comparisons."
+      "justification": "Every comparison uses real fractions with positive integers or powers of ten as denominators."
     },
     {
       "declaration": "QuantumGaussianRounding.expectedEdgeValue",
       "kind": "junk_value_api",
-      "justification": "AggregationAndSharpness.lean lines 1347–1423 reduce the trace to two sites and prove measurability and a uniform absolute bound of one under a probability measure. The edge integral is integrable."
+      "justification": "AggregationAndSharpness.lean 1352–1445 proves integrability by measurability and the projector overlap bounds zero and one under a probability law."
     },
     {
       "declaration": "QuantumGaussianRounding.expectedHamiltonianValue",
       "kind": "junk_value_api",
-      "justification": "AggregationAndSharpness.lean lines 1328–1423 expand the actual trace pointwise as a finite sum of weighted integrable edge traces. Its absolute value is bounded by the sum of weights, also for an empty list."
+      "justification": "expectedHamiltonianValue_eq_sum expands the trace pointwise into finitely many integrable edge terms with constant weights, justifying integral linearity."
     },
     {
       "declaration": "QuantumGaussianRounding.fIso",
       "kind": "junk_value_api",
-      "justification": "SchwingerAnalysis.lean line 179 proves summable_fSeriesTerm for |x| ≤ 1. This covers both endpoints of the infimum interval and the argument 1/3 in B3."
+      "justification": "summable_fSeriesTerm (SchwingerAnalysis.lean 179) establishes summability for |x| ≤ 1, including both endpoints used by the minimum."
     },
     {
       "declaration": "QuantumGaussianRounding.fSeriesTerm",
       "kind": "division_operator",
-      "justification": "Both half-parameters use the nonzero real divisor 2. Every factor 5/2 + ℓ and the real cast of j! are positive, including the empty product and 0! at j = 0."
+      "justification": "All divisions are real. Each factor of (5/2)ⱼ is positive and j! is nonzero, including the empty case."
     },
     {
       "declaration": "QuantumGaussianRounding.lambdaMax",
       "kind": "junk_value_api",
-      "justification": "The maximally mixed state I/2^n exists even at n = 0. Every state value is bounded by the SDP maximum via the moment construction in AggregationAndSharpness.lean lines 1216–1232."
+      "justification": "For the Hamiltonians used here, the normalized identity supplies a state and the SDP optimum bounds all state energies by sdp_feasible_of_multiQubitState and C6."
     },
     {
       "declaration": "QuantumGaussianRounding.optimal_sharpness_rankThree",
       "kind": "division_operator",
-      "justification": "The complex scalar 1/3 uses a nonzero divisor equal to the rank of P3_proj. The resulting state has trace one."
+      "justification": "The state uses the complex scalar 1/3 with nonzero denominator to normalize a rank-three projector."
     },
     {
       "declaration": "QuantumGaussianRounding.optimal_sharpness_rankTwo",
       "kind": "division_operator",
-      "justification": "The complex scalar 1/2 divides by the positive rank of P2_proj, giving a trace-one state."
+      "justification": "The state uses the complex scalar 1/2 with nonzero denominator to normalize a rank-two projector."
     },
     {
       "declaration": "QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12",
       "kind": "division_operator",
-      "justification": "All three decimal guarantees use the positive real divisor 1000. The threshold disjunction excludes the default branch."
+      "justification": "All three branches use real ratios with denominator 1000. Only indices 1, 2 and 3 satisfy the disjunction."
     },
     {
       "declaration": "QuantumGaussianRounding.rankOne_strict_separation",
       "kind": "division_operator",
-      "justification": "The parameters, overlap and comparison constant use positive real denominators 197, 37, 7289 and 10000. The strict comparison multiplies by the positive overlap."
+      "justification": "The Schmidt parameters, overlap and cutoff use positive real denominators 197, 37, 7289 and 10000 respectively."
     },
     {
       "declaration": "QuantumGaussianRounding.schmidtVec",
       "kind": "division_operator",
-      "justification": "Both squared amplitudes are divided by two in ℝ before taking roots. Their sum is exactly one."
+      "justification": "Both radicands use real division by the positive number 2."
     },
     {
       "declaration": "QuantumGaussianRounding.schmidtVec",
       "kind": "junk_value_api",
-      "justification": "For 0 ≤ v ≤ 1 both (1 ± v)/2 are nonnegative. This includes both Schmidt parameters and the zero amplitude at v = 1."
+      "justification": "At 28/197 and 12/37 both radicands are positive. Throughout [0,1] both are nonnegative."
     },
     {
       "declaration": "QuantumGaussianRounding.schmidtVec",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean line 261 has v in ℝ. The difference 1 − v uses real subtraction before division and square root. The Fin indices only select coordinates."
+      "justification": "The parameter v has type ℝ, so 1 − v uses real subtraction."
     },
     {
       "declaration": "QuantumGaussianRounding.sdpOptimum",
       "kind": "junk_value_api",
-      "justification": "The identity moment matrix with I/4 local states is feasible. The sum of weights bounds all values above. C6 exhibits an actual maximum, including for the empty instance."
+      "justification": "sdp_feasible_nonempty supplies a feasible pair. Compactness of the objective image and exists_sdp_optimum give a finite attained supremum."
     },
     {
       "declaration": "QuantumGaussianRounding.singletVec",
       "kind": "division_operator",
-      "justification": "The positive real √2 remains nonzero after coercion to ℂ. The opposite amplitudes each have squared modulus 1/2."
+      "justification": "The positive square root of 2 remains nonzero after casting to ℂ."
     },
     {
       "declaration": "QuantumGaussianRounding.singletVec",
       "kind": "junk_value_api",
-      "justification": "The only input to Real.sqrt is the strictly positive real 2, giving the usual positive root."
+      "justification": "Real.sqrt takes the strictly positive argument 2."
     },
     {
       "declaration": "QuantumGaussianRounding.unitNormalize",
       "kind": "division_operator",
-      "justification": "The quotient vₐ/r is used only when r ≠ 0. The other branch supplies the first unit vector."
+      "justification": "Division by the norm occurs only in the branch where it is nonzero. At zero the code returns the first basis vector."
     },
     {
       "declaration": "QuantumGaussianRounding.unitNormalize",
       "kind": "junk_value_api",
-      "justification": "The radicand is the sum of three real squares. Its nonnegative square root is zero exactly for the zero triple."
+      "justification": "The real square root is applied to a sum of three squares, which is nonnegative."
     }
   ],
-  "domain_model_checks": [
-    {
-      "decl": "QuantumGaussianRounding.pauli",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 21–29",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Fin 3 in order gives X, Y, Z. Y has −i above and +i below the diagonal, so XY = iZ."
-    },
-    {
-      "decl": "QuantumGaussianRounding.blochMat",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 21–29, 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The complex half scales both identity and all three Pauli terms. Its trace is one and its eigenvalues are (1 ± ‖v‖)/2. Rounding uses unit v."
-    },
-    {
-      "decl": "QuantumGaussianRounding.twoQubitKron",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 21–37",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Row and column pairs select A and B in order. The entry is their product without conjugation or transposition."
-    },
-    {
-      "decl": "QuantumGaussianRounding.IsTwoQubitState",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 27–37",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Complex PSD includes Hermiticity. Ordinary trace one permits all mixed, pure and singular states on four basis vectors."
-    },
-    {
-      "decl": "QuantumGaussianRounding.IsTwoQubitProjector",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 27–29",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Hermiticity and matrix idempotence give orthogonal projections. Zero and identity are included before the theorem rank test."
-    },
-    {
-      "decl": "QuantumGaussianRounding.IsStrictlyQuadratic",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 27, 66–71",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The six traces equal four times the local Pauli coefficients by trace orthogonality. Identity and mixed-axis couplings remain free. WeightedEdge supplies projectivity."
-    },
-    {
-      "decl": "QuantumGaussianRounding.embedTwoQubit",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 29–31",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Equality of all spectator bits implements the identity elsewhere. The ordered pair picks the active slots, including reversed and separated sites. Edges enforce distinctness."
-    },
-    {
-      "decl": "QuantumGaussianRounding.productState",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Entrywise products over independent tensor slots give the Kronecker product, with empty product one. Unit directions make each factor a state."
-    },
-    {
-      "decl": "QuantumGaussianRounding.WeightedEdge",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 29–31",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Two distinct ordered sites, a nonnegative real weight and an orthogonal four-dimensional projector model one occurrence. Rank and strictness are separate hypotheses."
-    },
-    {
-      "decl": "QuantumGaussianRounding.hamiltonian",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 29–31",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The list sum counts every weighted embedding once, preserving overlap and repetitions. Real weights preserve Hermiticity and the empty sum is zero."
-    },
-    {
-      "decl": "QuantumGaussianRounding.IsMultiQubitState",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 27–31",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All PSD trace-one matrices on the 2^n bit strings qualify, including entangled states. There is one empty string at n = 0."
-    },
-    {
-      "decl": "QuantumGaussianRounding.lambdaMax",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 29–31, 63–65",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "For Hermitian H the diagonal of a density matrix in an eigenbasis gives probability weights on the eigenvalues. A top eigenprojector of trace one realizes the supremum."
-    },
-    {
-      "decl": "QuantumGaussianRounding.SDPIdx",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 31–37",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Option adds one scalar row to all site and Pauli pairs. Cardinality is 1 + 3n even at n = 0."
-    },
-    {
-      "decl": "QuantumGaussianRounding.IsSDPFeasible",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 31–37",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "One real PSD M has scalar entry one and identity blocks at every site. Each occurrence has a state and all 3 + 3 + 9 trace matches. No global extension or nonedge data are imposed beyond PSD and the specified blocks."
-    },
-    {
-      "decl": "QuantumGaussianRounding.sdpObjective",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 31–37",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each position contributes its weight times Re tr(Pρ). Conjugation and trace cyclicity imply reality for the Hermitian factors, even when they do not commute."
-    },
-    {
-      "decl": "QuantumGaussianRounding.sdpOptimum",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 31–37",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The supremum ranges over both M and the full family of local states satisfying Problem 7. C6 supplies a maximizer and an upper bound."
-    },
-    {
-      "decl": "QuantumGaussianRounding.stdGauss",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The finite product of real mean-zero variance-one Gaussian measures supplies independent standard columns, with mass one even in dimension zero."
-    },
-    {
-      "decl": "QuantumGaussianRounding.gaussW",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The scalar row dotted with the common g has variance M₀₀ = 1 at a feasible factorization."
-    },
-    {
-      "decl": "QuantumGaussianRounding.gaussX",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All three site rows act on that same g. Row dot products give every covariance of LLᵀ, including scalar correlations and singular cases."
-    },
-    {
-      "decl": "QuantumGaussianRounding.roundedSign",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The negative branch returns −1. Zero uses +1, an admissible measurable choice since W is standard normal."
-    },
-    {
-      "decl": "QuantumGaussianRounding.unitNormalize",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The square root of the sum of three squares gives the Euclidean norm. Zero uses the first basis vector, a unit fallback on a null event under the identity marginal covariance."
-    },
-    {
-      "decl": "QuantumGaussianRounding.roundedDir",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "One shared sign multiplies every normalized triple. W and the triples need not be independent."
-    },
-    {
-      "decl": "QuantumGaussianRounding.roundedState",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All sites use the same sample before tensoring their Bloch matrices. The output is a product for each draw even when its expectation does not factor."
-    },
-    {
-      "decl": "QuantumGaussianRounding.expectedEdgeValue",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44, 56–62",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The integral pairs the full embedded projector with the rounded state. It omits the edge weight, as required even for a zero-weight occurrence."
-    },
-    {
-      "decl": "QuantumGaussianRounding.expectedHamiltonianValue",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 39–44, 63–65",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Integration uses the actual global trace with H and a common random state. Finite linearity recovers the weighted sum of edge expectations."
-    },
-    {
-      "decl": "QuantumGaussianRounding.cConst",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 46–52",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The real prefactor is exactly 8/(9π), with no rational substitution for π."
-    },
-    {
-      "decl": "QuantumGaussianRounding.pochhammer",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 46–52",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The real rising product uses indices 0 through j−1 and gives one at j = 0."
-    },
-    {
-      "decl": "QuantumGaussianRounding.fSeriesTerm",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 46–52",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The numerator squares (1/2)ⱼ. The denominator is (5/2)ⱼ times j!, and the power is x^(2j), giving constant term one."
-    },
-    {
-      "decl": "QuantumGaussianRounding.fIso",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 46–52",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The infinite series starts at zero and is multiplied by c x. Summability includes the closed endpoints, where f(0) = 0 and f(1) = 1/3."
-    },
-    {
-      "decl": "QuantumGaussianRounding.B1",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 52",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The real quotient 498/1000 is the exact general lower bound .498, without an optimality assertion."
-    },
-    {
-      "decl": "QuantumGaussianRounding.B2",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 52",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "One minus half the natural logarithm of two matches the rank-two constant in both classes."
-    },
-    {
-      "decl": "QuantumGaussianRounding.B3",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 52",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The exact evaluation point is 1/3 and the entire numerator 3 + 3 f(1/3) is divided by four."
-    },
-    {
-      "decl": "QuantumGaussianRounding.C1",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 66–71",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The infimum covers the full ratio image of [0,1]. C2 proves it is a minimum, without uniqueness or a prescribed minimizer."
-    },
-    {
-      "decl": "QuantumGaussianRounding.boundB",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 52–65",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Positive thresholds 1, 2, 3 select B₁, B₂, B₃. The other branch gives one, correct for rank four. Threshold zero is excluded by the guarantees."
-    },
-    {
-      "decl": "QuantumGaussianRounding.boundC",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 66–71",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Only the first branch changes to C₁. The shared B₂ and B₃ and identity case give the strict table."
-    },
-    {
-      "decl": "QuantumGaussianRounding.P2_proj",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 73–79",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Pauli index zero is X. The plus eigenspace of X⊗X has dimension two and the half-sum projects onto it with zero local coefficients."
-    },
-    {
-      "decl": "QuantumGaussianRounding.singletVec",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 73–79",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The amplitudes at 01 and 10 have opposite signs and magnitude 1/√2, with zero amplitudes elsewhere."
-    },
-    {
-      "decl": "QuantumGaussianRounding.P3_proj",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 73–79",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Subtracting the normalized singlet outer product from identity gives its rank-three orthogonal complement. Both local traces against Pauli operators vanish."
-    },
-    {
-      "decl": "QuantumGaussianRounding.schmidtVec",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 81–91",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The nonnegative 00 and 11 amplitudes have squares (1+v)/2 and (1−v)/2 on [0,1]. Both parameters used in C17 are interior."
-    },
-    {
-      "decl": "QuantumGaussianRounding.schmidtProj",
-      "discipline": "physics",
-      "canonical_reference": "Parekh and Thompson, arXiv:2012.12347v1 as specified in sources/target.md lines 81–91",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The conjugate outer product gives the pure projector L(v) on the source interval. Its local Z moment v distinguishes the C17 test from a strict projector."
-    }
-  ]
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

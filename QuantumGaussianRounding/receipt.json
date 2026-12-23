@@ -1,12 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "QuantumGaussianRounding/Verify.lean",
-  "print_axioms_statements": 362,
+  "declarations_verified": 362,
+  "axioms_stdout_sha256": "dbcb359d8018a7cb51ead8b3174e73fb9ccd5bea9bc164bcb0541217969909d4",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 215,
+      "line": 237,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.B1",
       "snippet": "noncomputable def B1 : ℝ := 498 / 1000",
@@ -21,7 +22,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 218,
+      "line": 240,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.B2",
       "snippet": "noncomputable def B2 : ℝ := 1 - Real.log 2 / 2",
@@ -36,7 +37,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 218,
+      "line": 240,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.B2",
       "api": "Real.log",
@@ -51,7 +52,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 221,
+      "line": 243,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.B3",
       "snippet": "noncomputable def B3 : ℝ := (3 + 3 * fIso (1 / 3)) / 4",
@@ -66,7 +67,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 226,
+      "line": 248,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.C1",
       "snippet": "sInf {r : ℝ | ∃ x ∈ Set.Icc (0 : ℝ) 1, r = (1 + 3 * fIso x) / (1 + 3 * x)}",
@@ -81,7 +82,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 226,
+      "line": 248,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.C1",
       "api": "sInf",
@@ -97,7 +98,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 294,
+      "line": 316,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.C1_attained_and_bounds",
       "snippet": "(1 + 3 * fIso x) / (1 + 3 * x) = C1 ∧",
@@ -112,7 +113,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 246,
+      "line": 268,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.P2_proj",
       "snippet": "((1 : ℂ) / 2) • (1 + twoQubitKron (pauli 0) (pauli 0))",
@@ -127,7 +128,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 256,
+      "line": 278,
       "kind": "nat_truncating_sub",
       "declaration": "QuantumGaussianRounding.P3_proj",
       "snippet": "1 - Matrix.of (fun p q => singletVec p * star (singletVec q))",
@@ -138,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 51,
+      "line": 72,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.blochMat",
       "snippet": "((1 : ℂ) / 2) • (1 + ∑ a : Fin 3, (v a : ℂ) • pauli a)",
@@ -153,7 +154,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 200,
+      "line": 222,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.cConst",
       "snippet": "noncomputable def cConst : ℝ := 8 / (9 * Real.pi)",
@@ -168,7 +169,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 275,
+      "line": 297,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.constants_strict_brackets",
       "snippet": "B1 = 498 / 1000 ∧",
@@ -209,7 +210,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 212,
+      "line": 234,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.fIso",
       "api": "∑'",
@@ -225,7 +226,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 208,
+      "line": 230,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.fSeriesTerm",
       "snippet": "(pochhammer (1 / 2) j) ^ 2 / (pochhammer (5 / 2) j * (Nat.factorial j : ℝ)) * x ^ (2 * j)",
@@ -240,7 +241,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 113,
+      "line": 135,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.lambdaMax",
       "api": "sSup",
@@ -256,7 +257,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 473,
+      "line": 509,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.optimal_sharpness_rankThree",
       "snippet": "ρ = ((1 : ℂ) / 3) • P3_proj ∧",
@@ -271,7 +272,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 456,
+      "line": 492,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.optimal_sharpness_rankTwo",
       "snippet": "ρ = ((1 : ℂ) / 2) • P2_proj ∧",
@@ -286,7 +287,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 412,
+      "line": 447,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.parekh_thompson_conjectures_3_and_12",
       "snippet": "if j = 1 then 498 / 1000",
@@ -301,7 +302,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 489,
+      "line": 526,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.rankOne_strict_separation",
       "snippet": "e.weight = 1 ∧ e.proj = schmidtProj (28 / 197) ∧ e.proj.rank = 1 ∧",
@@ -316,7 +317,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 260,
+      "line": 282,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.schmidtVec",
       "snippet": "| (⟨0, _⟩, ⟨0, _⟩) => (Real.sqrt ((1 + v) / 2) : ℝ)",
@@ -331,7 +332,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 260,
+      "line": 282,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.schmidtVec",
       "api": "Real.sqrt",
@@ -346,7 +347,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 261,
+      "line": 283,
       "kind": "nat_truncating_sub",
       "declaration": "QuantumGaussianRounding.schmidtVec",
       "snippet": "| (⟨1, _⟩, ⟨1, _⟩) => (Real.sqrt ((1 - v) / 2) : ℝ)",
@@ -357,7 +358,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 150,
+      "line": 172,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.sdpOptimum",
       "api": "sSup",
@@ -373,7 +374,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 250,
+      "line": 272,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.singletVec",
       "snippet": "| (⟨0, _⟩, ⟨1, _⟩) => (1 : ℂ) / (Real.sqrt 2 : ℝ)",
@@ -388,7 +389,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 250,
+      "line": 272,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.singletVec",
       "api": "Real.sqrt",
@@ -403,7 +404,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 175,
+      "line": 197,
       "kind": "division_operator",
       "declaration": "QuantumGaussianRounding.unitNormalize",
       "snippet": "else (fun a => v a / r)",
@@ -418,7 +419,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 173,
+      "line": 195,
       "kind": "junk_value_api",
       "declaration": "QuantumGaussianRounding.unitNormalize",
       "api": "Real.sqrt",
@@ -449,1866 +450,6 @@
     },
     "errors": []
   },
-  "target": "QuantumGaussianRounding",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "QuantumGaussianRounding/Sanity.lean",
-  "source_files": 11,
-  "sources_sha256": "08f6a224c6318092b823b7b834604d682370c4d309b61d785a35395aa7a3c672",
-  "per_file_sha256": {
-    "QuantumGaussianRounding.lean": "cd12b9eb95f34f4a14296eee0c14ffd0980110335c7583e1dd3e2fc582351118",
-    "QuantumGaussianRounding/AggregationAndSharpness.lean": "0b63c067ca6fc7de44d89c61e9d124b3476c309f6bce69a19b28956ae960d4de",
-    "QuantumGaussianRounding/BellSkew.lean": "2f0ead519fcd83a871bdad2536e0554eeca4055933a48115c8f7b9bf5ccc6bb7",
-    "QuantumGaussianRounding/Defs.lean": "dc7d60aba416b9a0785f705b41143b3a6a44e0244e23c1ad02a0a403dc064238",
-    "QuantumGaussianRounding/GaussianSchwinger.lean": "dc38c52a334cb33d65a82ed4b06b3a8bcedd78531a1c4c2d31d8bdc179b86600",
-    "QuantumGaussianRounding/RankOne.lean": "f0e62ba033ff8bae1f3aef1be104f13d69bcefcd1c96e8a9779d7abf86c8d055",
-    "QuantumGaussianRounding/RankThree.lean": "df4d38df04e8dcc18327aa3e3b3464191629b687a7334495eb07cd1a15197338",
-    "QuantumGaussianRounding/RankTwo.lean": "c56cd73c30dfde7ee277c934f153f37341cf4ad97218a51fa89c22343afa6639",
-    "QuantumGaussianRounding/Sanity.lean": "efccf84013ee2c3eaea2ca0a6064337ac23eb541a2823c131b8c5c0516a7d7c5",
-    "QuantumGaussianRounding/SchwingerAnalysis.lean": "b8a8f09848323fe0992556cc426e067ae74faf66289a2ca1e678edb16545c2ce",
-    "QuantumGaussianRounding/Verify.lean": "2f8a623affa56fa7a29a7ca2e2e314a69d4cabe7bc2dd505b04e69217b0e0269"
-  },
-  "inputs_sha256": {
-    "QuantumGaussianRounding/Verify.lean": "2f8a623affa56fa7a29a7ca2e2e314a69d4cabe7bc2dd505b04e69217b0e0269",
-    "QuantumGaussianRounding.lean": "cd12b9eb95f34f4a14296eee0c14ffd0980110335c7583e1dd3e2fc582351118",
-    "QuantumGaussianRounding/AggregationAndSharpness.lean": "0b63c067ca6fc7de44d89c61e9d124b3476c309f6bce69a19b28956ae960d4de",
-    "QuantumGaussianRounding/BellSkew.lean": "2f0ead519fcd83a871bdad2536e0554eeca4055933a48115c8f7b9bf5ccc6bb7",
-    "QuantumGaussianRounding/Defs.lean": "dc7d60aba416b9a0785f705b41143b3a6a44e0244e23c1ad02a0a403dc064238",
-    "QuantumGaussianRounding/GaussianSchwinger.lean": "dc38c52a334cb33d65a82ed4b06b3a8bcedd78531a1c4c2d31d8bdc179b86600",
-    "QuantumGaussianRounding/RankOne.lean": "f0e62ba033ff8bae1f3aef1be104f13d69bcefcd1c96e8a9779d7abf86c8d055",
-    "QuantumGaussianRounding/RankThree.lean": "df4d38df04e8dcc18327aa3e3b3464191629b687a7334495eb07cd1a15197338",
-    "QuantumGaussianRounding/RankTwo.lean": "c56cd73c30dfde7ee277c934f153f37341cf4ad97218a51fa89c22343afa6639",
-    "QuantumGaussianRounding/SchwingerAnalysis.lean": "b8a8f09848323fe0992556cc426e067ae74faf66289a2ca1e678edb16545c2ce",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "05dc0d4d2a9c2bfb0983c5249edbfba756cc568017a7ec540591dae87d1cfbd5"
-  },
-  "per_file_code_signatures": {
-    "QuantumGaussianRounding.lean": {
-      "code_sha256": "988ab534bd7b80760a8904593d58f29bfaba1c56449fd3d4a5c56387356294b5",
-      "code_lines": 9,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/AggregationAndSharpness.lean": {
-      "code_sha256": "ca7b3e680d0c916ca4485dd9d8da7b70d75de79093144f904dd3a8847c8c1db9",
-      "code_lines": 2136,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          79,
-          false,
-          "mod_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          242,
-          false,
-          "mod_doc"
-        ],
-        [
-          242,
-          false,
-          "decl_doc"
-        ],
-        [
-          307,
-          false,
-          "decl_doc"
-        ],
-        [
-          387,
-          false,
-          "decl_doc"
-        ],
-        [
-          395,
-          false,
-          "mod_doc"
-        ],
-        [
-          395,
-          false,
-          "decl_doc"
-        ],
-        [
-          417,
-          false,
-          "decl_doc"
-        ],
-        [
-          740,
-          false,
-          "decl_doc"
-        ],
-        [
-          761,
-          false,
-          "decl_doc"
-        ],
-        [
-          865,
-          false,
-          "decl_doc"
-        ],
-        [
-          988,
-          false,
-          "decl_doc"
-        ],
-        [
-          1121,
-          false,
-          "decl_doc"
-        ],
-        [
-          1139,
-          false,
-          "mod_doc"
-        ],
-        [
-          1228,
-          false,
-          "decl_doc"
-        ],
-        [
-          1320,
-          false,
-          "decl_doc"
-        ],
-        [
-          1334,
-          false,
-          "decl_doc"
-        ],
-        [
-          1345,
-          false,
-          "decl_doc"
-        ],
-        [
-          1363,
-          false,
-          "decl_doc"
-        ],
-        [
-          1375,
-          false,
-          "mod_doc"
-        ],
-        [
-          1375,
-          false,
-          "decl_doc"
-        ],
-        [
-          1412,
-          false,
-          "decl_doc"
-        ],
-        [
-          1442,
-          false,
-          "decl_doc"
-        ],
-        [
-          1688,
-          false,
-          "decl_doc"
-        ],
-        [
-          1791,
-          false,
-          "decl_doc"
-        ],
-        [
-          1900,
-          false,
-          "decl_doc"
-        ],
-        [
-          2033,
-          false,
-          "decl_doc"
-        ],
-        [
-          2064,
-          false,
-          "decl_doc"
-        ],
-        [
-          2095,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/BellSkew.lean": {
-      "code_sha256": "bf6a921b5cfd8cefa1d18cebc137c729ff77d6de3fe73efde7c77625947ecd24",
-      "code_lines": 2011,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          246,
-          false,
-          "decl_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          418,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "mod_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          456,
-          false,
-          "decl_doc"
-        ],
-        [
-          604,
-          false,
-          "mod_doc"
-        ],
-        [
-          604,
-          false,
-          "decl_doc"
-        ],
-        [
-          609,
-          false,
-          "decl_doc"
-        ],
-        [
-          649,
-          false,
-          "decl_doc"
-        ],
-        [
-          679,
-          false,
-          "decl_doc"
-        ],
-        [
-          681,
-          false,
-          "decl_doc"
-        ],
-        [
-          720,
-          false,
-          "decl_doc"
-        ],
-        [
-          764,
-          false,
-          "mod_doc"
-        ],
-        [
-          764,
-          false,
-          "decl_doc"
-        ],
-        [
-          766,
-          false,
-          "decl_doc"
-        ],
-        [
-          771,
-          false,
-          "decl_doc"
-        ],
-        [
-          773,
-          false,
-          "decl_doc"
-        ],
-        [
-          775,
-          false,
-          "decl_doc"
-        ],
-        [
-          777,
-          false,
-          "decl_doc"
-        ],
-        [
-          810,
-          false,
-          "decl_doc"
-        ],
-        [
-          844,
-          false,
-          "decl_doc"
-        ],
-        [
-          849,
-          false,
-          "decl_doc"
-        ],
-        [
-          854,
-          false,
-          "decl_doc"
-        ],
-        [
-          863,
-          false,
-          "decl_doc"
-        ],
-        [
-          869,
-          false,
-          "decl_doc"
-        ],
-        [
-          945,
-          false,
-          "decl_doc"
-        ],
-        [
-          1004,
-          false,
-          "decl_doc"
-        ],
-        [
-          1043,
-          false,
-          "decl_doc"
-        ],
-        [
-          1052,
-          false,
-          "decl_doc"
-        ],
-        [
-          1107,
-          false,
-          "decl_doc"
-        ],
-        [
-          1238,
-          false,
-          "decl_doc"
-        ],
-        [
-          1281,
-          false,
-          "decl_doc"
-        ],
-        [
-          1362,
-          false,
-          "decl_doc"
-        ],
-        [
-          1470,
-          false,
-          "decl_doc"
-        ],
-        [
-          1536,
-          false,
-          "decl_doc"
-        ],
-        [
-          1645,
-          false,
-          "decl_doc"
-        ],
-        [
-          1662,
-          false,
-          "decl_doc"
-        ],
-        [
-          1672,
-          false,
-          "decl_doc"
-        ],
-        [
-          1901,
-          false,
-          "decl_doc"
-        ],
-        [
-          1998,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/Defs.lean": {
-      "code_sha256": "ba0fca26b90ccec8a319fe73e4c459669bc42a8a6dbfd7c7037878051d08306d",
-      "code_lines": 157,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "mod_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "mod_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "mod_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "mod_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          148,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          154,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/GaussianSchwinger.lean": {
-      "code_sha256": "861be269a3c09c4087f7023e9f21737e6fc7f853ce1e59badc1c6cfe94d9c750",
-      "code_lines": 4264,
-      "doc_slots": [
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "mod_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          290,
-          false,
-          "decl_doc"
-        ],
-        [
-          369,
-          false,
-          "decl_doc"
-        ],
-        [
-          371,
-          false,
-          "decl_doc"
-        ],
-        [
-          445,
-          false,
-          "decl_doc"
-        ],
-        [
-          579,
-          false,
-          "decl_doc"
-        ],
-        [
-          674,
-          false,
-          "mod_doc"
-        ],
-        [
-          842,
-          false,
-          "mod_doc"
-        ],
-        [
-          842,
-          false,
-          "decl_doc"
-        ],
-        [
-          857,
-          false,
-          "decl_doc"
-        ],
-        [
-          925,
-          false,
-          "decl_doc"
-        ],
-        [
-          982,
-          false,
-          "decl_doc"
-        ],
-        [
-          1022,
-          false,
-          "decl_doc"
-        ],
-        [
-          1096,
-          false,
-          "decl_doc"
-        ],
-        [
-          1209,
-          false,
-          "decl_doc"
-        ],
-        [
-          1420,
-          false,
-          "mod_doc"
-        ],
-        [
-          1420,
-          false,
-          "decl_doc"
-        ],
-        [
-          1451,
-          false,
-          "decl_doc"
-        ],
-        [
-          1594,
-          false,
-          "mod_doc"
-        ],
-        [
-          1826,
-          false,
-          "decl_doc"
-        ],
-        [
-          1948,
-          false,
-          "decl_doc"
-        ],
-        [
-          2169,
-          false,
-          "mod_doc"
-        ],
-        [
-          2211,
-          false,
-          "decl_doc"
-        ],
-        [
-          2238,
-          false,
-          "decl_doc"
-        ],
-        [
-          2469,
-          false,
-          "decl_doc"
-        ],
-        [
-          2876,
-          false,
-          "decl_doc"
-        ],
-        [
-          2963,
-          false,
-          "decl_doc"
-        ],
-        [
-          3119,
-          false,
-          "decl_doc"
-        ],
-        [
-          3910,
-          false,
-          "mod_doc"
-        ],
-        [
-          3910,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/RankOne.lean": {
-      "code_sha256": "c86f6c4853c74d5e71f6b856cea9105e6ebf9d59fb1cacfa99640e64a931a768",
-      "code_lines": 3397,
-      "doc_slots": [
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          353,
-          false,
-          "mod_doc"
-        ],
-        [
-          353,
-          false,
-          "decl_doc"
-        ],
-        [
-          412,
-          false,
-          "decl_doc"
-        ],
-        [
-          605,
-          false,
-          "decl_doc"
-        ],
-        [
-          616,
-          false,
-          "decl_doc"
-        ],
-        [
-          623,
-          false,
-          "decl_doc"
-        ],
-        [
-          1033,
-          false,
-          "mod_doc"
-        ],
-        [
-          1212,
-          false,
-          "decl_doc"
-        ],
-        [
-          1215,
-          false,
-          "decl_doc"
-        ],
-        [
-          1269,
-          false,
-          "decl_doc"
-        ],
-        [
-          1302,
-          false,
-          "decl_doc"
-        ],
-        [
-          1359,
-          false,
-          "decl_doc"
-        ],
-        [
-          1418,
-          false,
-          "decl_doc"
-        ],
-        [
-          1427,
-          false,
-          "decl_doc"
-        ],
-        [
-          1471,
-          false,
-          "decl_doc"
-        ],
-        [
-          1478,
-          false,
-          "decl_doc"
-        ],
-        [
-          1886,
-          false,
-          "decl_doc"
-        ],
-        [
-          1933,
-          false,
-          "decl_doc"
-        ],
-        [
-          1968,
-          false,
-          "mod_doc"
-        ],
-        [
-          1969,
-          false,
-          "decl_doc"
-        ],
-        [
-          2289,
-          false,
-          "mod_doc"
-        ],
-        [
-          2302,
-          false,
-          "decl_doc"
-        ],
-        [
-          2340,
-          false,
-          "decl_doc"
-        ],
-        [
-          2370,
-          false,
-          "decl_doc"
-        ],
-        [
-          2434,
-          false,
-          "mod_doc"
-        ],
-        [
-          2438,
-          false,
-          "decl_doc"
-        ],
-        [
-          2499,
-          false,
-          "decl_doc"
-        ],
-        [
-          2556,
-          false,
-          "decl_doc"
-        ],
-        [
-          2669,
-          false,
-          "decl_doc"
-        ],
-        [
-          2849,
-          false,
-          "decl_doc"
-        ],
-        [
-          2915,
-          false,
-          "decl_doc"
-        ],
-        [
-          2932,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/RankThree.lean": {
-      "code_sha256": "d098a00e1f316eb03e07eba770d4038cd90958344bf755d9e42c999a428429db",
-      "code_lines": 1932,
-      "doc_slots": [
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          231,
-          false,
-          "decl_doc"
-        ],
-        [
-          689,
-          false,
-          "decl_doc"
-        ],
-        [
-          732,
-          false,
-          "decl_doc"
-        ],
-        [
-          793,
-          false,
-          "mod_doc"
-        ],
-        [
-          793,
-          false,
-          "decl_doc"
-        ],
-        [
-          839,
-          false,
-          "decl_doc"
-        ],
-        [
-          870,
-          false,
-          "decl_doc"
-        ],
-        [
-          1158,
-          false,
-          "decl_doc"
-        ],
-        [
-          1316,
-          false,
-          "mod_doc"
-        ],
-        [
-          1316,
-          false,
-          "decl_doc"
-        ],
-        [
-          1555,
-          false,
-          "decl_doc"
-        ],
-        [
-          1576,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/RankTwo.lean": {
-      "code_sha256": "7e2209633155823c88cf47d0ed7f813ccd918d8d561d64cdb58635a1160ea5d3",
-      "code_lines": 3452,
-      "doc_slots": [
-        [
-          23,
-          false,
-          "mod_doc"
-        ],
-        [
-          27,
-          false,
-          "mod_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          223,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          395,
-          false,
-          "decl_doc"
-        ],
-        [
-          548,
-          false,
-          "decl_doc"
-        ],
-        [
-          596,
-          false,
-          "decl_doc"
-        ],
-        [
-          831,
-          false,
-          "decl_doc"
-        ],
-        [
-          842,
-          false,
-          "decl_doc"
-        ],
-        [
-          868,
-          false,
-          "decl_doc"
-        ],
-        [
-          952,
-          false,
-          "decl_doc"
-        ],
-        [
-          966,
-          false,
-          "mod_doc"
-        ],
-        [
-          966,
-          false,
-          "decl_doc"
-        ],
-        [
-          1067,
-          false,
-          "decl_doc"
-        ],
-        [
-          1106,
-          false,
-          "decl_doc"
-        ],
-        [
-          1131,
-          false,
-          "mod_doc"
-        ],
-        [
-          1131,
-          false,
-          "decl_doc"
-        ],
-        [
-          1212,
-          false,
-          "decl_doc"
-        ],
-        [
-          1299,
-          false,
-          "decl_doc"
-        ],
-        [
-          1310,
-          false,
-          "decl_doc"
-        ],
-        [
-          1389,
-          false,
-          "decl_doc"
-        ],
-        [
-          1523,
-          false,
-          "mod_doc"
-        ],
-        [
-          1524,
-          false,
-          "decl_doc"
-        ],
-        [
-          2120,
-          false,
-          "decl_doc"
-        ],
-        [
-          2548,
-          false,
-          "mod_doc"
-        ],
-        [
-          2548,
-          false,
-          "decl_doc"
-        ],
-        [
-          2650,
-          false,
-          "decl_doc"
-        ],
-        [
-          2796,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/Sanity.lean": {
-      "code_sha256": "71a4ec5f42ad7fa98ffbaee01a5bf651370f366967b9b8a4a705f1839a752239",
-      "code_lines": 566,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          227,
-          false,
-          "mod_doc"
-        ],
-        [
-          367,
-          false,
-          "mod_doc"
-        ],
-        [
-          459,
-          false,
-          "mod_doc"
-        ],
-        [
-          459,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          503,
-          false,
-          "decl_doc"
-        ],
-        [
-          528,
-          false,
-          "decl_doc"
-        ],
-        [
-          553,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/SchwingerAnalysis.lean": {
-      "code_sha256": "b67550841c76a32332e878a0b374eada04808eabbbad9a88214f738a10ce0f25",
-      "code_lines": 2836,
-      "doc_slots": [
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          23,
-          false,
-          "mod_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          148,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "mod_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          274,
-          false,
-          "decl_doc"
-        ],
-        [
-          355,
-          false,
-          "decl_doc"
-        ],
-        [
-          360,
-          false,
-          "mod_doc"
-        ],
-        [
-          374,
-          false,
-          "decl_doc"
-        ],
-        [
-          415,
-          false,
-          "decl_doc"
-        ],
-        [
-          522,
-          false,
-          "decl_doc"
-        ],
-        [
-          729,
-          false,
-          "decl_doc"
-        ],
-        [
-          865,
-          false,
-          "decl_doc"
-        ],
-        [
-          878,
-          false,
-          "decl_doc"
-        ],
-        [
-          884,
-          false,
-          "decl_doc"
-        ],
-        [
-          949,
-          false,
-          "decl_doc"
-        ],
-        [
-          959,
-          false,
-          "decl_doc"
-        ],
-        [
-          1035,
-          false,
-          "mod_doc"
-        ],
-        [
-          1035,
-          false,
-          "decl_doc"
-        ],
-        [
-          1037,
-          false,
-          "decl_doc"
-        ],
-        [
-          1092,
-          false,
-          "decl_doc"
-        ],
-        [
-          1136,
-          false,
-          "decl_doc"
-        ],
-        [
-          1319,
-          false,
-          "decl_doc"
-        ],
-        [
-          1395,
-          false,
-          "decl_doc"
-        ],
-        [
-          1541,
-          false,
-          "decl_doc"
-        ],
-        [
-          1578,
-          false,
-          "decl_doc"
-        ],
-        [
-          1675,
-          false,
-          "decl_doc"
-        ],
-        [
-          1686,
-          false,
-          "decl_doc"
-        ],
-        [
-          1809,
-          false,
-          "mod_doc"
-        ],
-        [
-          1829,
-          false,
-          "decl_doc"
-        ],
-        [
-          1890,
-          false,
-          "decl_doc"
-        ],
-        [
-          1906,
-          false,
-          "decl_doc"
-        ],
-        [
-          2119,
-          false,
-          "decl_doc"
-        ],
-        [
-          2122,
-          false,
-          "decl_doc"
-        ],
-        [
-          2139,
-          false,
-          "decl_doc"
-        ],
-        [
-          2209,
-          false,
-          "decl_doc"
-        ],
-        [
-          2264,
-          false,
-          "decl_doc"
-        ],
-        [
-          2309,
-          false,
-          "decl_doc"
-        ],
-        [
-          2380,
-          false,
-          "decl_doc"
-        ],
-        [
-          2392,
-          false,
-          "decl_doc"
-        ],
-        [
-          2403,
-          false,
-          "decl_doc"
-        ],
-        [
-          2475,
-          false,
-          "decl_doc"
-        ],
-        [
-          2614,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QuantumGaussianRounding/Verify.lean": {
-      "code_sha256": "3239324007c8d9dcb451d48e3d46291ef9a8dabab5ea3a52d2dc34d08740b130",
-      "code_lines": 726,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "05dc0d4d2a9c2bfb0983c5249edbfba756cc568017a7ec540591dae87d1cfbd5",
-    "lakefile.toml": "cb158529e2c27440450788bda1526c2e2a2fa5aebaf188271e9218d53d59346a"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "QuantumGaussianRounding.Sanity.neg_embedTwoQubit",
-      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_strict_optimal",
-      "QuantumGaussianRounding.Sanity.witness_strict_constants_largest",
-      "QuantumGaussianRounding.Sanity.neg_sdpObjective",
-      "QuantumGaussianRounding.Sanity.sanity_twoQubitKron",
-      "QuantumGaussianRounding.Sanity.neg_roundedState",
-      "QuantumGaussianRounding.Sanity.witness_edge_guarantee_strict",
-      "QuantumGaussianRounding.Sanity.sanity_blochMat",
-      "QuantumGaussianRounding.Sanity.neg_sdpOptimum",
-      "QuantumGaussianRounding.Sanity.sanity_special_functions_and_constants",
-      "QuantumGaussianRounding.Sanity.sanity_IsTwoQubitState",
-      "QuantumGaussianRounding.Sanity.neg_expectedEdgeValue",
-      "QuantumGaussianRounding.Sanity.neg_pochhammer",
-      "QuantumGaussianRounding.Sanity.witness_edge_guarantee_general",
-      "QuantumGaussianRounding.Sanity.neg_roundedSign",
-      "QuantumGaussianRounding.Sanity.neg_blochMat",
-      "QuantumGaussianRounding.Sanity.witness_parekh_thompson_conjectures_3_and_12",
-      "QuantumGaussianRounding.Sanity.neg_WeightedEdge",
-      "QuantumGaussianRounding.Sanity.sanity_IsTwoQubitProjector",
-      "QuantumGaussianRounding.Sanity.instantiation_conditional_rankTwo",
-      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_strict_feasible",
-      "QuantumGaussianRounding.Sanity.neg_IsTwoQubitState",
-      "QuantumGaussianRounding.Sanity.neg_roundedDir",
-      "QuantumGaussianRounding.Sanity.neg_twoQubitKron",
-      "QuantumGaussianRounding.Sanity.neg_hamiltonian",
-      "QuantumGaussianRounding.Sanity.instantiation_conditional_rankOne",
-      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_general_feasible",
-      "QuantumGaussianRounding.Sanity.sanity_pauli",
-      "QuantumGaussianRounding.Sanity.neg_unitNormalize",
-      "QuantumGaussianRounding.Sanity.neg_P3_proj",
-      "QuantumGaussianRounding.Sanity.neg_gaussX",
-      "QuantumGaussianRounding.Sanity.neg_P2_proj",
-      "QuantumGaussianRounding.Sanity.neg_B1",
-      "QuantumGaussianRounding.Sanity.witness_exists_gram_factor",
-      "QuantumGaussianRounding.Sanity.neg_pauli",
-      "QuantumGaussianRounding.Sanity.neg_expectedHamiltonianValue",
-      "QuantumGaussianRounding.Sanity.sanity_witness_projectors",
-      "QuantumGaussianRounding.Sanity.sanity_sdp_and_lambdaMax",
-      "QuantumGaussianRounding.Sanity.neg_boundB",
-      "QuantumGaussianRounding.Sanity.neg_IsStrictlyQuadratic",
-      "QuantumGaussianRounding.Sanity.neg_boundC",
-      "QuantumGaussianRounding.Sanity.instantiation_C14_strict_constants_largest",
-      "QuantumGaussianRounding.Sanity.neg_IsTwoQubitProjector",
-      "QuantumGaussianRounding.Sanity.sanity_IsStrictlyQuadratic",
-      "QuantumGaussianRounding.Sanity.sanity_multiQubit_embedding_and_states",
-      "QuantumGaussianRounding.Sanity.neg_B2",
-      "QuantumGaussianRounding.Sanity.neg_lambdaMax",
-      "QuantumGaussianRounding.Sanity.neg_singletVec",
-      "QuantumGaussianRounding.Sanity.neg_IsMultiQubitState",
-      "QuantumGaussianRounding.Sanity.sanity_gaussian_rounding_defs",
-      "QuantumGaussianRounding.Sanity.neg_fSeriesTerm",
-      "QuantumGaussianRounding.Sanity.neg_IsSDPFeasible",
-      "QuantumGaussianRounding.Sanity.neg_schmidtProj",
-      "QuantumGaussianRounding.Sanity.neg_stdGauss",
-      "QuantumGaussianRounding.Sanity.witness_exists_sdp_optimum",
-      "QuantumGaussianRounding.Sanity.instantiation_conditional_rankThree",
-      "QuantumGaussianRounding.Sanity.neg_gaussW",
-      "QuantumGaussianRounding.Sanity.neg_C1",
-      "QuantumGaussianRounding.Sanity.instantiation_C5_exists_gram_factor",
-      "QuantumGaussianRounding.Sanity.neg_productState",
-      "QuantumGaussianRounding.Sanity.neg_schmidtVec",
-      "QuantumGaussianRounding.Sanity.neg_cConst",
-      "QuantumGaussianRounding.Sanity.neg_B3",
-      "QuantumGaussianRounding.Sanity.witness_lambdaMax_le_sdpOptimum",
-      "QuantumGaussianRounding.Sanity.neg_fIso",
-      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_general_optimal"
-    ],
-    "nonvacuous_witnesses": 11,
-    "positive_tests": 15,
-    "negative_tests": 39,
-    "errors": []
-  },
-  "declarations_verified": 362,
-  "axioms_stdout_sha256": "dbcb359d8018a7cb51ead8b3174e73fb9ccd5bea9bc164bcb0541217969909d4",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2682,6 +823,8 @@
       "QuantumGaussianRounding.B1._proof_2 (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.B2 (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.B3 (QuantumGaussianRounding.Defs)",
+      "QuantumGaussianRounding.B3._proof_1 (QuantumGaussianRounding.Defs)",
+      "QuantumGaussianRounding.B3._proof_2 (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.C1 (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.Gtilde (QuantumGaussianRounding.RankOne)",
       "QuantumGaussianRounding.Gtilde._proof_1 (QuantumGaussianRounding.RankOne)",
@@ -2689,7 +832,7 @@
       "QuantumGaussianRounding.GtildeDeriv (QuantumGaussianRounding.RankOne)",
       "QuantumGaussianRounding.IsMultiQubitState (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.IsSDPFeasible (QuantumGaussianRounding.Defs)",
-      "QuantumGaussianRounding.IsSDPFeasible._proof_2 (QuantumGaussianRounding.Defs)",
+      "QuantumGaussianRounding.IsSDPFeasible._proof_1 (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.IsSO3 (QuantumGaussianRounding.GaussianSchwinger)",
       "QuantumGaussianRounding.IsSkew4 (QuantumGaussianRounding.BellSkew)",
       "QuantumGaussianRounding.IsStrictlyQuadratic (QuantumGaussianRounding.Defs)",
@@ -2727,8 +870,6 @@
       "QuantumGaussianRounding.bellUIntG (QuantumGaussianRounding.BellSkew)",
       "QuantumGaussianRounding.bellUIntG.match_1 (QuantumGaussianRounding.BellSkew)",
       "QuantumGaussianRounding.betaDensity (QuantumGaussianRounding.Defs)",
-      "QuantumGaussianRounding.betaDensity._proof_1 (QuantumGaussianRounding.Defs)",
-      "QuantumGaussianRounding.betaDensity._proof_2 (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.blochMat (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.blochMat._proof_1 (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.boundB (QuantumGaussianRounding.Defs)",
@@ -2749,7 +890,6 @@
       "QuantumGaussianRounding.cj2Nat (QuantumGaussianRounding.RankOne)",
       "QuantumGaussianRounding.cross3 (QuantumGaussianRounding.GaussianSchwinger)",
       "QuantumGaussianRounding.cross3._proof_1 (QuantumGaussianRounding.GaussianSchwinger)",
-      "QuantumGaussianRounding.edge_guarantee_general._proof_2 (QuantumGaussianRounding.AggregationAndSharpness)",
       "QuantumGaussianRounding.embedOneQubit (QuantumGaussianRounding.AggregationAndSharpness)",
       "QuantumGaussianRounding.embedTwoQubit (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.expectedEdgeValue (QuantumGaussianRounding.Defs)",
@@ -2881,10 +1021,10 @@
       "QuantumGaussianRounding.unitNormalize (QuantumGaussianRounding.Defs)",
       "QuantumGaussianRounding.unitNormalize._proof_1 (QuantumGaussianRounding.Defs)"
     ],
-    "custom_definition_count": 203,
-    "spec_comparator_checked": 66,
+    "custom_definition_count": 202,
+    "spec_comparator_checked": 76,
     "spec_comparator_theorems_checked": 17,
-    "spec_comparator_definitions_checked": 49,
+    "spec_comparator_definitions_checked": 59,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -4520,5 +2660,1873 @@
         "QuantumGaussianRounding.Sanity.neg_unitNormalize"
       ]
     }
+  },
+  "target": "QuantumGaussianRounding",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "QuantumGaussianRounding/Sanity.lean",
+  "source_files": 11,
+  "sources_sha256": "899a07ebcebe566aa23b52d1ceea13c6a63238f40e6f1d2a336c03aa5beffbf3",
+  "per_file_sha256": {
+    "QuantumGaussianRounding.lean": "cd12b9eb95f34f4a14296eee0c14ffd0980110335c7583e1dd3e2fc582351118",
+    "QuantumGaussianRounding/AggregationAndSharpness.lean": "5258c4e1ea32746237cf0dfcac09b89d3e43a8ca56dbce34ab3e330d02230c65",
+    "QuantumGaussianRounding/BellSkew.lean": "2f0ead519fcd83a871bdad2536e0554eeca4055933a48115c8f7b9bf5ccc6bb7",
+    "QuantumGaussianRounding/Defs.lean": "83b7e03455401db971a20566ee3210d764201fb17d7d8fd467355c1f4fdf0ece",
+    "QuantumGaussianRounding/GaussianSchwinger.lean": "dc38c52a334cb33d65a82ed4b06b3a8bcedd78531a1c4c2d31d8bdc179b86600",
+    "QuantumGaussianRounding/RankOne.lean": "5cf0cd013a260f397ee9a4bd0d637f8c89d1809c1150e45191fb7fef372b2ea6",
+    "QuantumGaussianRounding/RankThree.lean": "df4d38df04e8dcc18327aa3e3b3464191629b687a7334495eb07cd1a15197338",
+    "QuantumGaussianRounding/RankTwo.lean": "a20a1740a5d1a5020890df69091a694df8e8f225b0fa1dec832fc8082dfe6256",
+    "QuantumGaussianRounding/Sanity.lean": "efccf84013ee2c3eaea2ca0a6064337ac23eb541a2823c131b8c5c0516a7d7c5",
+    "QuantumGaussianRounding/SchwingerAnalysis.lean": "b8a8f09848323fe0992556cc426e067ae74faf66289a2ca1e678edb16545c2ce",
+    "QuantumGaussianRounding/Verify.lean": "2f8a623affa56fa7a29a7ca2e2e314a69d4cabe7bc2dd505b04e69217b0e0269"
+  },
+  "inputs_sha256": {
+    "QuantumGaussianRounding/Verify.lean": "2f8a623affa56fa7a29a7ca2e2e314a69d4cabe7bc2dd505b04e69217b0e0269",
+    "QuantumGaussianRounding.lean": "cd12b9eb95f34f4a14296eee0c14ffd0980110335c7583e1dd3e2fc582351118",
+    "QuantumGaussianRounding/AggregationAndSharpness.lean": "5258c4e1ea32746237cf0dfcac09b89d3e43a8ca56dbce34ab3e330d02230c65",
+    "QuantumGaussianRounding/BellSkew.lean": "2f0ead519fcd83a871bdad2536e0554eeca4055933a48115c8f7b9bf5ccc6bb7",
+    "QuantumGaussianRounding/Defs.lean": "83b7e03455401db971a20566ee3210d764201fb17d7d8fd467355c1f4fdf0ece",
+    "QuantumGaussianRounding/GaussianSchwinger.lean": "dc38c52a334cb33d65a82ed4b06b3a8bcedd78531a1c4c2d31d8bdc179b86600",
+    "QuantumGaussianRounding/RankOne.lean": "5cf0cd013a260f397ee9a4bd0d637f8c89d1809c1150e45191fb7fef372b2ea6",
+    "QuantumGaussianRounding/RankThree.lean": "df4d38df04e8dcc18327aa3e3b3464191629b687a7334495eb07cd1a15197338",
+    "QuantumGaussianRounding/RankTwo.lean": "a20a1740a5d1a5020890df69091a694df8e8f225b0fa1dec832fc8082dfe6256",
+    "QuantumGaussianRounding/SchwingerAnalysis.lean": "b8a8f09848323fe0992556cc426e067ae74faf66289a2ca1e678edb16545c2ce",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "05dc0d4d2a9c2bfb0983c5249edbfba756cc568017a7ec540591dae87d1cfbd5"
+  },
+  "per_file_code_signatures": {
+    "QuantumGaussianRounding.lean": {
+      "code_sha256": "988ab534bd7b80760a8904593d58f29bfaba1c56449fd3d4a5c56387356294b5",
+      "code_lines": 9,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/AggregationAndSharpness.lean": {
+      "code_sha256": "84bf30d56c925cb35c5ef468781aac8648ed491f384bb00dfdda766fea10282f",
+      "code_lines": 2137,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "mod_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "mod_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ],
+        [
+          762,
+          false,
+          "decl_doc"
+        ],
+        [
+          866,
+          false,
+          "decl_doc"
+        ],
+        [
+          989,
+          false,
+          "decl_doc"
+        ],
+        [
+          1122,
+          false,
+          "decl_doc"
+        ],
+        [
+          1140,
+          false,
+          "mod_doc"
+        ],
+        [
+          1229,
+          false,
+          "decl_doc"
+        ],
+        [
+          1321,
+          false,
+          "decl_doc"
+        ],
+        [
+          1335,
+          false,
+          "decl_doc"
+        ],
+        [
+          1346,
+          false,
+          "decl_doc"
+        ],
+        [
+          1364,
+          false,
+          "decl_doc"
+        ],
+        [
+          1376,
+          false,
+          "mod_doc"
+        ],
+        [
+          1376,
+          false,
+          "decl_doc"
+        ],
+        [
+          1413,
+          false,
+          "decl_doc"
+        ],
+        [
+          1443,
+          false,
+          "decl_doc"
+        ],
+        [
+          1689,
+          false,
+          "decl_doc"
+        ],
+        [
+          1792,
+          false,
+          "decl_doc"
+        ],
+        [
+          1901,
+          false,
+          "decl_doc"
+        ],
+        [
+          2034,
+          false,
+          "decl_doc"
+        ],
+        [
+          2065,
+          false,
+          "decl_doc"
+        ],
+        [
+          2096,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/BellSkew.lean": {
+      "code_sha256": "bf6a921b5cfd8cefa1d18cebc137c729ff77d6de3fe73efde7c77625947ecd24",
+      "code_lines": 2011,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "mod_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "mod_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ],
+        [
+          609,
+          false,
+          "decl_doc"
+        ],
+        [
+          649,
+          false,
+          "decl_doc"
+        ],
+        [
+          679,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          720,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "mod_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          766,
+          false,
+          "decl_doc"
+        ],
+        [
+          771,
+          false,
+          "decl_doc"
+        ],
+        [
+          773,
+          false,
+          "decl_doc"
+        ],
+        [
+          775,
+          false,
+          "decl_doc"
+        ],
+        [
+          777,
+          false,
+          "decl_doc"
+        ],
+        [
+          810,
+          false,
+          "decl_doc"
+        ],
+        [
+          844,
+          false,
+          "decl_doc"
+        ],
+        [
+          849,
+          false,
+          "decl_doc"
+        ],
+        [
+          854,
+          false,
+          "decl_doc"
+        ],
+        [
+          863,
+          false,
+          "decl_doc"
+        ],
+        [
+          869,
+          false,
+          "decl_doc"
+        ],
+        [
+          945,
+          false,
+          "decl_doc"
+        ],
+        [
+          1004,
+          false,
+          "decl_doc"
+        ],
+        [
+          1043,
+          false,
+          "decl_doc"
+        ],
+        [
+          1052,
+          false,
+          "decl_doc"
+        ],
+        [
+          1107,
+          false,
+          "decl_doc"
+        ],
+        [
+          1238,
+          false,
+          "decl_doc"
+        ],
+        [
+          1281,
+          false,
+          "decl_doc"
+        ],
+        [
+          1362,
+          false,
+          "decl_doc"
+        ],
+        [
+          1470,
+          false,
+          "decl_doc"
+        ],
+        [
+          1536,
+          false,
+          "decl_doc"
+        ],
+        [
+          1645,
+          false,
+          "decl_doc"
+        ],
+        [
+          1662,
+          false,
+          "decl_doc"
+        ],
+        [
+          1672,
+          false,
+          "decl_doc"
+        ],
+        [
+          1901,
+          false,
+          "decl_doc"
+        ],
+        [
+          1998,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/Defs.lean": {
+      "code_sha256": "d403c8ecea8ad530dd8af102e6de3600a14b68690d41935bc2df85f33be14048",
+      "code_lines": 157,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/GaussianSchwinger.lean": {
+      "code_sha256": "861be269a3c09c4087f7023e9f21737e6fc7f853ce1e59badc1c6cfe94d9c750",
+      "code_lines": 4264,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "mod_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "mod_doc"
+        ],
+        [
+          842,
+          false,
+          "mod_doc"
+        ],
+        [
+          842,
+          false,
+          "decl_doc"
+        ],
+        [
+          857,
+          false,
+          "decl_doc"
+        ],
+        [
+          925,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          1022,
+          false,
+          "decl_doc"
+        ],
+        [
+          1096,
+          false,
+          "decl_doc"
+        ],
+        [
+          1209,
+          false,
+          "decl_doc"
+        ],
+        [
+          1420,
+          false,
+          "mod_doc"
+        ],
+        [
+          1420,
+          false,
+          "decl_doc"
+        ],
+        [
+          1451,
+          false,
+          "decl_doc"
+        ],
+        [
+          1594,
+          false,
+          "mod_doc"
+        ],
+        [
+          1826,
+          false,
+          "decl_doc"
+        ],
+        [
+          1948,
+          false,
+          "decl_doc"
+        ],
+        [
+          2169,
+          false,
+          "mod_doc"
+        ],
+        [
+          2211,
+          false,
+          "decl_doc"
+        ],
+        [
+          2238,
+          false,
+          "decl_doc"
+        ],
+        [
+          2469,
+          false,
+          "decl_doc"
+        ],
+        [
+          2876,
+          false,
+          "decl_doc"
+        ],
+        [
+          2963,
+          false,
+          "decl_doc"
+        ],
+        [
+          3119,
+          false,
+          "decl_doc"
+        ],
+        [
+          3910,
+          false,
+          "mod_doc"
+        ],
+        [
+          3910,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/RankOne.lean": {
+      "code_sha256": "c86f6c4853c74d5e71f6b856cea9105e6ebf9d59fb1cacfa99640e64a931a768",
+      "code_lines": 3397,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          353,
+          false,
+          "mod_doc"
+        ],
+        [
+          353,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ],
+        [
+          616,
+          false,
+          "decl_doc"
+        ],
+        [
+          623,
+          false,
+          "decl_doc"
+        ],
+        [
+          1033,
+          false,
+          "mod_doc"
+        ],
+        [
+          1212,
+          false,
+          "decl_doc"
+        ],
+        [
+          1215,
+          false,
+          "decl_doc"
+        ],
+        [
+          1269,
+          false,
+          "decl_doc"
+        ],
+        [
+          1302,
+          false,
+          "decl_doc"
+        ],
+        [
+          1359,
+          false,
+          "decl_doc"
+        ],
+        [
+          1418,
+          false,
+          "decl_doc"
+        ],
+        [
+          1427,
+          false,
+          "decl_doc"
+        ],
+        [
+          1471,
+          false,
+          "decl_doc"
+        ],
+        [
+          1478,
+          false,
+          "decl_doc"
+        ],
+        [
+          1886,
+          false,
+          "decl_doc"
+        ],
+        [
+          1933,
+          false,
+          "decl_doc"
+        ],
+        [
+          1968,
+          false,
+          "mod_doc"
+        ],
+        [
+          1969,
+          false,
+          "decl_doc"
+        ],
+        [
+          2289,
+          false,
+          "mod_doc"
+        ],
+        [
+          2302,
+          false,
+          "decl_doc"
+        ],
+        [
+          2340,
+          false,
+          "decl_doc"
+        ],
+        [
+          2370,
+          false,
+          "decl_doc"
+        ],
+        [
+          2434,
+          false,
+          "mod_doc"
+        ],
+        [
+          2438,
+          false,
+          "decl_doc"
+        ],
+        [
+          2499,
+          false,
+          "decl_doc"
+        ],
+        [
+          2556,
+          false,
+          "decl_doc"
+        ],
+        [
+          2669,
+          false,
+          "decl_doc"
+        ],
+        [
+          2849,
+          false,
+          "decl_doc"
+        ],
+        [
+          2915,
+          false,
+          "decl_doc"
+        ],
+        [
+          2932,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/RankThree.lean": {
+      "code_sha256": "d098a00e1f316eb03e07eba770d4038cd90958344bf755d9e42c999a428429db",
+      "code_lines": 1932,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          689,
+          false,
+          "decl_doc"
+        ],
+        [
+          732,
+          false,
+          "decl_doc"
+        ],
+        [
+          793,
+          false,
+          "mod_doc"
+        ],
+        [
+          793,
+          false,
+          "decl_doc"
+        ],
+        [
+          839,
+          false,
+          "decl_doc"
+        ],
+        [
+          870,
+          false,
+          "decl_doc"
+        ],
+        [
+          1158,
+          false,
+          "decl_doc"
+        ],
+        [
+          1316,
+          false,
+          "mod_doc"
+        ],
+        [
+          1316,
+          false,
+          "decl_doc"
+        ],
+        [
+          1555,
+          false,
+          "decl_doc"
+        ],
+        [
+          1576,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/RankTwo.lean": {
+      "code_sha256": "7e2209633155823c88cf47d0ed7f813ccd918d8d561d64cdb58635a1160ea5d3",
+      "code_lines": 3452,
+      "doc_slots": [
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ],
+        [
+          831,
+          false,
+          "decl_doc"
+        ],
+        [
+          842,
+          false,
+          "decl_doc"
+        ],
+        [
+          868,
+          false,
+          "decl_doc"
+        ],
+        [
+          952,
+          false,
+          "decl_doc"
+        ],
+        [
+          966,
+          false,
+          "mod_doc"
+        ],
+        [
+          966,
+          false,
+          "decl_doc"
+        ],
+        [
+          1067,
+          false,
+          "decl_doc"
+        ],
+        [
+          1106,
+          false,
+          "decl_doc"
+        ],
+        [
+          1131,
+          false,
+          "mod_doc"
+        ],
+        [
+          1131,
+          false,
+          "decl_doc"
+        ],
+        [
+          1212,
+          false,
+          "decl_doc"
+        ],
+        [
+          1299,
+          false,
+          "decl_doc"
+        ],
+        [
+          1310,
+          false,
+          "decl_doc"
+        ],
+        [
+          1389,
+          false,
+          "decl_doc"
+        ],
+        [
+          1523,
+          false,
+          "mod_doc"
+        ],
+        [
+          1524,
+          false,
+          "decl_doc"
+        ],
+        [
+          2120,
+          false,
+          "decl_doc"
+        ],
+        [
+          2548,
+          false,
+          "mod_doc"
+        ],
+        [
+          2548,
+          false,
+          "decl_doc"
+        ],
+        [
+          2650,
+          false,
+          "decl_doc"
+        ],
+        [
+          2796,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/Sanity.lean": {
+      "code_sha256": "71a4ec5f42ad7fa98ffbaee01a5bf651370f366967b9b8a4a705f1839a752239",
+      "code_lines": 566,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "mod_doc"
+        ],
+        [
+          367,
+          false,
+          "mod_doc"
+        ],
+        [
+          459,
+          false,
+          "mod_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          503,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/SchwingerAnalysis.lean": {
+      "code_sha256": "b67550841c76a32332e878a0b374eada04808eabbbad9a88214f738a10ce0f25",
+      "code_lines": 2836,
+      "doc_slots": [
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "mod_doc"
+        ],
+        [
+          374,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ],
+        [
+          729,
+          false,
+          "decl_doc"
+        ],
+        [
+          865,
+          false,
+          "decl_doc"
+        ],
+        [
+          878,
+          false,
+          "decl_doc"
+        ],
+        [
+          884,
+          false,
+          "decl_doc"
+        ],
+        [
+          949,
+          false,
+          "decl_doc"
+        ],
+        [
+          959,
+          false,
+          "decl_doc"
+        ],
+        [
+          1035,
+          false,
+          "mod_doc"
+        ],
+        [
+          1035,
+          false,
+          "decl_doc"
+        ],
+        [
+          1037,
+          false,
+          "decl_doc"
+        ],
+        [
+          1092,
+          false,
+          "decl_doc"
+        ],
+        [
+          1136,
+          false,
+          "decl_doc"
+        ],
+        [
+          1319,
+          false,
+          "decl_doc"
+        ],
+        [
+          1395,
+          false,
+          "decl_doc"
+        ],
+        [
+          1541,
+          false,
+          "decl_doc"
+        ],
+        [
+          1578,
+          false,
+          "decl_doc"
+        ],
+        [
+          1675,
+          false,
+          "decl_doc"
+        ],
+        [
+          1686,
+          false,
+          "decl_doc"
+        ],
+        [
+          1809,
+          false,
+          "mod_doc"
+        ],
+        [
+          1829,
+          false,
+          "decl_doc"
+        ],
+        [
+          1890,
+          false,
+          "decl_doc"
+        ],
+        [
+          1906,
+          false,
+          "decl_doc"
+        ],
+        [
+          2119,
+          false,
+          "decl_doc"
+        ],
+        [
+          2122,
+          false,
+          "decl_doc"
+        ],
+        [
+          2139,
+          false,
+          "decl_doc"
+        ],
+        [
+          2209,
+          false,
+          "decl_doc"
+        ],
+        [
+          2264,
+          false,
+          "decl_doc"
+        ],
+        [
+          2309,
+          false,
+          "decl_doc"
+        ],
+        [
+          2380,
+          false,
+          "decl_doc"
+        ],
+        [
+          2392,
+          false,
+          "decl_doc"
+        ],
+        [
+          2403,
+          false,
+          "decl_doc"
+        ],
+        [
+          2475,
+          false,
+          "decl_doc"
+        ],
+        [
+          2614,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QuantumGaussianRounding/Verify.lean": {
+      "code_sha256": "3239324007c8d9dcb451d48e3d46291ef9a8dabab5ea3a52d2dc34d08740b130",
+      "code_lines": 726,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "05dc0d4d2a9c2bfb0983c5249edbfba756cc568017a7ec540591dae87d1cfbd5",
+    "lakefile.toml": "cb158529e2c27440450788bda1526c2e2a2fa5aebaf188271e9218d53d59346a"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "QuantumGaussianRounding.Sanity.neg_embedTwoQubit",
+      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_strict_optimal",
+      "QuantumGaussianRounding.Sanity.witness_strict_constants_largest",
+      "QuantumGaussianRounding.Sanity.neg_sdpObjective",
+      "QuantumGaussianRounding.Sanity.sanity_twoQubitKron",
+      "QuantumGaussianRounding.Sanity.neg_roundedState",
+      "QuantumGaussianRounding.Sanity.witness_edge_guarantee_strict",
+      "QuantumGaussianRounding.Sanity.sanity_blochMat",
+      "QuantumGaussianRounding.Sanity.neg_sdpOptimum",
+      "QuantumGaussianRounding.Sanity.sanity_special_functions_and_constants",
+      "QuantumGaussianRounding.Sanity.sanity_IsTwoQubitState",
+      "QuantumGaussianRounding.Sanity.neg_expectedEdgeValue",
+      "QuantumGaussianRounding.Sanity.neg_pochhammer",
+      "QuantumGaussianRounding.Sanity.witness_edge_guarantee_general",
+      "QuantumGaussianRounding.Sanity.neg_roundedSign",
+      "QuantumGaussianRounding.Sanity.neg_blochMat",
+      "QuantumGaussianRounding.Sanity.witness_parekh_thompson_conjectures_3_and_12",
+      "QuantumGaussianRounding.Sanity.neg_WeightedEdge",
+      "QuantumGaussianRounding.Sanity.sanity_IsTwoQubitProjector",
+      "QuantumGaussianRounding.Sanity.instantiation_conditional_rankTwo",
+      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_strict_feasible",
+      "QuantumGaussianRounding.Sanity.neg_IsTwoQubitState",
+      "QuantumGaussianRounding.Sanity.neg_roundedDir",
+      "QuantumGaussianRounding.Sanity.neg_twoQubitKron",
+      "QuantumGaussianRounding.Sanity.neg_hamiltonian",
+      "QuantumGaussianRounding.Sanity.instantiation_conditional_rankOne",
+      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_general_feasible",
+      "QuantumGaussianRounding.Sanity.sanity_pauli",
+      "QuantumGaussianRounding.Sanity.neg_unitNormalize",
+      "QuantumGaussianRounding.Sanity.neg_P3_proj",
+      "QuantumGaussianRounding.Sanity.neg_gaussX",
+      "QuantumGaussianRounding.Sanity.neg_P2_proj",
+      "QuantumGaussianRounding.Sanity.neg_B1",
+      "QuantumGaussianRounding.Sanity.witness_exists_gram_factor",
+      "QuantumGaussianRounding.Sanity.neg_pauli",
+      "QuantumGaussianRounding.Sanity.neg_expectedHamiltonianValue",
+      "QuantumGaussianRounding.Sanity.sanity_witness_projectors",
+      "QuantumGaussianRounding.Sanity.sanity_sdp_and_lambdaMax",
+      "QuantumGaussianRounding.Sanity.neg_boundB",
+      "QuantumGaussianRounding.Sanity.neg_IsStrictlyQuadratic",
+      "QuantumGaussianRounding.Sanity.neg_boundC",
+      "QuantumGaussianRounding.Sanity.instantiation_C14_strict_constants_largest",
+      "QuantumGaussianRounding.Sanity.neg_IsTwoQubitProjector",
+      "QuantumGaussianRounding.Sanity.sanity_IsStrictlyQuadratic",
+      "QuantumGaussianRounding.Sanity.sanity_multiQubit_embedding_and_states",
+      "QuantumGaussianRounding.Sanity.neg_B2",
+      "QuantumGaussianRounding.Sanity.neg_lambdaMax",
+      "QuantumGaussianRounding.Sanity.neg_singletVec",
+      "QuantumGaussianRounding.Sanity.neg_IsMultiQubitState",
+      "QuantumGaussianRounding.Sanity.sanity_gaussian_rounding_defs",
+      "QuantumGaussianRounding.Sanity.neg_fSeriesTerm",
+      "QuantumGaussianRounding.Sanity.neg_IsSDPFeasible",
+      "QuantumGaussianRounding.Sanity.neg_schmidtProj",
+      "QuantumGaussianRounding.Sanity.neg_stdGauss",
+      "QuantumGaussianRounding.Sanity.witness_exists_sdp_optimum",
+      "QuantumGaussianRounding.Sanity.instantiation_conditional_rankThree",
+      "QuantumGaussianRounding.Sanity.neg_gaussW",
+      "QuantumGaussianRounding.Sanity.neg_C1",
+      "QuantumGaussianRounding.Sanity.instantiation_C5_exists_gram_factor",
+      "QuantumGaussianRounding.Sanity.neg_productState",
+      "QuantumGaussianRounding.Sanity.neg_schmidtVec",
+      "QuantumGaussianRounding.Sanity.neg_cConst",
+      "QuantumGaussianRounding.Sanity.neg_B3",
+      "QuantumGaussianRounding.Sanity.witness_lambdaMax_le_sdpOptimum",
+      "QuantumGaussianRounding.Sanity.neg_fIso",
+      "QuantumGaussianRounding.Sanity.witness_hamiltonian_guarantee_general_optimal"
+    ],
+    "nonvacuous_witnesses": 11,
+    "positive_tests": 15,
+    "negative_tests": 39,
+    "errors": []
   }
 }

@@ -19,16 +19,37 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 # Formal Specification: Gaussian Rounding for Weighted Two-Qubit Projectors
 
 Frozen Palomar specification (`Challenge.lean`) defining the 40 public domain
-objects and all 17 compared theorems (`C1`–`C17`) establishing Conjectures 3 and
-12 of Ojas Parekh and Kevin Thompson (*Beating Random Assignment for
-Approximating Quantum 2-Local Hamiltonian Problems*, `arXiv:2012.12347v1`, pp. 9
-and 16; ESA 2021, `doi:10.4230/LIPIcs.ESA.2021.74`), exact numerical brackets
-for `B_1, C_1, B_2, B_3`, edgewise and global SDP rounding guarantees for both
-general and strictly quadratic two-qubit projectors, SDP compactness and
-attainment, quantum relaxation `λ_max(H) ≤ V`, attained sharpness of `C_1` (on
-feasible strictly quadratic inputs) and of `B_2, B_3` (uniformly across all
-optimal SDP solutions with `V = λ_max = 1`), maximality of `C_1, C_2, C_3`, and
-strict rank-1 feasible-input separation (`< 0.4983 < 0.4986 < C_1`).
+objects and stating all 17 compared theorems (`C1`–`C17`), after Ojas Parekh and
+Kevin Thompson (*Beating Random Assignment for Approximating Quantum 2-Local
+Hamiltonian Problems*, `arXiv:2012.12347v1`, pp. 9 and 16; ESA 2021,
+`doi:10.4230/LIPIcs.ESA.2021.74`). Edges have two distinct sites, nonnegative
+weights and two-qubit projectors, `V` is the Problem 7 optimum, and `L` is any
+Gram factor `L * Lᵀ = M` of the SDP point `(M, ρ)`.
+
+- `C1`, `C2`: numerical brackets for `B_1, C_1, B_2, B_3`, and attainment of the
+  infimum `C_1` on `[0, 1]`.
+- `C3`, `C4`: for every feasible `(M, ρ)`, every `L`, every edge `e` and every
+  `k ≥ 1` with `k ≤ rank P_e`, the expected value of `e` is at least
+  `B_k Re Tr(P_e ρ_e)`, and at least `C_k Re Tr(P_e ρ_e)` if `P_e` is strictly
+  quadratic (`B_k = C_k = 1` for `k ≥ 4`).
+- `C5`–`C7`: every real PSD `M` has a Gram factor; for every `n` and finite edge
+  list the optimum `V` is attained and `λ_max(H) ≤ V`.
+- `C8`–`C11`: if `k ≥ 1` and every edge has rank at least `k`, then for every `L`
+  the expected value of `H` is at least `B_k` times the objective at every
+  feasible point, hence at least `B_k V ≥ B_k λ_max(H)` at every optimal
+  solution; the same with `C_k` if every edge is strictly quadratic.
+- `C12`: Conjectures 3 and 12, with ratios `0.498, 0.653, 0.821` for
+  `k = 1, 2, 3` when every edge has rank at least `k`, at every optimal solution
+  and every `L`.
+- `C13`, `C14`: on a single strictly quadratic unit-weight edge on `n = 2` qubits
+  with a feasible input and `Re Tr(P_e ρ) > 0`, the rank-1 constant `C_1` is
+  attained, and for `k ∈ {1, 2, 3}` no `γ > C_k` holds for all rank-`k` edges.
+- `C15`, `C16`: on `n = 2` qubits, the single unit-weight strictly quadratic
+  edges `P_2` (rank 2) and `P_3` (rank 3) attain `B_2` and `B_3` at one selected
+  optimal solution, `ρ = P_2 / 2` and `ρ = P_3 / 3`, with `V = λ_max(H) = 1`.
+- `C17`: on `n = 2` qubits, the single unit-weight rank-1 edge `L(28/197)` with
+  the suboptimal feasible input `ρ = L(12/37)` has expected value below
+  `0.4983 Re Tr(P_e ρ)`, where `0.4983 < 0.4986 < C_1`.
 -/
 
 @[expose] public section
@@ -87,7 +108,8 @@ noncomputable def productState {n : ℕ} (θ : Fin n → Fin 3 → ℝ) :
     Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=
   fun x y => ∏ k : Fin n, blochMat (θ k) (x k) (y k)
 
-/-- A weighted two-qubit projector edge `e = (site1, site2)` on `n` qubits. -/
+/-- A weighted two-qubit projector edge `e = (site1, site2)` on `n` qubits: two distinct sites,
+    a nonnegative real weight, and a two-qubit orthogonal projector. -/
 structure WeightedEdge (n : ℕ) where
   site1 : Fin n
   site2 : Fin n
@@ -130,7 +152,7 @@ def IsSDPFeasible {n : ℕ} (edges : List (WeightedEdge n))
   (∀ (i : Fin n) (a b : Fin 3),
     M (some (i, a)) (some (i, b)) = if a = b then 1 else 0) ∧
   (∀ idx : Fin edges.length,
-    let e := edges[idx]
+    let e := edges[idx]'idx.isLt
     IsTwoQubitState (ρ idx) ∧
     (∀ a : Fin 3,
       M none (some (e.site1, a)) = (ρ idx * twoQubitKron (pauli a) 1).trace.re) ∧
@@ -143,7 +165,7 @@ def IsSDPFeasible {n : ℕ} (edges : List (WeightedEdge n))
 /-- SDP objective value `∑_e w_e Re Tr(P_e ρ_e)`. -/
 noncomputable def sdpObjective {n : ℕ} (edges : List (WeightedEdge n))
     (ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : ℝ :=
-  ∑ idx : Fin edges.length, (edges[idx]).weight * ((edges[idx]).proj * ρ idx).trace.re
+  ∑ idx : Fin edges.length, (edges[idx]'idx.isLt).weight * ((edges[idx]'idx.isLt).proj * ρ idx).trace.re
 
 /-- Optimal SDP value `V` of Problem 7. -/
 noncomputable def sdpOptimum {n : ℕ} (edges : List (WeightedEdge n)) : ℝ :=
@@ -298,21 +320,25 @@ theorem C1_attained_and_bounds :
 
 /-- `C3`: Edgewise general rounding lower bound for every `n`, every finite edge list `edges`,
     every feasible SDP solution `(M, ρ)`, every Gram factor `L` (`m` arbitrary) with `L * Lᵀ = M`,
-    every edge index `idx`, and every rank threshold `k ≥ 1` with `k ≤ (edges[idx]).proj.rank`
+    every edge index `idx`, and every rank threshold `k ≥ 1` with `k ≤ (edges[idx]).proj.rank`:
+    `boundB k * Re Tr(P_e ρ_e) ≤ expectedEdgeValue L e` for `e = edges[idx]`
     (covering `k ∈ {1, 2, 3}` and `k = 4`, where `boundB 4 = 1` and rank-4 projectors equal `I_4`;
     vacuous for `k ≥ 5`). -/
 theorem edge_guarantee_general {n m : ℕ} {edges : List (WeightedEdge n)}
     {M : Matrix (SDPIdx n) (SDPIdx n) ℝ}
     {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}
     (hfeas : IsSDPFeasible edges M ρ) {L : Matrix (SDPIdx n) (Fin m) ℝ} (hL : L * Lᵀ = M)
-    (idx : Fin edges.length) {k : ℕ} (hk : 1 ≤ k) (hrank : k ≤ (edges[idx]).proj.rank) :
-    boundB k * ((edges[idx]).proj * ρ idx).trace.re ≤ expectedEdgeValue L (edges[idx]) := by
+    (idx : Fin edges.length) {k : ℕ} (hk : 1 ≤ k) (hrank : k ≤ (edges[idx]'idx.isLt).proj.rank) :
+    boundB k * ((edges[idx]'idx.isLt).proj * ρ idx).trace.re ≤
+      expectedEdgeValue L (edges[idx]'idx.isLt) := by
   sorry
 
 /-- `C4`: Edgewise strictly quadratic rounding lower bound for every `n`, every finite edge list
     `edges`, every feasible SDP solution `(M, ρ)`, every Gram factor `L` (`m` arbitrary) with
     `L * Lᵀ = M`, every strictly quadratic edge `edges.get idx`, and every rank threshold `k ≥ 1`
-    with `k ≤ (edges.get idx).proj.rank` (covering `k ∈ {1, 2, 3}` and `k = 4`; vacuous for `k ≥ 5`). -/
+    with `k ≤ (edges.get idx).proj.rank`: `boundC k * Re Tr(P_e ρ_e) ≤ expectedEdgeValue L e` for
+    `e = edges.get idx` (covering `k ∈ {1, 2, 3}` and `k = 4`, where `boundC 4 = 1`; vacuous for
+    `k ≥ 5`). The other edges need not be strictly quadratic. -/
 theorem edge_guarantee_strict {n m : ℕ} {edges : List (WeightedEdge n)}
     {M : Matrix (SDPIdx n) (SDPIdx n) ℝ}
     {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}
@@ -322,8 +348,9 @@ theorem edge_guarantee_strict {n m : ℕ} {edges : List (WeightedEdge n)}
     boundC k * ((edges.get idx).proj * ρ idx).trace.re ≤ expectedEdgeValue L (edges.get idx) := by
   sorry
 
-/-- `C5`: Gram factorization existence: every real PSD matrix `M` indexed by `SDPIdx n` admits
-    a real matrix `L : Matrix (SDPIdx n) (Fin (1 + 3 * n)) ℝ` with `L * Lᵀ = M`. -/
+/-- `C5`: Gram factorization existence: for every `n`, every real PSD matrix `M` indexed by
+    `SDPIdx n` admits a real matrix `L : Matrix (SDPIdx n) (Fin (1 + 3 * n)) ℝ` with
+    `L * Lᵀ = M`. -/
 theorem exists_gram_factor {n : ℕ} {M : Matrix (SDPIdx n) (SDPIdx n) ℝ} (hM : M.PosSemidef) :
     ∃ L : Matrix (SDPIdx n) (Fin (1 + 3 * n)) ℝ, L * Lᵀ = M := by
   sorry
@@ -345,8 +372,10 @@ theorem lambdaMax_le_sdpOptimum {n : ℕ} (edges : List (WeightedEdge n)) :
     lambdaMax (hamiltonian edges) ≤ sdpOptimum edges := by
   sorry
 
-/-- `C8`: Global general expected Hamiltonian lower bound for every feasible SDP point `(M, ρ)`,
-    every Gram factor `L * Lᵀ = M`, and every threshold `k ≥ 1` with `∀ e ∈ edges, k ≤ e.proj.rank`. -/
+/-- `C8`: Global general expected Hamiltonian lower bound for every `n`, every finite edge list
+    `edges`, every feasible SDP point `(M, ρ)`, every Gram factor `L * Lᵀ = M`, and every threshold
+    `k ≥ 1` with `∀ e ∈ edges, k ≤ e.proj.rank`:
+    `boundB k * sdpObjective edges ρ ≤ 𝔼 Re Tr(H R)`. -/
 theorem hamiltonian_guarantee_general_feasible {n m : ℕ} {edges : List (WeightedEdge n)}
     {M : Matrix (SDPIdx n) (SDPIdx n) ℝ}
     {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}
@@ -355,8 +384,9 @@ theorem hamiltonian_guarantee_general_feasible {n m : ℕ} {edges : List (Weight
     boundB k * sdpObjective edges ρ ≤ expectedHamiltonianValue L edges := by
   sorry
 
-/-- `C9`: Global general expected Hamiltonian lower bound for every optimal SDP solution `(M, ρ)`
-    (`sdpObjective edges ρ = sdpOptimum edges`), every Gram factor `L * Lᵀ = M`, and every
+/-- `C9`: Global general expected Hamiltonian lower bound for every `n`, every finite edge list
+    `edges`, every optimal SDP solution `(M, ρ)` (feasible with
+    `sdpObjective edges ρ = sdpOptimum edges`), every Gram factor `L * Lᵀ = M`, and every
     threshold `k ≥ 1` with `∀ e ∈ edges, k ≤ e.proj.rank`:
     `boundB k * λ_max(H) ≤ boundB k * V ≤ 𝔼 Re Tr(H R)`. -/
 theorem hamiltonian_guarantee_general_optimal {n m : ℕ} {edges : List (WeightedEdge n)}
@@ -369,9 +399,11 @@ theorem hamiltonian_guarantee_general_optimal {n m : ℕ} {edges : List (Weighte
     boundB k * sdpOptimum edges ≤ expectedHamiltonianValue L edges := by
   sorry
 
-/-- `C10`: Global strictly quadratic expected Hamiltonian lower bound for every feasible SDP point
-    `(M, ρ)`, every Gram factor `L * Lᵀ = M`, and every threshold `k ≥ 1` with
-    `∀ e ∈ edges, k ≤ e.proj.rank` and `∀ e ∈ edges, IsStrictlyQuadratic e.proj`. -/
+/-- `C10`: Global strictly quadratic expected Hamiltonian lower bound for every `n`, every finite
+    edge list `edges`, every feasible SDP point `(M, ρ)`, every Gram factor `L * Lᵀ = M`, and every
+    threshold `k ≥ 1` with `∀ e ∈ edges, k ≤ e.proj.rank` and
+    `∀ e ∈ edges, IsStrictlyQuadratic e.proj`:
+    `boundC k * sdpObjective edges ρ ≤ 𝔼 Re Tr(H R)`. -/
 theorem hamiltonian_guarantee_strict_feasible {n m : ℕ} {edges : List (WeightedEdge n)}
     {M : Matrix (SDPIdx n) (SDPIdx n) ℝ}
     {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}
@@ -381,8 +413,9 @@ theorem hamiltonian_guarantee_strict_feasible {n m : ℕ} {edges : List (Weighte
     boundC k * sdpObjective edges ρ ≤ expectedHamiltonianValue L edges := by
   sorry
 
-/-- `C11`: Global strictly quadratic expected Hamiltonian lower bound for every optimal SDP
-    solution `(M, ρ)` (`sdpObjective edges ρ = sdpOptimum edges`), every Gram factor `L * Lᵀ = M`,
+/-- `C11`: Global strictly quadratic expected Hamiltonian lower bound for every `n`, every finite
+    edge list `edges`, every optimal SDP solution `(M, ρ)` (feasible with
+    `sdpObjective edges ρ = sdpOptimum edges`), every Gram factor `L * Lᵀ = M`,
     and every threshold `k ≥ 1` with `∀ e ∈ edges, k ≤ e.proj.rank` and
     `∀ e ∈ edges, IsStrictlyQuadratic e.proj`:
     `boundC k * λ_max(H) ≤ boundC k * V ≤ 𝔼 Re Tr(H R)`. -/
@@ -398,10 +431,12 @@ theorem hamiltonian_guarantee_strict_optimal {n m : ℕ} {edges : List (Weighted
   sorry
 
 /-- `C12`: Parekh and Thompson Conjectures 3 and 12 (`arXiv:2012.12347v1`, pp. 9 and 16):
-    for every `n`, every weighted two-qubit projector Hamiltonian `H` with minimum projector rank
-    `k ∈ {1, 2, 3}`, every optimal SDP solution `(M, ρ)` of Problem 7, and every Gram factor
-    `L * Lᵀ = M`, Algorithm 9 achieves expected value at least `0.498 V ≥ 0.498 λ_max(H)` (`k = 1`),
-    `0.653 V ≥ 0.653 λ_max(H)` (`k = 2`), and `0.821 V ≥ 0.821 λ_max(H)` (`k = 3`). -/
+    for every `n`, every weighted two-qubit projector Hamiltonian `H` given by a finite edge list,
+    every `k ∈ {1, 2, 3}` such that every edge projector has rank at least `k`, every optimal SDP
+    solution `(M, ρ)` of Problem 7 (feasible with `sdpObjective edges ρ = sdpOptimum edges`), and
+    every Gram factor `L * Lᵀ = M`, Algorithm 9 achieves expected value at least
+    `0.498 V ≥ 0.498 λ_max(H)` (`k = 1`), `0.653 V ≥ 0.653 λ_max(H)` (`k = 2`), and
+    `0.821 V ≥ 0.821 λ_max(H)` (`k = 3`). -/
 theorem parekh_thompson_conjectures_3_and_12 {n m : ℕ} (edges : List (WeightedEdge n))
     {M : Matrix (SDPIdx n) (SDPIdx n) ℝ}
     {ρ : Fin edges.length → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}
@@ -419,8 +454,8 @@ theorem parekh_thompson_conjectures_3_and_12 {n m : ℕ} (edges : List (Weighted
 
 /-- `C13`: Attained sharpness of `C_1` for strictly quadratic feasible-solution edge rounding:
     there exist a strictly quadratic rank-1 unit-weight edge `e` on `n = 2` qubits, a feasible
-    SDP solution `(M, ρ)`, and a Gram factor `L * Lᵀ = M` with `0 < d_e` and
-    `expectedEdgeValue L e = C_1 * d_e`. -/
+    SDP solution `(M, ρ)` for the single-edge list `[e]`, and a Gram factor `L * Lᵀ = M` with
+    `0 < d_e` and `expectedEdgeValue L e = C_1 * d_e`, where `d_e = Re Tr(P_e ρ)`. -/
 theorem strict_rankOne_sharp :
     ∃ (e : WeightedEdge 2) (M : Matrix (SDPIdx 2) (SDPIdx 2) ℝ)
       (L : Matrix (SDPIdx 2) (Fin 7) ℝ) (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),
@@ -433,7 +468,8 @@ theorem strict_rankOne_sharp :
 /-- `C14`: Maximality of `C_1, C_2 = B_2, C_3 = B_3` for the strictly quadratic feasible-solution
     edge inequality: for each `k ∈ {1, 2, 3}` and every real `γ > boundC k`, there exist a
     strictly quadratic rank-`k` unit-weight edge `e` on `n = 2` qubits, a feasible SDP solution
-    `(M, ρ)`, and a Gram factor `L * Lᵀ = M` with `0 < d_e` and `expectedEdgeValue L e < γ * d_e`. -/
+    `(M, ρ)` for the single-edge list `[e]`, and a Gram factor `L * Lᵀ = M` with `0 < d_e` and
+    `expectedEdgeValue L e < γ * d_e`, where `d_e = Re Tr(P_e ρ)`. -/
 theorem strict_constants_largest {k : ℕ} (hk : k = 1 ∨ k = 2 ∨ k = 3)
     {γ : ℝ} (hγ : boundC k < γ) :
     ∃ (e : WeightedEdge 2) (M : Matrix (SDPIdx 2) (SDPIdx 2) ℝ)
@@ -479,8 +515,9 @@ theorem optimal_sharpness_rankThree :
   sorry
 
 /-- `C17`: Rank-1 feasible-solution edge separation: on `n = 2` qubits with a single unit-weight
-    rank-1 edge `e.proj = schmidtProj (28/197)` and suboptimal feasible SDP input
-    `ρ = schmidtProj (12/37)`, `(e.proj * ρ).trace.re = 7225 / 7289` and
+    rank-1 edge `e.proj = schmidtProj (28/197)`, suboptimal feasible SDP input
+    `ρ = schmidtProj (12/37)`, and a Gram factor `L * Lᵀ = M`,
+    `(e.proj * ρ).trace.re = 7225 / 7289` and
     `expectedEdgeValue L e < (4983 / 10000) * (e.proj * ρ).trace.re` (strictly below `C_1 > 0.4986`,
     making no sharpness claim for rank 1 at an SDP optimum). -/
 theorem rankOne_strict_separation :
