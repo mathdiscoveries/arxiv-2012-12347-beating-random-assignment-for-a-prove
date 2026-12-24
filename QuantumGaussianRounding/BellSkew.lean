@@ -275,7 +275,8 @@ lemma twoQubit_pauli_expansion (H : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
   rw [hsum_b]
   ring
 
-/-- Trace inner product of two two-qubit matrices via their Pauli coordinates. -/
+/-- Bilinear trace pairing `Tr(P ρ)` (no conjugate transpose) of two complex two-qubit matrices via
+    their Pauli coordinates. -/
 lemma twoQubit_trace_pauli_expansion (P ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :
     (4 : ℂ) * (P * ρ).trace =
       P.trace * ρ.trace +

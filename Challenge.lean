@@ -32,8 +32,8 @@ Gram factor `L * Lᵀ = M` of the SDP point `(M, ρ)`.
   `k ≥ 1` with `k ≤ rank P_e`, the expected value of `e` is at least
   `B_k Re Tr(P_e ρ_e)`, and at least `C_k Re Tr(P_e ρ_e)` if `P_e` is strictly
   quadratic (`B_k = C_k = 1` for `k ≥ 4`).
-- `C5`–`C7`: every real PSD `M` has a Gram factor; for every `n` and finite edge
-  list the optimum `V` is attained and `λ_max(H) ≤ V`.
+- `C5`–`C7`: for every `n`, every real PSD `M` indexed by `SDPIdx n` has a Gram factor,
+  and for every finite edge list the optimum `V` is attained and `λ_max(H) ≤ V`.
 - `C8`–`C11`: if `k ≥ 1` and every edge has rank at least `k`, then for every `L`
   the expected value of `H` is at least `B_k` times the objective at every
   feasible point, hence at least `B_k V ≥ B_k λ_max(H)` at every optimal
@@ -103,7 +103,7 @@ def embedTwoQubit {n : ℕ} (i j : Fin n)
       P (x i, x j) (y i, y j)
     else 0
 
-/-- Multi-qubit product state `⨂_{k=1}^n (I + θ_k · σ) / 2`. -/
+/-- Multi-qubit product operator `⨂_{k=1}^n (I + θ_k · σ) / 2`, a state when every `‖θ_k‖₂ ≤ 1`. -/
 noncomputable def productState {n : ℕ} (θ : Fin n → Fin 3 → ℝ) :
     Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=
   fun x y => ∏ k : Fin n, blochMat (θ k) (x k) (y k)

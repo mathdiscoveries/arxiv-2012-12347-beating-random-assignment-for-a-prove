@@ -22,13 +22,15 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Rank-One Rounding Bounds, Exact Degree-24 Interval Certificate, and Separation Witness
+# Rank-One Rounding Bounds, Exact Integer Interval Certificate, and Separation Witness
 
 Implements Section 3 and the rank-one separation analysis of Section 6 in pure-kernel Lean 4:
 - Bell-row sign algebra (`otherBellRow`) and small-mass gap bounds (`p_s ≤ 1/2`).
 - Skew norm cubic bound Eq `(5)` and smaller-mass linear bound `M(T) = 1/6 - 0.216 T`.
-- Strengthened Jensen inequality Eq `(6)` directly yielding the degree-24 polynomial lower bound.
-- Pure-`Nat` degree-24, 19-interval certificate proving Eq `(7)` on `(0, 1/4]`, `G(T) > 0.025`
+- Strengthened Jensen inequality Eq `(6)`, which gives a lower bound for each truncation length. The
+  certificate uses two degree-24 sums in `w²`, multiplied by `w` and `w³`.
+- Exact integer certificate with 19 intervals and degree-24 Horner sums in the squared arguments
+  proving Eq `(7)` on `(0, 1/4]`, `G(T) > 0.025`
   on `[1/4, 1/2]`, and `0.4986 < C_1 ≤ 1/2`.
 - General rank-1 PSD guarantee `R_* - B_1 ρ ≥ 0` for every diagonal-correlation two-qubit state
   `ρ`, and the strictly quadratic rank-1 bound `C_1 p_s ≤ Q_s` on every Bell row of every valid
@@ -254,8 +256,8 @@ lemma small_mass_gap_lower {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3, |t k| ≤ 1)
   unfold B1
   constructor <;> nlinarith
 
-/-- Skew norm bound Eq `(5)`: for `0 ≤ r, l ≤ 1`, `|B1 - h(s)| ≤ 0.074 - 0.042 s`,
-    `‖L‖ ≤ 0.074 ‖A‖ - 0.168 ‖A‖³ ≤ 0.037`, and monotone comparison against `R_cub((1-T)y)`. -/
+/-- For `0 ≤ s ≤ 1`, `|B1 - h(s)| ≤ 0.074 - 0.042 s`. This is the first step of Eq `(5)`:
+    `skew_norm_eq5` applies it at `s = r²` and `s = l²`. -/
 lemma abs_B1_sub_hIntegral_le {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     |B1 - hIntegral s| ≤ 74 / 1000 - (42 / 1000 : ℝ) * s := by
   have htan := hIntegral_ge_tangent_zero hs0 hs1
@@ -293,7 +295,9 @@ lemma skew_norm_eq5 {r l : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hl0 : 0 ≤ l) 
   have hle : (r + l) / 4 ≤ 1 / 2 := by linarith
   linarith
 
-/-- Cubic upper bound `‖L‖² ≤ z * (a₀ - b₁ z)²` for `‖A‖ ≤ √z` with `z = (1-T)y`. -/
+/-- Under the cubic norm estimate of Eq `(5)` and `‖A‖² ≤ z`, `‖L‖² ≤ z (0.074 - 0.168 z)²` when
+    `z ≤ 1/10`, and `‖L‖² ≤ z (0.074)²` without that restriction. The rank-one proof takes
+    `z = (1 - T) y`. -/
 lemma skew_norm_sq_le_Rcub {nrmA nrmL z : ℝ} (hL0 : 0 ≤ nrmL) (hA0 : 0 ≤ nrmA)
     (h5 : nrmL ≤ (74 / 1000 : ℝ) * nrmA - (168 / 1000 : ℝ) * nrmA ^ 3)
     (hz0 : 0 ≤ z) (hA_le : nrmA ^ 2 ≤ z) :
@@ -710,7 +714,8 @@ lemma poch2_cast (a2 n : ℕ) :
       pow_succ, ← ih]
     ring
 
-/-- Degree-24 polynomial lower bound for `J(w)` matching the exact certificate coefficients. -/
+/-- The `N`-term lower polynomial for `J(w)` in Eq `(6)`. At `N = 25`, the value the certificate uses,
+    its two sums in `w²` have degree 24 and the full polynomial has degree 51 in `w`. -/
 noncomputable def JPolyExact (N : ℕ) (w : ℝ) : ℝ :=
   cConst * ∑ n ∈ Finset.range N,
     (pochhammer (9 / 2 : ℝ) n / (Nat.factorial n : ℝ)) *
@@ -1140,7 +1145,7 @@ lemma strengthened_jensen_eq6 (N : ℕ) {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3,
   dsimp only [x, w, y, T, p] at hmain ⊢
   linarith
 
-/-! ## Pure-`Nat` Degree-24, 19-Interval Certificate for Eq `(7)` and `C_1 > 0.4986` -/
+/-! ## Exact Integer Certificate for Eq `(7)` and `C_1 > 0.4986`: 19 Intervals, Degree-24 Horner Sums in the Squared Arguments -/
 
 def certScale : ℕ := 10 ^ 10
 def certDeg : ℕ := 24
@@ -1428,7 +1433,8 @@ lemma pow_ge_tangent_nonneg {k : ℕ} (hk : 1 ≤ k) {u v : ℝ} (hu : 0 ≤ u) 
       rw [← h2]; exact sub_nonpos.mpr (mul_le_mul_of_nonneg_right h1 (pow_nonneg hv _))
   linarith
 
-/-- Degree-24 certificate polynomial `fPolyLo` minorizing `fIso`, and `Gtilde`, `GtildeDeriv`. -/
+/-- `fPolyLo` is `x` times a degree-24 polynomial in `x²` and minorizes `fIso` on `[0, 1]`
+    (`fPolyLo_le_fIso`). The next definitions are `Gtilde` and `GtildeDeriv`. -/
 noncomputable def fPolyLo (x : ℝ) : ℝ :=
   x * ∑ n ∈ Finset.range (certDeg + 1), ((cfNat n : ℝ) / (certScale : ℝ)) * x ^ (2 * n)
 
@@ -2223,7 +2229,8 @@ lemma rankOne_general_bell_psd {a b t : Fin 3 → ℝ}
       abs_of_nonneg (by linarith : 0 ≤ r / 4), abs_of_nonneg (by linarith : 0 ≤ l / 4),
       abs_sub_comm hr B1, abs_sub_comm hl B1]
     dsimp only [hr, hl]; rw [← hr2, ← hl2]; ring
-  -- Bound `r ≤ 1` and `l ≤ 1` via `bell_psd_area_and_pfaffian_nonneg` with `M2 = 1/4`
+  -- Use `bell_psd_area_and_pfaffian_nonneg` with `M2 = 1/4` for `(r + l)/4 ≤ 1/2`, then
+  -- `bell_psd_xy_normSq_le` for `r ≤ 1` and `l ≤ 1`
   have hpair_14 : ∀ i j : Fin 4, i ≠ j → p i * p j ≤ 1 / 4 := fun i j hij => by
     have hsum2 : p i + p j ≤ 1 := by
       rw [← hp_sum1]

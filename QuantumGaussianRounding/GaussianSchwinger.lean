@@ -20,14 +20,15 @@ public import QuantumGaussianRounding.BellSkew
 public import QuantumGaussianRounding.SchwingerAnalysis
 
 /-!
-# Gaussian Rounding Reduction, Local `SO(3) → SU(2)` Diagonalization, and Schwinger Identities
+# Gaussian Rounding Reduction, Local Unitary Implementation of `SO(3)` Rotations, and Schwinger Identities
 
 Proves the complete Section 1 bridge connecting the multi-qubit Gaussian rounding
 algorithm (`expectedEdgeValue`, `expectedHamiltonianValue` in `Defs.lean`) to the
 exact Schwinger formulas `(1)` in Bell coordinates:
 
 1. Multi-qubit trace reduction `Tr(P_e^{(i,j)} R) = Tr(P_e (R_i ⊗ R_j))`.
-2. Explicit ZYZ Euler lift `SO(3) → SU(2)` and real `3 × 3` signed SVD
+2. Explicit ZYZ Euler construction of a single-qubit unitary implementing each `SO(3)` rotation,
+   and real `3 × 3` signed SVD
    `Uᵀ T V = diag(t)` with `U, V ∈ SO(3)`, preserving state positivity,
    projector rank, strict quadraticity, and trace pairings.
 3. Orthogonal invariance of `stdGauss m`, factorization invariance across any
@@ -188,7 +189,7 @@ lemma embedTwoQubit_mul_productState_trace {n : ℕ} {i j : Fin n} (hij : i ≠ 
     refine Fintype.sum_equiv e _ _ fun y => ?_
     rw [e.symm_apply_apply, e.symm_apply_apply]
 
-/-! ## 2. `SO(3) → SU(2)` ZYZ Euler Lift and Real `3 × 3` Signed SVD -/
+/-! ## 2. Unitary ZYZ Euler Implementation of `SO(3)` Rotations and Real `3 × 3` Signed SVD -/
 
 /-- Proper orthogonal `3 × 3` real matrices `SO(3)`. -/
 def IsSO3 (R : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
@@ -336,7 +337,7 @@ lemma so3_euler_zyz {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : IsSO3 R) :
     _ = P * Q := by rw [hQ_def, Matrix.mul_assoc]
     _ = so3AxisRot 2 α * so3AxisRot 1 β * so3AxisRot 2 γ := by rw [hP_def, hQ_eq]
 
-/-- Every `R ∈ SO(3)` lifts to a single-qubit unitary `U ∈ SU(2)` implementing
+/-- Every `R ∈ SO(3)` admits a single-qubit unitary `U` implementing
     the adjoint Pauli action `U σ_b Uᴴ = ∑_c R_{cb} σ_c` and `Uᴴ σ_c U = ∑_b R_{cb} σ_b`. -/
 lemma exists_su2_of_so3 {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : IsSO3 R) :
     ∃ U : Matrix (Fin 2) (Fin 2) ℂ,
@@ -4096,7 +4097,8 @@ lemma quad_gauss6_eq_qIntegral {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3, |t k| �
 
 /-- Master Section 1 theorem: for ANY SDP-feasible `(M, ρ)` on `edges`, ANY Gram factorization
     `L : Matrix (SDPIdx n) (Fin m) ℝ` with `L * Lᵀ = M`, and ANY edge `idx : Fin edges.length`,
-    there exist local `SO(3) → SU(2)` unitaries `W = U_q ⊗ V_q` and diagonal correlations
+    there exist a two-qubit unitary `W` (constructed as `U_q ⊗ V_q` in the proof), vectors
+    `a', b' : Fin 3 → ℝ` and diagonal correlations
     `t : Fin 3 → ℝ` (`|t_k| ≤ 1`) such that:
     - `W` preserves state, projector, rank, strict quadraticity, and trace pairing;
     - `Wᴴ ρ_e W = pauliState a' b' (Matrix.diagonal t)`;
@@ -4137,7 +4139,7 @@ theorem expectedEdgeValue_eq_rotated_schwinger {n m : ℕ} {edges : List (Weight
     · exact (hMa k).symm
     · exact (hMb k).symm
     · exact (hMT k l).symm
-  -- Signed SVD `Uᵀ * T * V = diag(t)` with `U, V ∈ SO(3)`, lifted to `Uq, Vq ∈ SU(2)`
+  -- Signed SVD `Uᵀ * T * V = diag(t)` with `U, V ∈ SO(3)`, implemented by single-qubit unitaries `Uq, Vq`
   obtain ⟨U, V, t, hU, hV, hUTV⟩ := exists_signed_svd_fin3 T
   obtain ⟨Uq, hUq, hU_fwd, hU_bwd⟩ := exists_su2_of_so3 hU
   obtain ⟨Vq, hVq, hV_fwd, hV_bwd⟩ := exists_su2_of_so3 hV

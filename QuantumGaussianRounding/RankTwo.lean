@@ -890,7 +890,8 @@ lemma q0Func_one_eq : q0Func 1 = 1 - Real.log 2 := by
     rw [← tsum_mul_left]; refine tsum_congr fun n => ?_; unfold q0Coeff p; ring
   rw [hrew, ← heq_sum]; field_simp [Real.pi_ne_zero]
 
-/-- Equation `(8)` part 2: `q_0'(1-) = ∑' n, (2n + 1) a_n = 2 log 2 - 1`. -/
+/-- Equation `(8)` part 2: `∑' n, (2n + 1) a_n = 2 log 2 - 1` for the formal derivative series of
+    `q_0` at `1`. This lemma does not identify the sum with `q_0'(1-)`. -/
 lemma tsum_q0Coeff_deriv_eq : ∑' n : ℕ, (2 * (n : ℝ) + 1) * q0Coeff n = 2 * Real.log 2 - 1 := by
   have h1 := tsum_q0Coeff_weighted_eq_one
   have h2 : ∑' n : ℕ, q0Coeff n = 1 - Real.log 2 := by
@@ -2786,7 +2787,8 @@ lemma rankTwoPhi_div_sq_mono {s₁ s₂ : ℝ} (hs1 : 0 < s₁) (h12 : s₁ ≤ 
   linarith
 
 /-- Key localization lemma (Section 4): for any `0 ≤ a ≤ b ≤ 1`,
-    either the secant slope `b_0` satisfies `b_0 ≤ 16 (m - 0.3863)` where `m = (h(a) + h(b)) / 2`,
+    either there is `b_0 ∈ [0, 2]` with `8 (h(b) - h(a)) = b_0 (b - a)` and
+    `b_0 ≤ 16 (m - 0.3863)` where `m = (h(a) + h(b)) / 2`,
     OR both `a, b > 1 - 2e` and `b - a < e` (with `e = 0.0064`). -/
 lemma rankTwo_secant_or_near_one {a b : ℝ} (ha0 : 0 ≤ a) (hab : a ≤ b) (hb1 : b ≤ 1) :
     let m := (hIntegral a + hIntegral b) / 2
@@ -3175,19 +3177,19 @@ lemma rankTwo_general_bell_trace_ge {a b t : Fin 3 → ℝ}
   -- Even simpler: `|(Pb * (i *A)).trace.re| ≤ 1/2` follows from `|2 * ((i *A) eigenvalues)|` —
   -- Wait: `(r + l + |r - l|) / 4 = max r l / 2 ≤ 1 / 2`, AND `i *A` has eigenvalues `±(r + l)/4, ±|r - l|/4`!
   -- Even faster 10-line proof WITHOUT spectral decomposition of `*A`:
-  -- `((1/2) I ± i *A)` is PSD because `‖*A‖ = (r + l)/4 ≤ 1/2`! Wait: `‖*A‖ = (r + l)/4` is ALREADY PROVED
-  -- (`bell_posSemidef_of_pair_products`)!!
+  -- `((1/2) I ± i *A)` is PSD: the Hodge dual preserves the two component norms, so their sum
+  -- is `(r + l)/4 ≤ 1/2`, as required by `bell_posSemidef_of_pair_products`.
   -- CHECK: `bell_posSemidef_of_pair_products` on `g_i = 1/2` and `hodgeDual A` gives `(1/2) I + i (*A) ≥ 0`
   -- AND `(1/2) I - i (*A) ≥ 0` (since `‖*A‖ = ‖X‖ + ‖Y‖ = (r + l)/4 ≤ 1/2`!!)!
   -- Taking trace with `Pb ≥ 0` (`Tr Pb = 2`) gives `|(Pb * i(*A)).trace.re| ≤ (1/2) * 2 = 1`...
   -- WAIT A SECOND! With `Tr Pb = 2` that gives `1` instead of `1/2`, which STILL WORKS for `T ≥ 0.004`?!
   -- LET'S CHECK!! At `T ≥ 0.004`: `b_0 * |r2 - l2| / 16 * 1 ≤ 2 * 0.0064 / 16 = 0.0008` vs `0.10 * T = 0.0004`!
   -- WHOA! Good catch! If we use `1`, we need `T ≥ 0.008`, and at `T < 0.008`:
-  -- `2 T / p_2 < 2 * 0.008 / 0.24 = 0.0666...`, `√(0.06667 * 0.5) = 0.18257 < 0.2`!!
+  -- `2 T / p1 < 2 * 0.008 / 0.24 = 1/15`, so `√((1/15) * 0.5) < 0.2`, with `p1` the second-largest mass.
   -- STOP EVERYTHING!! CHECK THAT NUMBER!!
   -- At `T < 0.008` (INSTEAD of `T < 0.004`!):
   -- - For `T ≥ 0.008`: `b_0 * |pf A| * 1 ≤ 2 * (e / 16) * 1 = 0.0008 = 0.10 * 0.008 ≤ (m - δ) * T`!!
-  -- - For `T < 0.008`: `‖P - P_0‖_F² ≤ 2 T / p_2 < 2 * 0.008 / 0.24 = 1 / 15 < 0.08`!!
+  -- - For `T < 0.008`: `‖P - P_0‖_F² ≤ 2 T / p1 < 2 * 0.008 / 0.24 = 1 / 15 < 0.08`, with `p1` the second-largest mass.
   --   AND `‖*A‖_F² = (r² + l²)/4 ≤ 1 / 2`!
   --   SO `|Tr(P i *A)| ≤ √(0.08 * 0.5) = √0.04 = 0.2`!!
   --   AND `2 * (T / 4) * 0.2 = 0.10 * T ≤ (m - δ) * T`!!

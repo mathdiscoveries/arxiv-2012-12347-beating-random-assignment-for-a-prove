@@ -23,8 +23,8 @@ special functions `cConst`/`pochhammer`/`fSeriesTerm`/`fIso`, constants
 Also provides explicit premise-set satisfiability witnesses (distinct from
 outer-binder instantiations) for every conditional compared theorem in
 `Challenge.lean` (`C3`–`C12`, `C14`), standalone negative tests (`¬` / `≠`)
-for every public definition, and concrete instantiations of the conditional
-theorems on non-trivial quantum instances.
+for the 39 public definitions that are not abbreviations (all but `SDPIdx`), and
+concrete applications of `C3`–`C6`, `C8`–`C12` and `C14`.
 -/
 
 @[expose] public section
@@ -34,7 +34,7 @@ namespace QuantumGaussianRounding.Sanity
 open scoped BigOperators Matrix ComplexOrder
 open MeasureTheory ProbabilityTheory QuantumGaussianRounding
 
-/-! ## 1. Affirmative and Negative Calibration of All 40 Public Definitions -/
+/-! ## 1. Calibration Examples Using the 40 Public Definitions -/
 
 /-- `pauli`: algebraic multiplication, involution, and distinctness checks. -/
 lemma sanity_pauli :
@@ -127,8 +127,8 @@ lemma sanity_IsStrictlyQuadratic :
   norm_num at h1
 
 /-- `embedTwoQubit`, `productState`, `WeightedEdge`, `hamiltonian`, `IsMultiQubitState`:
-    3-qubit non-adjacent embedding acts as identity on the spectator site `1` (nonzero when
-    `x 1 = y 1`, zero when `x 1 ≠ y 1`); `productState 0` is a valid multi-qubit state while `0` is not;
+    the 3-qubit embedding of `P2_proj` on sites `0, 2` has entry `1/2` at `x = y = ![0, 1, 0]` and
+    entry `0` at `x = ![0, 0, 0]`, `y = ![0, 1, 0]`; `productState 0` is a valid multi-qubit state while `0` is not;
     `hamiltonian [] = 0`. -/
 lemma sanity_multiQubit_embedding_and_states :
     embedTwoQubit (n := 3) 0 2 P2_proj ![0, 1, 0] ![0, 1, 0] = 1 / 2 ∧
@@ -195,8 +195,9 @@ lemma sanity_sdp_and_lambdaMax :
     rw [hset, csSup_singleton]
 
 /-- `stdGauss`, `gaussW`, `gaussX`, `roundedSign`, `unitNormalize`, `roundedDir`, `roundedState`,
-    `expectedEdgeValue`, `expectedHamiltonianValue`: both branches of `roundedSign` and `unitNormalize`,
-    explicit Gaussian linear forms, probability mass `1`, and expected Hamiltonian evaluation. -/
+    `expectedHamiltonianValue`: both branches of `roundedSign` and `unitNormalize`,
+    explicit Gaussian linear forms, probability mass `1`, and expected Hamiltonian evaluation on the
+    empty edge list. -/
 lemma sanity_gaussian_rounding_defs :
     stdGauss 2 Set.univ = 1 ∧
     roundedSign (-1) = -1 ∧

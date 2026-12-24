@@ -24,9 +24,10 @@ import Mathlib.Tactic.Ring
 # Sharp Rank-Three Rounding Bound `B_3 = (3 + 3 f(1/3)) / 4`
 
 Implements Section 5 of the proof in pure-kernel Lean 4:
-- Diagonal bound `Q_s ≤ (1 - B_3) + 0.39 p_s` via Eq `(11)` across all sign patterns
-  (`S < 0`, all nonnegative, two negative, and one negative with `a ≤ S`, `a > S ∧ d' < S`,
-  `a > S ∧ d' ≥ S`).
+- Diagonal bound `Q_s ≤ (1 - B_3) + 0.39 p_s` for `|t_k| ≤ 1` and nonnegative Bell masses. With
+  `S = 1 - 4 p_s`, it uses Eq `(11)` for `0 ≤ S ≤ 1` (all coordinates nonnegative, two negative, and
+  one negative with `a ≤ S`, `a > S ∧ d' < S`, `a > S ∧ d' ≥ S`) and a separate positive-part
+  estimate for `S < 0`.
 - Complementary-scaled skew operator norm bound Eq `(10)`:
   `‖D^{-1/2} (B_3 A - A_*) D^{-1/2}‖ ≤ B_3 - 0.39`.
 - Radial continuity of `qIntegral` and `hIntegral` lifting interior PSD (`p_i > 0`) to
@@ -780,7 +781,8 @@ lemma rankThree_eq11 {u : Fin 3 → ℝ} (hu : ∀ k : Fin 3, |u k| ≤ 1)
     (by rwa [hsum_u]) (by rwa [hsum_u])
   rwa [hsum_u, hsum_q] at hu'
 
-/-- First half of Equation `(10)`: for every Bell row `s : Fin 4` and `|t_k| ≤ 1`,
+/-- First half of Equation `(10)`: for every `t` with `|t_k| ≤ 1` and all Bell masses nonnegative, and
+    for every Bell row `s : Fin 4`,
     `Q_s ≤ (1 - B_3) + 0.39 * p_s`. -/
 lemma rankThree_diag_bound {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3, |t k| ≤ 1)
     (hp_nn : ∀ s : Fin 4, 0 ≤ (1 + ∑ k : Fin 3, bellSign s k * t k) / 4) (s : Fin 4) :

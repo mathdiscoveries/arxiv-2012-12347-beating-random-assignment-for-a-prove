@@ -32,12 +32,12 @@ Proves in pure-kernel Lean 4:
 - Pochhammer ratios `(1/2)_j / (5/2)_j = 3 / ((2j+1)(2j+3))` and exact Beta(1/2, 2)
   moments of `betaDensity`.
 - Machin's formula `π = 16 arctan(1/5) - 4 arctan(1/239)` with 13-digit exact rational
-  bounds on `π`, and 10-term `atanh(1/3)` bounds giving `0.6534264097 < B_2 < 0.6534264098`.
+  bounds on `π`, and 11-term `atanh(1/3)` bounds giving `0.6534264097 < B_2 < 0.6534264098`.
 - Exact closed-form evaluation of `hIntegral s` in terms of `arcsin(√s)` and `√(1 - s)`,
   giving `h(0) = 4/(3π)`, `h(1) = 1/2`, and the universal negative binomial series
   `∑ ((a)_j / j!) x^j = (1 - x)^{-a}` for all `a > 0, 0 ≤ x < 1`.
-- Convergent positive power series `h(s) = (4/(3π)) ∑' j, isoCoeff j * s^j`,
-  exact identity `fIso x = (2/3) x hIntegral (x^2)`, `f(1) = 1/3`,
+- Convergent positive power series `h(s) = (4/(3π)) ∑' j, isoCoeff j * s^j` for `0 ≤ s ≤ 1`,
+  exact identity `fIso x = (2/3) x hIntegral (x^2)` for `0 ≤ x ≤ 1`, `f(1) = 1/3`,
   exact telescoping `∑' j, j * isoCoeff j = (1/2) ∑' j, isoCoeff j`,
   and exact 11-digit enclosure `0.82155109018 < B_3 < 0.82155109019`.
 -/
@@ -1129,7 +1129,7 @@ lemma B3_bounds_exact :
     mul_nonneg hc_pos.le htail_nn
   constructor <;> linarith
 
-/-! ## Derivative Series `hDeriv`, Equation `(4)`, `h(1 - e)`, and `f'(1/3) < 0.294` -/
+/-! ## Derivative Series `hDeriv`, Equation `(4)`, `h(1 - e)`, and the `0.294` Upper Slope Bound for `f` on `[0, 1/3]` -/
 
 /-- Exact derivative series of `hIntegral s`:
     `hDeriv s = (4 / (3 π)) ∑' j, (j + 1) isoCoeff (j + 1) s^j` for `0 ≤ s ≤ 1`. -/
@@ -1824,7 +1824,7 @@ lemma isoDerivPartSumRat_cast (q : ℚ) (N : ℕ) :
       Rat.cast_add, Rat.cast_mul, Rat.cast_natCast, Rat.cast_one, Rat.cast_ofNat, Rat.cast_pow,
       isoCoeffRat_cast]
 
-/-- Exact Lipschitz bound `f(x₂) - f(x₁) ≤ 0.294 (x₂ - x₁)` on `[0, 1/3]` (Section 5: `f'(1/3) < 0.294`). -/
+/-- Upper slope bound `f(x₂) - f(x₁) ≤ 0.294 (x₂ - x₁)` for `0 ≤ x₁ ≤ x₂ ≤ 1/3`, used in Section 5. -/
 lemma fIso_lip_third {x₁ x₂ : ℝ} (h0 : 0 ≤ x₁) (h12 : x₁ ≤ x₂) (h2 : x₂ ≤ 1 / 3) :
     fIso x₂ - fIso x₁ ≤ (294 / 1000 : ℝ) * (x₂ - x₁) := by
   have hpi : 0 < Real.pi := Real.pi_pos
@@ -1977,7 +1977,9 @@ lemma betaDensity_intervalIntegrable : IntervalIntegrable betaDensity volume 0 1
   simpa using betaDensity_mul_pow_integrableOn 0
 
 /-- Continuity (hence `AEStronglyMeasurable`) of `u ↦ ∫ v in 0..1, betaDensity v * g u v` on `(0, 1)`
-    whenever `g` is continuous in `u` at each `(u₀, v)` and locally bounded around each `u₀ ∈ (0, 1)`. -/
+    when each weighted section in `v` is a.e. strongly measurable on `(0, 1)`, `g` is continuous in `u`
+    on `(0, 1)` for each `v ∈ (0, 1)`, and the local bounds around each `u₀ ∈ (0, 1)` are uniform over
+    `v ∈ (0, 1)`. -/
 lemma double_beta_inner_continuousOn {g : ℝ → ℝ → ℝ}
     (hg_meas : ∀ u ∈ Set.Ioo (0 : ℝ) 1,
       AEStronglyMeasurable (fun v => betaDensity v * g u v) (volume.restrict (Set.Ioo (0 : ℝ) 1)))
@@ -2378,7 +2380,8 @@ lemma summable_five_halves_beta :
   have h5 : pochhammer (5 / 2 : ℝ) j ≠ 0 := (pochhammer_pos (by norm_num) j).ne'
   field_simp [h5]
 
-/-- Outer integrability of any dominated Schwinger double integrand `|g u v| ≤ C (1 - u v)^{-7/2}`. -/
+/-- Outer integrability on `(0, 1)` under `|g u v| ≤ C (1 - u v)^{-7/2}` for `u, v ∈ (0, 1)`, assuming
+    integrable beta-weighted inner sections and continuity in `u` for each `v ∈ (0, 1)`. -/
 lemma double_beta_integrable_of_bound {g : ℝ → ℝ → ℝ}
     (hmeas : ∀ u ∈ Set.Ioo (0 : ℝ) 1, IntervalIntegrable (fun v => betaDensity v * g u v) volume 0 1)
     (hcont : ∀ u₀ ∈ Set.Ioo (0 : ℝ) 1, ∀ v ∈ Set.Ioo (0 : ℝ) 1, ContinuousAt (fun u => g u v) u₀)

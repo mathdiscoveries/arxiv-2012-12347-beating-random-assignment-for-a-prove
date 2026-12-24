@@ -77,7 +77,7 @@ def embedTwoQubit {n : ℕ} (i j : Fin n)
       P (x i, x j) (y i, y j)
     else 0
 
-/-- Multi-qubit product state `⨂_{k=1}^n (I + θ_k · σ) / 2`. -/
+/-- Multi-qubit product operator `⨂_{k=1}^n (I + θ_k · σ) / 2`, a state when every `‖θ_k‖₂ ≤ 1`. -/
 noncomputable def productState {n : ℕ} (θ : Fin n → Fin 3 → ℝ) :
     Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=
   fun x y => ∏ k : Fin n, blochMat (θ k) (x k) (y k)

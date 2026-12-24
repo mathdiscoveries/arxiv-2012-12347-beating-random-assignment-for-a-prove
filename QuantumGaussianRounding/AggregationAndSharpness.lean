@@ -21,14 +21,14 @@ Combines Sections 1–5 (`GaussianSchwinger`, `RankOne`, `RankTwo`, `RankThree`)
 1. Exact constant brackets and strict monotonicity
    `B_1 < 0.4983 < 0.4986 < C_1 ≤ 1/2 < B_2 < B_3 < 1`.
 2. Spectral characterization of two-qubit orthogonal projectors (`P.PosSemidef`, `P.trace = P.rank`,
-   `rank = 4 ↔ P = 1`).
+   `rank = 4 → P = 1`).
 3. Edgewise rounding guarantees for every feasible SDP point `(M, ρ)`, every Gram factorization
    `L * Lᵀ = M`, every edge `e` and every `k ≥ 1` with `k ≤ rank P_e`: `a_e ≥ B_k d_e`, and
    `a_e ≥ C_k d_e` if `P_e` is strictly quadratic. Here `d_e = Re Tr(P_e ρ_e)` and `a_e` is the
    expected rounded value of `e`.
 4. For every `n` and finite edge list, nonemptiness, compactness and attainment of the SDP with
    optimum `V = sdpOptimum edges`, and the quantum relaxation `λ_max(H) ≤ V`. Every real PSD matrix
-   `M` has a Gram factor `L * Lᵀ = M`.
+   `M` indexed by `SDPIdx n` has a Gram factor `L * Lᵀ = M`.
 5. Global guarantees when `k ≥ 1` and every edge has rank at least `k`, for every Gram factor
    `L * Lᵀ = M`: `𝔼 Re Tr(H R) ≥ B_k * sdpObjective edges ρ` at every feasible point, hence
    `𝔼 Re Tr(H R) ≥ B_k V ≥ B_k λ_max(H)` at every optimal solution, and the same with `C_k` if every
@@ -196,7 +196,7 @@ lemma posSemidef_trace_mul_nonneg {ι : Type*} [Fintype ι] [DecidableEq ι]
   exact mul_nonneg hev_nn hBkk
 
 /-- Every two-qubit orthogonal projector is positive semidefinite, has trace equal to its rank,
-    has rank ≤ 4, and satisfies `rank = 4 ↔ P = 1`. -/
+    has rank ≤ 4, and satisfies `rank = 4 → P = 1`. -/
 lemma projector_spectral_props {P : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}
     (hP : IsTwoQubitProjector P) :
     P.PosSemidef ∧
