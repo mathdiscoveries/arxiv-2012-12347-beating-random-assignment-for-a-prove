@@ -30,10 +30,10 @@ sources:
       - "Kevin Thompson"
     id: "https://arxiv.org/abs/2012.12347"
     type: paper
-    location: "arXiv:2012.12347v1 (pp. 9 and 16, Conjectures 3 and 12); ESA 2021, LIPIcs 204, doi:10.4230/LIPIcs.ESA.2021.74"
-    relationship: background
+    location: "arXiv:2012.12347v1 (pp. 9 and 16, Theorem 8, Conjectures 3 and 12); ESA 2021, LIPIcs 204, doi:10.4230/LIPIcs.ESA.2021.74"
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Primary open-access posing paper read directly (arXiv:2012.12347v1, pp. 9 and 16): states Conjectures 3 and 12, Problem 6, Problem 7, Algorithm 9, and Theorems 10 and 11; published proceedings record doi:10.4230/LIPIcs.ESA.2021.74 cross-checked."
+    note: "Primary open-access paper read directly (arXiv:2012.12347v1, pp. 9 and 16; ESA 2021, doi:10.4230/LIPIcs.ESA.2021.74): C7 formalizes its inherited SDP relaxation bound (Theorem 8), while the paper poses Conjectures 3 and 12 (settled here) alongside Problem 6, Problem 7, Algorithm 9, and Theorems 10 and 11."
   - title: "Grothendieck Inequalities for Semidefinite Programs with Rank Constraint"
     authors:
       - "Jop Briët"
