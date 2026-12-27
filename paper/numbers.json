@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "detail": "Bell identities and equality examples passed; 236 exact checks passed",
+      "name": "bell_identities_and_equality_examples",
+      "ok": true
+    },
+    {
+      "detail": "Scalar bounds passed; 16 exact checks passed",
+      "name": "scalar_bounds",
+      "ok": true
+    },
+    {
+      "detail": "Rank-three matrix and triples passed on 72 exact cases; 792 exact checks passed",
+      "name": "rank_three_skew_cases",
+      "ok": true
+    },
+    {
+      "detail": "Rank one: 2500 rational intervals, scaled margin floor 7972029723382 in units of 1e-18; 7502 exact checks passed",
+      "name": "rank_one_intervals",
+      "ok": true
+    },
+    {
+      "detail": "Rank-one separation passed, upper bound below 0.4983; 2 exact checks passed",
+      "name": "rank_one_separation",
+      "ok": true
+    },
+    {
+      "detail": "exact interval and decimal bracket endpoints all round to 0.6534264",
+      "name": "BtwoApprox_7dp_stable",
+      "ok": true
+    },
+    {
+      "detail": "exact interval and decimal bracket endpoints all round to 0.8215511",
+      "name": "BthreeApprox_7dp_stable",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "BthreeApprox": {
+      "auxiliary": false,
+      "key": "BthreeApprox",
+      "note": "Midpoint of the certified rank-3 interval for B_3 = (3 + 3 f(1/3)) / 4, rounded to 7 decimal places",
+      "ratio": null,
+      "raw": "0.8215511",
+      "tex": "0.8215511",
+      "word": null
+    },
+    "BtwoApprox": {
+      "auxiliary": false,
+      "key": "BtwoApprox",
+      "note": "Midpoint of the certified rank-2 interval for B_2 = 1 - (1/2) log 2, rounded to 7 decimal places",
+      "ratio": null,
+      "raw": "0.6534264",
+      "tex": "0.6534264",
+      "word": null
+    }
+  }
+}
