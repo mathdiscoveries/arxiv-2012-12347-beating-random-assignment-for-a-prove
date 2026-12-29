@@ -130,7 +130,7 @@ def rank_one(iso, first, second):
 
 
 def rank_one_separation(iso):
-    # Upper bounds for the pure Schmidt pair in Section 6.
+    # Upper bounds for the pure Schmidt pair in Section 9.1.
     r, b = F(12, 37), F(35, 37)
     s, d = F(28, 197), F(195, 197)
     check(r * r + b * b == s * s + d * d == 1, 'Schmidt parameters')
