@@ -32,10 +32,14 @@ import Mathlib.Tactic.Ring
 /-!
 # Sharp Rank-Two Rounding Bound `B_2 = C_2 = 1 - (1/2) log 2`
 
-Implements Section 4 of the proof in pure-kernel Lean 4:
+Section 7 of draft 4 gives the endpoint values in equation (10) and the joint Pfaffian
+bound in equation (12). Section and equation references below follow the proof notes
+*Proof of the Gaussian rounding bounds* (`proof.md`).
+
+This module implements Section 4 of the notes in pure-kernel Lean 4.
 - Exact single-axis endpoint values Eq `(8)`: `q_0(1) = 1 - log 2` and
   `∑ (2n + 1) a_n = 2 log 2 - 1` via elementary 1D integration and `hIntegral 1 = 1/2`.
-- Tangent lower bound `q_a(t) ≥ 1 - log 2 - 0.3863 (1 - t_a)` on `[-1, 1]`.
+- Linear lower bound `q_a(t) ≥ 1 - log 2 - 0.3863 (1 - t_a)` for every `t ∈ [-1, 1]³`.
 - Explicit 4-element hypersimplex convex-combination decomposition yielding
   `Tr(P Q) ≥ B_2 - 0.3863 T` (proving the strictly quadratic rank-2 bound immediately).
 - Pfaffian/Hodge-dual conjugation under `O(4)` (`pf(Oᵀ A O) = det(O) pf(A)`,
@@ -2687,7 +2691,8 @@ noncomputable def rankTwoPhi (s : ℝ) : ℝ :=
 lemma rankTwoPhi_div_sq_mono {s₁ s₂ : ℝ} (hs1 : 0 < s₁) (h12 : s₁ ≤ s₂) (hs2 : s₂ ≤ 1) :
     rankTwoPhi s₁ / s₁ ^ 2 ≤ rankTwoPhi s₂ / s₂ ^ 2 := by
   have hs2_pos : 0 < s₂ := lt_of_lt_of_le hs1 h12
-  -- Expand `rankTwoPhi s = a₀ + a₁ s + a₂ s² + ∑'_{k ≥ 0} a_{k+3} s^{k+3}` with `a₀, a₁, a₂ < 0` and `a_{k+3} > 0`!
+  -- The constant term of `rankTwoPhi` is `a 0 + 16 * 0.3863`. It and `a 1` are nonpositive.
+  -- After division by `s²`, `a 2` is constant and the terms with `j ≥ 3` have nonnegative coefficients.
   let a : ℕ → ℝ := fun j =>
     (4 / (3 * Real.pi)) * (8 * ((j + 1 : ℕ) : ℝ) * isoCoeff (j + 1) - 16 * isoCoeff j)
   have ha_coeff_pos : ∀ j : ℕ, 3 ≤ j → 0 ≤ a j := by

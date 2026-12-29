@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "QuantumGaussianRounding: Pure-Kernel Lean 4 Proof of Parekh–Thompson Conjectures 3 and 12"
+title: "Sharp rounding bounds for ranks two and three"
 type: software
 authors:
   - family-names: Hughes

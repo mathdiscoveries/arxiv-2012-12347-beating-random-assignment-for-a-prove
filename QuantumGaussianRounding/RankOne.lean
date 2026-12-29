@@ -24,7 +24,12 @@ import Mathlib.Tactic.Ring
 /-!
 # Rank-One Rounding Bounds, Exact Integer Interval Certificate, and Separation Witness
 
-Implements Section 3 and the rank-one separation analysis of Section 6 in pure-kernel Lean 4:
+In Section 6 of draft 4, equations (7), (8) and (9) give the rank-one cubic bound,
+strengthened Jensen inequality and interval bound, respectively. Section 9.1 proves
+the separation. Section and equation references below follow the proof notes
+*Proof of the Gaussian rounding bounds* (`proof.md`).
+
+This module implements Section 3 and the separation argument of Section 6 in pure-kernel Lean 4.
 - Bell-row sign algebra (`otherBellRow`) and small-mass gap bounds (`p_s ≤ 1/2`).
 - Skew norm cubic bound Eq `(5)` and smaller-mass linear bound `M(T) = 1/6 - 0.216 T`.
 - Strengthened Jensen inequality Eq `(6)`, which gives a lower bound for each truncation length. The
@@ -218,7 +223,8 @@ lemma qIntegral_ge_third_sub_pos {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3, |t k| 
     simp only [sgn, ↓reduceIte, neg_one_mul] at hflip hub
     linarith
 
-/-- Small-mass diagonal gap bound (Section 3, paragraph 1): whenever `p_s ≤ 1/2`,
+/-- Small-mass diagonal gap bound (Section 3, paragraph 1): for `|t k| ≤ 1` at every coordinate
+    and `p_s ≤ 1/2`,
     `Q_s - B1 * p_s > 0.058` and `Q_s - (1/2) * p_s > 0`. -/
 lemma small_mass_gap_lower {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3, |t k| ≤ 1) (s : Fin 4)
     (hp_le : (1 + ∑ k : Fin 3, bellSign s k * t k) / 4 ≤ 1 / 2) :
@@ -334,7 +340,8 @@ lemma skew_norm_sq_le_Rcub {nrmA nrmL z : ℝ} (hL0 : 0 ≤ nrmL) (hA0 : 0 ≤ n
     have hsq := pow_le_pow_left₀ hL0 hL_le 2
     nlinarith
 
-/-- Smaller-mass gap bound (Section 3, paragraph 3): when `p_{s₀} ≥ 1/2` and `T = 1 - p_{s₀}`,
+/-- Smaller-mass gap bound (Section 3, paragraph 3): assume `|t k| ≤ 1` for every `k`
+    and `p_s ≥ 0` for every Bell row. When `p_{s₀} ≥ 1/2` and `T = 1 - p_{s₀}`,
     every other Bell row `r = otherBellRow s₀ j` satisfies `g_r ≥ M(T) = 1/6 - 0.216 T > 0.058`. -/
 lemma smaller_mass_M_bound {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3, |t k| ≤ 1)
     (hp_nn : ∀ s : Fin 4, 0 ≤ (1 + ∑ k : Fin 3, bellSign s k * t k) / 4)
@@ -724,7 +731,8 @@ noncomputable def JPolyExact (N : ℕ) (w : ℝ) : ℝ :=
       w ^ (2 * n)
 
 set_option maxHeartbeats 400000 in
-/-- Strengthened Jensen integrated bound (Eq `(6)`): for `p_{s₀} ≥ 1/2`, `T = 1 - p_{s₀} > 0`,
+/-- Strengthened Jensen integrated bound (Eq `(6)`): assume `|t k| ≤ 1` for every `k`
+    and `p_s ≥ 0` for every Bell row. For `p_{s₀} ≥ 1/2`, `T = 1 - p_{s₀} > 0`, any natural `N`,
     and any `j : Fin 3` with `y = p_{otherBellRow s₀ j}`,
     `Q_{s₀} - B1 * p_{s₀} ≥ (1 + 3 f(1 - 4T/3))/4 - B1 (1 - T) + (3/2) JPolyExact N (1 - 2T) (y - T/3)²`. -/
 lemma strengthened_jensen_eq6 (N : ℕ) {t : Fin 3 → ℝ} (ht : ∀ k : Fin 3, |t k| ≤ 1)
@@ -1625,8 +1633,9 @@ lemma certIntervals_all_ok : certIntervals.all (fun p => checkCertInterval p.1 p
   decide
 
 set_option maxHeartbeats 600000 in
-/-- Analytic bridge: `checkCertInterval pa pb = true` certifies BOTH `G(T) > 0.0006 (1 - T)`
-    AND Eq `(7)` across every `T ∈ [pa/1280, pb/1280]` and `y ∈ [T/3, T]`. -/
+/-- For natural endpoints `pa ≤ pb ≤ 320`, a successful `checkCertInterval pa pb` gives
+    `G(T) > 0.0006 (1 - T)` and the polynomial version of Eq `(7)` for
+    `T ∈ [pa/1280, pb/1280]` and `y ∈ [T/3, T]`. The cubic correction is used when `pb ≤ 128`. -/
 lemma cert_interval_sound {pa pb : ℕ} (hpa : pa ≤ pb) (hpb : pb ≤ 320)
     (hok : checkCertInterval pa pb = true)
     {T : ℝ} (hT_lo : (pa : ℝ) / (certDen : ℝ) ≤ T) (hT_hi : T ≤ (pb : ℝ) / (certDen : ℝ)) :

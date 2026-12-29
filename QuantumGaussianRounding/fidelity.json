@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "physics",
-  "sources_sha256": "c51a50f900c81cc2c6df85c11f6f2a088786bfe971546695b0b88b9c9b5c1062",
+  "sources_sha256": "81d88d82dc42bb5bcf34f0a5dd6fbf322e0a03f8635ce156e60776e996f4abad",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -801,5 +801,6 @@
     }
   ],
   "external_hypotheses": [],
-  "open_problems": []
+  "open_problems": [],
+  "shipped_source_files": 11
 }

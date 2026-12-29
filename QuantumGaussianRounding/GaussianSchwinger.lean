@@ -22,9 +22,15 @@ public import QuantumGaussianRounding.SchwingerAnalysis
 /-!
 # Gaussian Rounding Reduction, Local Unitary Implementation of `SO(3)` Rotations, and Schwinger Identities
 
-Proves the complete Section 1 bridge connecting the multi-qubit Gaussian rounding
-algorithm (`expectedEdgeValue`, `expectedHamiltonianValue` in `Defs.lean`) to the
-exact Schwinger formulas `(1)` in Bell coordinates:
+Draft 4 presents the Gaussian reduction in Sections 2 and 4 and gives the expected
+rounded two-site state in equation (2). References below to Section 1 and equation (1)
+follow the proof notes *Proof of the Gaussian rounding bounds* (`proof.md`).
+
+For a feasible SDP point `(M, ρ)` and Gram factor `L * Lᵀ = M`, this module's theorem
+`expectedEdgeValue_eq_rotated_schwinger` gives the Schwinger formula for
+`expectedEdgeValue` in the diagonal Pauli frame.
+In `AggregationAndSharpness.lean`, `expectedHamiltonianValue_eq_sum` expresses
+`expectedHamiltonianValue` as the weighted sum of the expected edge values.
 
 1. Multi-qubit trace reduction `Tr(P_e^{(i,j)} R) = Tr(P_e (R_i ⊗ R_j))`.
 2. Explicit ZYZ Euler construction of a single-qubit unitary implementing each `SO(3)` rotation,

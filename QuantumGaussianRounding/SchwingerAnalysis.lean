@@ -1129,7 +1129,14 @@ lemma B3_bounds_exact :
     mul_nonneg hc_pos.le htail_nn
   constructor <;> linarith
 
-/-! ## Derivative Series `hDeriv`, Equation `(4)`, `h(1 - e)`, and the `0.294` Upper Slope Bound for `f` on `[0, 1/3]` -/
+/-! ## Derivative Series `hDeriv`, Secant Bounds, `h(1 - e)`, and the `0.294` Upper Slope Bound for `f` on `[0, 1/3]`
+
+Draft 4 gives the secant bounds in Section 5, equation (5), and the correlation slopes
+in Section 4, equation (3). Sections 7 and 8 apply these estimates to ranks two and three.
+Section and equation references below follow the proof notes
+*Proof of the Gaussian rounding bounds* (`proof.md`), where the secant bounds are (4)
+and the correlation slopes are (2).
+-/
 
 /-- Exact derivative series of `hIntegral s`:
     `hDeriv s = (4 / (3 π)) ∑' j, (j + 1) isoCoeff (j + 1) s^j` for `0 ≤ s ≤ 1`. -/
@@ -2305,8 +2312,8 @@ lemma one_sub_mul_le_one_sub_mul_sq {u v t : ℝ} (hu0 : 0 ≤ u) (hv0 : 0 ≤ v
   have h1 : u * v * t ^ 2 ≤ u * v := mul_le_of_le_one_right (mul_nonneg hu0 hv0) ht2
   linarith
 
-/-- Integrability of the outer Schwinger integral `betaDensity u * ∫ v, betaDensity v * (1 - u v)^{-a}`
-    whenever the power series at `x = 1` is summable. -/
+/-- For `a > 0`, summability of the series weighted by the squared beta moments justifies
+    integration of the outer Schwinger integrand over `[0, 1]`. -/
 lemma double_beta_inv_rpow_integrable {a : ℝ} (ha : 0 < a)
     (hsumm : Summable (fun j : ℕ =>
       (pochhammer a j / (Nat.factorial j : ℝ)) *

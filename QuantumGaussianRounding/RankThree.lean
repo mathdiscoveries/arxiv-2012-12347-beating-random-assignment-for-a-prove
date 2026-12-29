@@ -23,16 +23,23 @@ import Mathlib.Tactic.Ring
 /-!
 # Sharp Rank-Three Rounding Bound `B_3 = (3 + 3 f(1/3)) / 4`
 
-Implements Section 5 of the proof in pure-kernel Lean 4:
+Section 8 of draft 4 gives the diagonal and skew bounds in equation (13) and the
+estimate for `0 ≤ S ≤ 1` in equation (15). The secant bounds appear in Section 5,
+equation (5). Section and equation references below follow the proof notes
+*Proof of the Gaussian rounding bounds* (`proof.md`).
+
+This module implements Section 5 of the notes in pure-kernel Lean 4.
 - Diagonal bound `Q_s ≤ (1 - B_3) + 0.39 p_s` for `|t_k| ≤ 1` and nonnegative Bell masses. With
   `S = 1 - 4 p_s`, it uses Eq `(11)` for `0 ≤ S ≤ 1` (all coordinates nonnegative, two negative, and
   one negative with `a ≤ S`, `a > S ∧ d' < S`, `a > S ∧ d' ≥ S`) and a separate positive-part
   estimate for `S < 0`.
 - Complementary-scaled skew operator norm bound Eq `(10)`:
   `‖D^{-1/2} (B_3 A - A_*) D^{-1/2}‖ ≤ B_3 - 0.39`.
-- Radial continuity of `qIntegral` and `hIntegral` lifting interior PSD (`p_i > 0`) to
-  arbitrary two-qubit states (`p_i ≥ 0`), yielding `R_* - B_3 ρ ≤ (1 - B_3) I` and
-  hence `Tr(P (R_* - B_3 ρ)) ≥ 0` for every rank-3 orthogonal projector `P`.
+- Radial continuity of `qIntegral` and `hIntegral` extends the interior bound
+  `R_* - B_3 ρ ≤ (1 - B_3) I` to all two-qubit states with diagonal Pauli correlations,
+  including states with zero Bell masses. In `AggregationAndSharpness`, `edge_guarantee_general`
+  uses `expectedEdgeValue_eq_rotated_schwinger` to rotate to this frame and takes the trace
+  against the complementary projector in the rank-three case.
 -/
 
 @[expose] public section
@@ -44,7 +51,7 @@ open MeasureTheory Filter Topology
 
 /-! ## Diagonal Bound: Eq `(11)` Across All Sign Patterns and `Q_s ≤ (1 - B_3) + 0.39 p_s` -/
 
-/-- Convexity of `H_z(v) = -(1/2) log (1 - z v²)` on `[-1, 1]` yields
+/-- For `0 < z < 1`, convexity of `H_z(v) = -(1/2) log (1 - z v²)` on `[-1, 1]` yields
     `∏_k (1 - z u_k²)^{-1/2} ≥ (1 - z (S/3)²)^{-3/2}` whenever `|u_k| ≤ 1` and `∑ u_k = S`. -/
 lemma schwinger_D_ge_iso {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1)
     {u : Fin 3 → ℝ} (hu : ∀ k : Fin 3, |u k| ≤ 1) :

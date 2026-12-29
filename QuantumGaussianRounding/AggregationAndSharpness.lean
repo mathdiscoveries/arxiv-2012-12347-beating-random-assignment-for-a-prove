@@ -14,9 +14,12 @@ public import QuantumGaussianRounding.RankTwo
 public import QuantumGaussianRounding.RankThree
 
 /-!
-# Global Aggregation, SDP Relaxation, Sharpness, and Rank-1 Separation (Section 6)
+# Global Aggregation, SDP Relaxation, Sharpness, and Rank-1 Separation (Draft 4, Section 9)
 
-Combines Sections 1–5 (`GaussianSchwinger`, `RankOne`, `RankTwo`, `RankThree`) to prove:
+Section 9 of draft 4 corresponds to Section 6 of the proof notes
+*Proof of the Gaussian rounding bounds* (`proof.md`). This module combines results from
+Sections 1–5 of those notes (`GaussianSchwinger`, `RankOne`, `RankTwo`, `RankThree`)
+to prove the following results.
 
 1. Exact constant brackets and strict monotonicity
    `B_1 < 0.4983 < 0.4986 < C_1 ≤ 1/2 < B_2 < B_3 < 1`.

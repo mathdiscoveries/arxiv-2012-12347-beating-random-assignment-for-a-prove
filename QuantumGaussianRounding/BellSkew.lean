@@ -20,7 +20,12 @@ import Mathlib.Tactic.Ring
 /-!
 # Pauli Expansion, SU(2)/SO(3) Rotations, Bell Basis, and Quaternionic Skew Algebra
 
-Implements Section 2 of the proof in pure-kernel Lean 4:
+Draft 4 develops the Pauli and Bell calculations in Sections 2, 4 and 5, gives the Bell
+decomposition in equation (4) and uses the area estimates in Section 6.
+Section and equation references below follow the proof notes
+*Proof of the Gaussian rounding bounds* (`proof.md`).
+
+This module proves the following in pure-kernel Lean 4.
 - Pauli orthogonality, Bloch operators, and the exact Pauli expansion of every
   two-qubit operator `H`.
 - Single-qubit `SU(2)` Givens rotations implementing `SO(3)` rotations on Pauli
