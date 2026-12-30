@@ -30,10 +30,10 @@ sources:
       - "Kevin Thompson"
     id: "https://arxiv.org/abs/2012.12347"
     type: paper
-    location: "arXiv:2012.12347v1 (pp. 9 and 16, Theorem 8, Conjectures 3 and 12); ESA 2021, LIPIcs 204, doi:10.4230/LIPIcs.ESA.2021.74"
+    location: "arXiv:2012.12347v1 (Conjecture 3 on p. 9, Theorem 8 on p. 13 and Conjecture 12 on p. 16); ESA 2021, LIPIcs 204, doi:10.4230/LIPIcs.ESA.2021.74"
     relationship: formalizes
     author_endorsement: not-contacted
-    note: "Primary open-access paper read directly (arXiv:2012.12347v1, pp. 9 and 16; ESA 2021, doi:10.4230/LIPIcs.ESA.2021.74): C7 formalizes its inherited SDP relaxation bound (Theorem 8), while the paper poses Conjectures 3 and 12 (settled here) alongside Problem 6, Problem 7, Algorithm 9, and Theorems 10 and 11."
+    note: "Primary open-access paper read directly (arXiv:2012.12347v1; ESA 2021, doi:10.4230/LIPIcs.ESA.2021.74): C7 formalizes its inherited SDP relaxation bound (Theorem 8 on p. 13), while the paper poses Conjectures 3 and 12 (on pp. 9 and 16, settled here) alongside Problem 6 (p. 11), Problem 7 (p. 13), Algorithm 9 and Theorem 10 (p. 15), and Theorem 11 (p. 16)."
   - title: "Grothendieck Inequalities for Semidefinite Programs with Rank Constraint"
     authors:
       - "Jop Briët"
@@ -160,31 +160,7 @@ related_formalizations:
     note: "Separate five-theorem Lean 4 package for the companion paper doi:10.5281/zenodo.25506403, with its own specification and Comparator scope. It overlaps this package on the strictly quadratic case, namely lambda_max(H) <= V for strictly quadratic instances, Conjecture 12, and the rank-two and rank-three sharpness witnesses corresponding to C15 and C16. It does not cover general projectors with nonzero one-local terms or the rank-one separation C17. Its Kneser-graph theorem on asymptotic rank-one sharpness against V at selected optimal SDP solutions lies outside the scope of this package."
 
 status:
-  scope: >-
-    Proved in Lean 4 + Mathlib with standard axioms only and zero external
-    hypotheses (zero sorry in Solution.lean and the QuantumGaussianRounding
-    library, zero native_decide; Challenge.lean intentionally holds 17 Palomar
-    Comparator sorry placeholders). Coverage by this package's Palomar
-    comparison: all 17 of 17 compared theorems in Challenge.lean (C1-C17) are
-    proved in Solution.lean and backed by QuantumGaussianRounding/*.lean and
-    QuantumGaussianRounding/Verify.lean (362 explicitly listed #print axioms
-    queries audited). The 17 comprise 10 of 10 main results (C1-C4,
-    C12-C17), 3 supporting lemmas (C5-C7), and 4 supporting aggregation
-    corollaries (C8-C11). All theorems are completely unconditional in
-    pure-kernel Lean 4, modeling the exact Problem 7 SDP and exact centered
-    Gaussian sampling law of Algorithm 9 without runtime or finite-precision
-    solver claims. As in the target statement, the rank-one separation
-    witness (C17), a single unit-weight edge on two qubits, uses a suboptimal
-    feasible SDP input and makes no sharpness claim for rank one at an SDP
-    optimum. When every edge has rank at least two, or at least three, the
-    guarantees with B_2, or B_3, hold at every optimal SDP solution and Gram
-    factor (C9). They are attained on a single unit-weight strictly quadratic
-    two-qubit edge of rank two, or three, at a selected optimal SDP solution
-    (C15-C16), so no larger constant holds uniformly over all optimal SDP
-    solutions. The strictly quadratic case
-    (Conjecture 12) was proved earlier in the companion paper
-    doi:10.5281/zenodo.25506403, whose Kneser-graph theorem is not
-    formalized here.
+  scope: "Proved in Lean 4 + Mathlib with standard axioms only and zero external hypotheses (zero sorry in Solution.lean and the QuantumGaussianRounding library, zero native_decide; Challenge.lean intentionally holds 17 Palomar Comparator sorry placeholders). Coverage by this package's Palomar comparison: all 17 of 17 compared theorems in Challenge.lean (C1-C17) are proved in Solution.lean and backed by QuantumGaussianRounding/*.lean and QuantumGaussianRounding/Verify.lean (362 explicitly listed #print axioms queries audited). The 17 comprise 10 of 10 main results (C1-C4, C12-C17), 3 supporting lemmas (C5-C7), and 4 supporting aggregation corollaries (C8-C11). All theorems are completely unconditional in pure-kernel Lean 4, modeling the exact Problem 7 SDP and exact centered Gaussian sampling law of Algorithm 9 without runtime or finite-precision solver claims. As in the target statement, the rank-one separation witness (C17), a single unit-weight edge on two qubits, uses a suboptimal feasible SDP input and makes no sharpness claim for rank one at an SDP optimum. When every edge has rank at least two, or at least three, the guarantees with B_2, or B_3, hold at every optimal SDP solution and Gram factor (C9). They are attained on a single unit-weight strictly quadratic two-qubit edge of rank two, or three, at a selected optimal SDP solution (C15-C16), so no larger constant holds uniformly over all optimal SDP solutions. The strictly quadratic case (Conjecture 12) was proved earlier in the companion paper doi:10.5281/zenodo.25506403, whose Kneser-graph theorem is not formalized here. QuantumGaussianRounding/Verify.lean lists the axioms of 362 declarations; 66 theorems in QuantumGaussianRounding/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

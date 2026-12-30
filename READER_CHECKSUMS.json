@@ -1393,7 +1393,7 @@
     },
     {
       "path": "QuantumGaussianRounding/receipt.json",
-      "source_sha256": "4116b7531d6a7fa675fdff572a31a2b11135780d32acf65cb5d7b387efbbfe1c",
+      "source_sha256": "a5842d2fa91bf22210c034d135cbf8e870ad9388f1bc7ecc240f84a453e58261",
       "source_lines": 5077,
       "reader_sha256": "5c38b7f1cc78491ee5c29cc9d0474755378cd448ed0590261e4f3e0b56f52319",
       "reader_lines": 4533,
@@ -1409,11 +1409,11 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "2e06199949fdcd2735196f0210fa8ebea1046e7cd0932a31aaa552c3736c5607",
+      "source_sha256": "22cb4e1ab5c9d6e2500e5f28a779ea039efa7fc6bde5e13e887679f9231f4f4b",
       "source_lines": 252,
-      "reader_sha256": "1707a7ca2eb81ed26f7a693411aed19722033a0a5e53471b07816db4f2751c4d",
-      "reader_lines": 252,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "97534e399c7d35be0c7c06166c076dcb784ab14421dead66e3cbca736bb11b08",
+      "reader_lines": 228,
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }
   ]
 }
